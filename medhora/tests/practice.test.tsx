@@ -14,7 +14,7 @@ vi.mock('../src/lib/firebase', () => ({
 
 const user = {
   displayName: 'Sample Learner',
-  email: 'learner@example.test',
+  email: 'synthetic-learner',
   getIdToken: vi.fn().mockResolvedValue('valid-token'),
 } as unknown as User;
 

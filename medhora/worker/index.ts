@@ -3,6 +3,15 @@ import type { Client } from '@libsql/client/web';
 import type { Env } from './env';
 import { getDb } from './db';
 import { handleGuardianRoute, hasActiveConsent } from './guardian';
+import {
+  decideEnrollment, handleEnrollment, listEnrollmentRequests, validId,
+} from './enrollment';
+import {
+  evaluateTopicReleaseGate, getReviewPage, getReviewQueue, getReviewerQueueStatus,
+  listTopicReleaseGates, releaseSingleTopic, releaseTopics, REVIEW_DIMENSIONS,
+  saveQuestionSignoff, saveReviewDecision, signOffPassingQuestions, withdrawSingleTopic,
+  withdrawTopics, type ReviewDimension,
+} from './reviewRelease';
 import { computePoints, computeDailyStreak } from './pointsStreak';
 import { generateQuestion, checkAnswer } from '../shared/questionGenerator';
 import type { Question, CurriculumRow } from '../shared/questionGenerator';
@@ -61,13 +70,29 @@ export async function verifyFirebaseToken(token: string, project: string): Promi
   return payload.sub;
 }
 
-async function authenticatedUid(request: Request, env: Env, verify: Verify): Promise<string | null> {
+async function authenticatedToken(request: Request, env: Env, verify: Verify): Promise<{ uid: string; token: string } | null> {
   if (!env.FIREBASE_PROJECT_ID) return null;
   const match = request.headers.get('Authorization')?.match(/^Bearer ([^\s]+)$/);
   const token = match?.[1];
   if (!token) return null;
   try {
-    return await verify(token, env.FIREBASE_PROJECT_ID);
+    const uid = await verify(token, env.FIREBASE_PROJECT_ID);
+    return { uid, token };
+  } catch {
+    return null;
+  }
+}
+
+async function authenticatedUid(request: Request, env: Env, verify: Verify): Promise<string | null> {
+  return (await authenticatedToken(request, env, verify))?.uid ?? null;
+}
+
+async function readJsonObject(request: Request): Promise<Record<string, unknown> | null> {
+  try {
+    const value: unknown = await request.json();
+    return value && typeof value === 'object' && !Array.isArray(value)
+      ? value as Record<string, unknown>
+      : null;
   } catch {
     return null;
   }
@@ -405,6 +430,9 @@ async function requireAdmin(db: Db, uid: string): Promise<boolean> {
   return (await getEnabledRole(db, uid)) === 'admin';
 }
 
+const contentIdPattern = /^[A-Za-z0-9_-]{1,128}$/;
+const isReviewerRole = (role: string | null): boolean => role === 'reviewer' || role === 'admin';
+
 export async function getAdminSummary(db: Db) {
   const [students, attempts, activity, coverage] = await Promise.all([
     db.execute({ sql: `SELECT COUNT(*) AS total FROM medhora_profiles p
@@ -544,6 +572,234 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
             const result = await updateStudentProfile(db, studentUid, body);
             return 'error' in result ? jsonResponse(result, 400) : jsonResponse(result);
           }
+          return jsonResponse({ error: 'Not found.' }, 404);
+        } finally {
+          db.close();
+        }
+      }
+
+      if (url.pathname === '/api/enrollment' && (request.method === 'GET' || request.method === 'POST')) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const identity = await authenticatedToken(request, env, verify);
+        if (!identity) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          const result = await handleEnrollment(db, identity.uid, identity.token, request.method);
+          return jsonResponse(result.body, result.status);
+        } finally {
+          db.close();
+        }
+      }
+
+      if (url.pathname === '/api/me' && request.method === 'GET') {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          const role = await getEnabledRole(db, uid);
+          if (!role) return jsonResponse({ error: 'This account has not been enrolled.' }, 403);
+          return jsonResponse({ uid, role });
+        } finally {
+          db.close();
+        }
+      }
+
+      const enrollmentDecision = url.pathname.match(/^\/api\/enrollments\/([A-Za-z0-9_-]+)$/);
+      if ((url.pathname === '/api/enrollments' && request.method === 'GET') ||
+          (enrollmentDecision && request.method === 'POST')) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          if (!(await requireAdmin(db, uid))) return jsonResponse({ error: 'Administrator access required.' }, 403);
+          if (url.pathname === '/api/enrollments') {
+            const result = await listEnrollmentRequests(db);
+            return jsonResponse(result.body, result.status);
+          }
+          const targetUid = validId(enrollmentDecision?.[1]);
+          if (!targetUid) return jsonResponse({ error: 'Invalid identifier.' }, 400);
+          const body = await readJsonObject(request);
+          if (!body) return jsonResponse({ error: 'Invalid request body.' }, 400);
+          const result = await decideEnrollment(db, targetUid, body, uid);
+          return jsonResponse(result.body, result.status);
+        } finally {
+          db.close();
+        }
+      }
+
+      const isContentReviewRoute = url.pathname === '/api/release-gates' ||
+        url.pathname === '/api/release-batch' || url.pathname === '/api/withdraw-batch' ||
+        /^\/api\/(review-queue|review|signoff-queue|signoff|signoff-batch|release-gate|release|withdraw)\//.test(url.pathname);
+      if (isContentReviewRoute) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          const role = await getEnabledRole(db, uid);
+          if (!role) return jsonResponse({ error: 'This account has not been enrolled.' }, 403);
+          const reviewerOnly = url.pathname === '/api/release-gates' ||
+            /^\/api\/(review-queue|review|signoff-queue|signoff|signoff-batch|release-gate)\//.test(url.pathname);
+          if (reviewerOnly && !isReviewerRole(role)) {
+            return jsonResponse({ error: 'Reviewer access required.' }, 403);
+          }
+          if (!reviewerOnly && role !== 'admin') {
+            return jsonResponse({ error: 'Administrator access required.' }, 403);
+          }
+
+          const reviewQueue = url.pathname.match(/^\/api\/review-queue\/([A-Za-z0-9_-]+)$/);
+          if (reviewQueue && request.method === 'GET') {
+            const topic = validId(reviewQueue[1]);
+            if (!topic) return jsonResponse({ error: 'Invalid identifier.' }, 400);
+            const dimension = url.searchParams.get('dimension') ?? '';
+            if (!REVIEW_DIMENSIONS.includes(dimension as ReviewDimension)) {
+              return jsonResponse({ error: 'Invalid review area.' }, 400);
+            }
+            return jsonResponse(await getReviewerQueueStatus(db, topic, dimension as ReviewDimension, uid));
+          }
+
+          const reviewPage = url.pathname.match(/^\/api\/review\/([A-Za-z0-9_-]+)$/);
+          if (reviewPage && request.method === 'GET') {
+            const topic = validId(reviewPage[1]);
+            if (!topic) return jsonResponse({ error: 'Invalid identifier.' }, 400);
+            const ordinal = Number(url.searchParams.get('ordinal') ?? 0);
+            if (!Number.isSafeInteger(ordinal) || ordinal < 0) return jsonResponse({ error: 'Invalid ordinal.' }, 400);
+            const page = await getReviewPage(db, topic, ordinal);
+            return page ? jsonResponse(page) : jsonResponse({ error: 'Question not found.' }, 404);
+          }
+
+          const reviewSave = url.pathname.match(/^\/api\/review\/([A-Za-z0-9_-]+)\/([A-Za-z0-9_-]+)$/);
+          if (reviewSave && request.method === 'POST') {
+            const topic = validId(reviewSave[1]);
+            const questionId = validId(reviewSave[2]);
+            if (!topic || !questionId) return jsonResponse({ error: 'Invalid identifier.' }, 400);
+            const body = await readJsonObject(request);
+            if (!body) return jsonResponse({ error: 'Invalid request body.' }, 400);
+            if (!REVIEW_DIMENSIONS.includes(String(body.dimension) as ReviewDimension) ||
+                !['approve', 'changes_requested'].includes(String(body.decision)) ||
+                typeof body.note !== 'string' || body.note.length > 1000 ||
+                (body.decision === 'changes_requested' && !body.note.trim()) ||
+                typeof body.digest !== 'string') {
+              return jsonResponse({ error: 'Invalid review.' }, 400);
+            }
+            const result = await saveReviewDecision(db, {
+              topicId: topic, questionId, dimension: String(body.dimension), decision: String(body.decision),
+              note: body.note, digest: body.digest, reviewerUid: uid,
+            });
+            if (!result.ok) return jsonResponse({ error: result.error ?? 'Review failed.' }, result.status);
+            return jsonResponse({ saved: true });
+          }
+
+          const signoffQueue = url.pathname.match(/^\/api\/signoff-queue\/([A-Za-z0-9_-]+)$/);
+          if (signoffQueue && request.method === 'GET') {
+            const topic = validId(signoffQueue[1]);
+            if (!topic) return jsonResponse({ error: 'Invalid identifier.' }, 400);
+            const queue = await getReviewQueue(db, topic);
+            return queue ? jsonResponse(queue) : jsonResponse({ error: 'Topic not found.' }, 404);
+          }
+
+          const signoffSave = url.pathname.match(/^\/api\/signoff\/([A-Za-z0-9_-]+)\/([A-Za-z0-9_-]+)$/);
+          if (signoffSave && request.method === 'POST') {
+            const topic = validId(signoffSave[1]);
+            const questionId = validId(signoffSave[2]);
+            if (!topic || !questionId) return jsonResponse({ error: 'Invalid identifier.' }, 400);
+            const body = await readJsonObject(request);
+            if (!body) return jsonResponse({ error: 'Invalid request body.' }, 400);
+            if (typeof body.decision !== 'string' || typeof body.comment !== 'string') {
+              return jsonResponse({ error: 'A decision and a short comment are required.' }, 400);
+            }
+            if (body.expectedContentHash !== undefined &&
+                (typeof body.expectedContentHash !== 'string' || body.expectedContentHash.length > 128)) {
+              return jsonResponse({ error: 'Invalid content hash.' }, 400);
+            }
+            const result = await saveQuestionSignoff(db, {
+              topicId: topic, questionId, reviewerUid: uid, decision: body.decision, comment: body.comment,
+              ...(typeof body.expectedContentHash === 'string' ? { expectedContentHash: body.expectedContentHash } : {}),
+            });
+            if (!result.ok) return jsonResponse({ error: result.error ?? 'Sign-off failed.' }, result.status);
+            return jsonResponse({ saved: true, signoff: result.signoff, contentHash: result.contentHash, reviewPass: result.reviewPass });
+          }
+
+          const signoffBatch = url.pathname.match(/^\/api\/signoff-batch\/([A-Za-z0-9_-]+)$/);
+          if (signoffBatch && request.method === 'POST') {
+            const topic = validId(signoffBatch[1]);
+            if (!topic) return jsonResponse({ error: 'Invalid identifier.' }, 400);
+            const body = await readJsonObject(request);
+            if (!body) return jsonResponse({ error: 'Invalid request body.' }, 400);
+            if (typeof body.comment !== 'string') return jsonResponse({ error: 'A short comment is required.' }, 400);
+            const result = await signOffPassingQuestions(db, { topicId: topic, reviewerUid: uid, comment: body.comment });
+            if (!result.ok) return jsonResponse({ error: result.error ?? 'Batch sign-off failed.' }, result.status);
+            return jsonResponse({ approved: result.approved, skipped: result.skipped });
+          }
+
+          const releaseGate = url.pathname.match(/^\/api\/release-gate\/([A-Za-z0-9_-]+)$/);
+          if (releaseGate && request.method === 'GET') {
+            const topic = validId(releaseGate[1]);
+            if (!topic) return jsonResponse({ error: 'Invalid identifier.' }, 400);
+            const gate = await evaluateTopicReleaseGate(db, topic);
+            return gate.topicExists ? jsonResponse(gate) : jsonResponse({ error: 'Topic not found.' }, 404);
+          }
+
+          if (url.pathname === '/api/release-gates' && request.method === 'GET') {
+            return jsonResponse({ topics: await listTopicReleaseGates(db) });
+          }
+
+          if (url.pathname === '/api/release-batch' && request.method === 'POST') {
+            const body = await readJsonObject(request);
+            if (!body) return jsonResponse({ error: 'Invalid request body.' }, 400);
+            const raw = Array.isArray(body.topicIds) ? body.topicIds : typeof body.topicId === 'string' ? [body.topicId] : [];
+            if (!raw.length || raw.length > 50 || !raw.every((id) => typeof id === 'string' && contentIdPattern.test(id))) {
+              return jsonResponse({ error: 'Invalid topic list.' }, 400);
+            }
+            const result = await releaseTopics(db, raw as string[], uid);
+            if (!result.ok) {
+              return jsonResponse({ released: false, refused: result.refused,
+                error: result.error ?? 'One or more topics failed the release gate.' }, 409);
+            }
+            return jsonResponse({ released: true, batchId: result.batchId, releasedTopics: result.released });
+          }
+
+          if (url.pathname === '/api/withdraw-batch' && request.method === 'POST') {
+            const body = await readJsonObject(request);
+            if (!body) return jsonResponse({ error: 'Invalid request body.' }, 400);
+            const raw = Array.isArray(body.topicIds) ? body.topicIds : typeof body.topicId === 'string' ? [body.topicId] : [];
+            if (!raw.length || raw.length > 50 || !raw.every((id) => typeof id === 'string' && contentIdPattern.test(id))) {
+              return jsonResponse({ error: 'Invalid topic list.' }, 400);
+            }
+            if (typeof body.note !== 'string') return jsonResponse({ error: 'A reason is required.' }, 400);
+            const result = await withdrawTopics(db, raw as string[], uid, body.note);
+            if (!result.ok) {
+              return jsonResponse({ withdrawn: false, refused: result.refused,
+                error: result.error ?? 'One or more topics could not be withdrawn.' }, 409);
+            }
+            return jsonResponse({ withdrawn: true, batchId: result.batchId, withdrawnTopics: result.withdrawn });
+          }
+
+          const publish = url.pathname.match(/^\/api\/(release|withdraw)\/([A-Za-z0-9_-]+)$/);
+          if (publish && request.method === 'POST') {
+            const topic = validId(publish[2]);
+            if (!topic) return jsonResponse({ error: 'Invalid identifier.' }, 400);
+            const body = await readJsonObject(request);
+            if (!body) return jsonResponse({ error: 'Invalid request body.' }, 400);
+            if (publish[1] === 'withdraw') {
+              if (typeof body.note !== 'string' || !body.note.trim() || body.note.length > 1000) {
+                return jsonResponse({ error: 'A reason is required.' }, 400);
+              }
+              const result = await withdrawSingleTopic(db, topic, body.note, uid);
+              return jsonResponse({ withdrawn: true }, result.status);
+            }
+            if (typeof body.digest !== 'string') return jsonResponse({ error: 'A revision is required.' }, 400);
+            const result = await releaseSingleTopic(db, topic, body.digest, uid);
+            if (!result.ok) return jsonResponse({ error: result.error ?? 'Release failed.' }, result.status);
+            return jsonResponse({ released: true });
+          }
+
           return jsonResponse({ error: 'Not found.' }, 404);
         } finally {
           db.close();

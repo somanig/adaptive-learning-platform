@@ -6,7 +6,7 @@ import type { StudentSummary } from '../src/lib/api';
 
 const mockUser = {
   uid: 'student-1',
-  email: 'student@example.test',
+  email: 'synthetic-student',
 } as unknown as User;
 
 const baseProfile = {

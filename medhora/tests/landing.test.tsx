@@ -84,7 +84,7 @@ describe('LandingPage', () => {
       recentAttempts: [{ attemptId: 'a1', curriculumId: 'c1', topic: 'Fractions', outcome: 'correct', createdAt: '2026-12-31 10:00:00' }],
       accuracyByTopic: [{ topic: 'Fractions', correct: 3, incorrect: 1, accuracy: 75 }],
     } as never);
-    const user = { displayName: 'Sample Learner', email: 'learner@example.test' } as unknown as User;
+    const user = { displayName: 'Sample Learner', email: 'synthetic-learner' } as unknown as User;
     render(<StudentHome user={user} />);
     expect(screen.getByRole('heading', { name: /Welcome back, Sample/i })).toBeInTheDocument();
     await waitFor(() => expect(screen.getByText('8')).toBeInTheDocument());

@@ -19,7 +19,8 @@
     "import:curriculum": "node scripts/import-curriculum.mjs",
     "backup:database": "node scripts/backup-database.mjs",
     "restore:database": "node scripts/restore-database.mjs",
-    "backup:drill": "node scripts/backup-restore-drill.mjs"
+    "backup:drill": "node scripts/backup-restore-drill.mjs",
+    "bootstrap:admin": "node scripts/bootstrap-admin.mjs"
   },
   "dependencies": {
     "@libsql/client": "^0.14.0",

@@ -13,7 +13,7 @@ vi.mock('../src/lib/firebase', () => ({
 }));
 vi.mock('../src/lib/api', () => ({ medhoraRequest: vi.fn() }));
 
-const admin = { email: 'admin@example.test' } as User;
+const admin = { email: 'synthetic-admin' } as User;
 const overview = {
   students: 7, attempts: 25, correct: 19, incorrect: 6,
   activeDaysLast7: 12, objectivesPractised: 18, curriculumObjectives: 288,
