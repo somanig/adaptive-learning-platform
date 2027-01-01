@@ -112,7 +112,7 @@ export function presentPracticeQuestion(
   topic: string,
 ): PracticePresentation {
   const algebra = topic.toLowerCase() === 'algebra';
-  const equation = question.text.match(/^Solve for x:\\s*(x\\s*[+-]\\s*\\d+\\s*=\\s*\\d+)$/i)?.[1] ?? null;
+  const equation = question.text.match(/^Solve for x:\s*(x\s*[+-]\s*\d+\s*=\s*\d+)$/i)?.[1] ?? null;
   let prompt = question.text;
   let hint: string | null = null;
   let visualLeft: string | null = null;
@@ -146,7 +146,7 @@ export function presentPracticeQuestion(
     hint = 'Try working backwards from what you know. You can use a diagram, a number sentence or a table.';
   } else if (method === 'real-world') {
     if (algebra && equation) {
-      const match = equation.match(/^x\\s*([+-])\\s*(\\d+)\\s*=\\s*(\\d+)$/);
+      const match = equation.match(/^x\s*([+-])\s*(\d+)\s*=\s*(\d+)$/);
       if (match) {
         const operation = match[1] === '+' ? 'is increased by' : 'is reduced by';
         prompt = `A number ${operation} ${match[2]} to make ${match[3]}. What was the original number?`;
