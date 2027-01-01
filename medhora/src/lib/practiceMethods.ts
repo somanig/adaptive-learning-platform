@@ -105,7 +105,7 @@ function incorrectClaim(question: PracticeQuestion): string | null {
   // Keep common measurement and currency units attached to the distractor.
   // Time strings such as "10:00 am" and non-numeric answers are deliberately
   // excluded rather than being turned into misleading numeric claims.
-  const match = question.answer.match(/^(\\s*(?:S\\$|[$£€])?\\s*)(-?\\d+(?:,\\d{3})*(?:\\.\\d+)?)(\\s*(?:cm(?:²|³)?|mm|km(?:\\/h)?|m|kg|g|L|ml|°|hours?|minutes?)?)$/i);
+  const match = question.answer.match(/^(\s*(?:S\$|[$£€])?\s*)(-?\d+(?:,\d{3})*(?:\.\d+)?)(\s*(?:cm(?:²|³)?|mm|km(?:\/h)?|m|kg|g|L|ml|°|hours?|minutes?)?)$/i);
   if (!match) return null;
 
   const numericText = match[2]!.replace(/,/g, '');
