@@ -104,6 +104,16 @@ Every pending route still has a rate limit bucket.
 The learner id on practice routes always comes from the verified token. A
 `learnerId` field in the body is ignored.
 
+## Monitoring hooks
+
+`app.ts` records fixed metrics through `api/shared/metrics.ts` on every
+request: `http.requests`, `http.errors` (5xx), `http.latency`,
+`auth.failed_sign_in` (401), `consent.blocked` (guardian `consent_required`)
+and `rate_limit.blocked` (429). Labels hold fixed route ids and facts only, never
+a user id, learner id, email, name, token or IP address. A broken monitor never
+changes a reply. Metric meanings, alert rules and thresholds are in
+`docs/MONITORING.md`.
+
 ## Production wiring
 
 `deps.ts` exposes `createDepsFromEnv`. It returns `null` today because the

@@ -12,9 +12,14 @@ Shared services used by the other modules. Plain TypeScript, no Firestore or Gem
 - `audit.ts`: audit writer. It keeps only actor, action, target and time. Answers, names, emails and ages are never stored.
 - `flags.ts`: known flags, all off by default. Unknown flag keys are refused.
 - `monitoring.ts`: a monitor hook, the memory monitor for tests and `recordRateLimitBlocked`, which writes a `rate_limit.blocked` event with route, bucket and key type only. A monitor failure never changes a reply.
+- `metrics.ts`: fixed metric names, label allowlists, `recordMetric`, label cleaning and `summariseMetrics` window counts.
+- `alerts.ts`: fixed alert rules and thresholds, `evaluateAlerts`, and `raiseAlerts` which writes `alert.raised` events with no personal data.
+- `docs/MONITORING.md` at repo root lists every metric, its meaning, its alert rule and threshold, and the alert target for owner approval.
 
 ## Run the tests
 
 ```
 npm run test:shared
 ```
+
+Samples for metric event shapes are in `api/shared/tests/samples/`.

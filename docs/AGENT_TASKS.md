@@ -34,6 +34,20 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
+### TASK-047 - Monitoring dashboards and alerts
+- Agent: freebuff
+- Lane: 38, Monitoring
+- Branch: `agent/freebuff/task-047-monitoring-alerts` from newest main
+- Status: review
+- Needs first: TASK-023 on main.
+- Objective: error rate, latency, failed sign-ins and blocked-by-consent counts are visible and alert past set thresholds. Carries out Phase 8.
+- Scope: monitoring hooks, alert rules and a short doc. No child data in metrics labels.
+- Tests: metric names fixed; alert fires at threshold; no personal data in labels.
+- Done when: thresholds and alert targets are written down for Gopal to approve.
+
+#### Agent report
+Done on branch `agent/freebuff/task-047-monitoring-alerts` from newest main (`ecb9520`, includes TASK-040). Added `api/shared/metrics.ts` with six fixed metric names (`http.requests`, `http.errors`, `http.latency`, `auth.failed_sign_in`, `consent.blocked`, `rate_limit.blocked`), label allowlists, a label cleaner that drops unknown keys and unsafe text, `recordMetric` and `summariseMetrics`. Added `api/shared/alerts.ts` with five fixed alert rules and thresholds, `evaluateAlerts` and `raiseAlerts` (writes `alert.raised` events with rule facts only). Wired `api/worker/app.ts` hooks for every request, 5xx errors, latency, 401 failed sign-ins, guardian `consent_required` refusals and 429 rate-limit blocks; reused the merged TASK-040 `rate_limit.blocked` event and rate-limit key handling. Added tests in `api/shared/tests/metrics.test.ts`, `api/shared/tests/alerts.test.ts` and `api/worker/tests/monitoringHooks.test.ts`, plus one sample event file per metric under `api/shared/tests/samples/` (made-up values only) checked against event shapes. Added one-page contract `docs/MONITORING.md` listing each metric name, meaning, alert rule, threshold and target (`ops-log`, the monitor event stream) for Gopal to approve; no external paging receiver is wired. Only `api/shared/`, `api/worker/` hooks, tests and docs changed; no new package, migration, merge or deploy. Local checks pass: shared 49/49, worker 131/131, `npx tsc --noEmit` 0, `bun run build:worker` dry run 0, `test:unit` 0, repo safety pass.
+
 ### TASK-040 - Rate limits and abuse controls on every public route
 - Agent: freebuff
 - Lane: 31, Limits
@@ -279,7 +293,7 @@ Each task was merged to main after Freebuff checked it against its scope. Full r
 - TASK-015 - Shared services into api/shared: audit log, feature flags all off by default, rate limiter, safe error replies, input checks, monitoring hook and the add-only migration (freebuff). Merged as 1ade1ce. Not yet deployed.
 - TASK-016 - Practice sessions and attempts into api/practice with a store interface (chatgpt, gpt6). Merged as 132d472. Not yet deployed.
 - TASK-017 - Sign-in checks and roles into api/identity with a store interface (chatgpt, gpt1). Merged as e1bf4b56. Not yet deployed.
-- TASK-018 - Guardian links, consent, export and delete into api/guardian with a store interface (freebuff). Merged as e7545bf. Not yet deployed.
+- TASK-018 - Guardian links, consent and export and delete into api/guardian with a store interface (freebuff). Merged as e7545bf. Not yet deployed.
 
 ## Safety rules
 
