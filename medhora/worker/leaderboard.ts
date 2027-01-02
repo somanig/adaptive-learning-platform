@@ -166,11 +166,22 @@ export async function buildLeaderboard(db: Db, uid: string, now: Date = new Date
   });
   const entries = members.rows.map((row) => ({ uid: String(row.uid), nickname: String(row.nickname) }));
   const streaks = await streaksFor(db, entries.map((entry) => entry.uid), now);
-  const rows: LeaderboardRow[] = entries
+  const ordered = entries
     .map((entry) => ({ nickname: entry.nickname, streak: streaks.get(entry.uid) ?? 0, isYou: entry.uid === uid }))
     .sort((a, b) => b.streak - a.streak || a.nickname.localeCompare(b.nickname) || Number(b.isYou) - Number(a.isYou))
-    .slice(0, TOP_ROWS)
-    .map((row, index) => ({ rank: index + 1, ...row }));
+    .slice(0, TOP_ROWS);
+
+  // Equal streaks share a place: the board ranks by streak alone, so a nickname
+  // must not decide who is second. The next place then skips, as in a race.
+  const rows: LeaderboardRow[] = [];
+  let previousStreak = Number.NaN;
+  let previousRank = 0;
+  ordered.forEach((entry, index) => {
+    const rank = entry.streak === previousStreak ? previousRank : index + 1;
+    rows.push({ rank, ...entry });
+    previousStreak = entry.streak;
+    previousRank = rank;
+  });
 
   if (!nickname) {
     return { ...base, scope: 'class', rows, message: 'Pick a nickname before you can join the board.' };
@@ -181,5 +192,5 @@ export async function buildLeaderboard(db: Db, uid: string, now: Date = new Date
   if (!consentActive) {
     return { ...base, scope: 'class', rows, message: 'Practice is paused, so your streak stays off the board until a grown-up turns practice back on.' };
   }
-  return { ...base, scope: 'class', rows, message: rows.length === 0 ? 'Nobody in your class is sharing a streak yet.' : 'Streaks in your class. A streak grows on each day you practise.' };
+  return { ...base, scope: 'class', rows, message: rows.length === 0 ? 'Nobody in your class is sharing a streak yet.' : 'Streaks in your class. A streak grows on each day you practise, and the same streak earns the same place.' };
 }

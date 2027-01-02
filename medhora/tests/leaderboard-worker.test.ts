@@ -97,6 +97,40 @@ describe('nickname safety', () => {
   });
 });
 
+describe('places on the board', () => {
+  it('gives equal streaks the same place and skips the next one', async () => {
+    // Three classmates, no guardian flow needed: the ranking is what is under test.
+    await db.batch([
+      `INSERT INTO class_members VALUES ('class-3', 'board-a', '2027-01-01', NULL)`,
+      `INSERT INTO class_members VALUES ('class-3', 'board-b', '2027-01-01', NULL)`,
+      `INSERT INTO class_members VALUES ('class-3', 'board-c', '2027-01-01', NULL)`,
+      `INSERT INTO leaderboard_nicknames VALUES ('board-a', 'Comet', '2027-01-01')`,
+      `INSERT INTO leaderboard_nicknames VALUES ('board-b', 'Meteor', '2027-01-01')`,
+      `INSERT INTO leaderboard_nicknames VALUES ('board-c', 'Nova', '2027-01-01')`,
+      `INSERT INTO leaderboard_opt_ins VALUES ('board-a', '${GUARDIAN}', '2027-01-01', NULL)`,
+      `INSERT INTO leaderboard_opt_ins VALUES ('board-b', '${GUARDIAN}', '2027-01-01', NULL)`,
+      `INSERT INTO leaderboard_opt_ins VALUES ('board-c', '${GUARDIAN}', '2027-01-01', NULL)`,
+      `INSERT INTO consents VALUES ('${GUARDIAN}', 'board-a', 'practice', NULL)`,
+      `INSERT INTO consents VALUES ('${GUARDIAN}', 'board-b', 'practice', NULL)`,
+      `INSERT INTO consents VALUES ('${GUARDIAN}', 'board-c', 'practice', NULL)`,
+      // Two days each for a and b, one day for c.
+      `INSERT INTO practice_attempts VALUES ('ba1', 'board-a', 'correct', '2027-01-05 10:00:00')`,
+      `INSERT INTO practice_attempts VALUES ('ba2', 'board-a', 'correct', '2027-01-06 10:00:00')`,
+      `INSERT INTO practice_attempts VALUES ('bb1', 'board-b', 'correct', '2027-01-05 10:00:00')`,
+      `INSERT INTO practice_attempts VALUES ('bb2', 'board-b', 'correct', '2027-01-06 10:00:00')`,
+      `INSERT INTO practice_attempts VALUES ('bc1', 'board-c', 'correct', '2027-01-06 10:00:00')`,
+    ], 'write');
+
+    const view = await buildLeaderboard(db, 'board-a', NOW);
+    expect(view.rows.map((row) => [row.rank, row.nickname, row.streak])).toEqual([
+      [1, 'Comet', 2],
+      [1, 'Meteor', 2],
+      [3, 'Nova', 1],
+    ]);
+    expect(view.rows.filter((row) => row.isYou)).toHaveLength(1);
+  });
+});
+
 describe('a withdrawn consent takes the child off the board', () => {
   it('hides a classmate whose grown-up withdrew practice consent', async () => {
     await setNickname(db, ME, 'Comet');
