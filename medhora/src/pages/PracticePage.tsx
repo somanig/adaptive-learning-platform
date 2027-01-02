@@ -10,6 +10,7 @@ import QuestionDiagramView from '../components/QuestionDiagram';
 import ReportQuestionButton from '../components/ReportQuestionButton';
 import WorkedExample from '../components/WorkedExample';
 import type { QuestionDiagram } from '../../shared/questionDiagram';
+import type { StepFeedback } from '../../shared/stepFeedback';
 import { fetchConsentStatus, type ConsentStatus } from '../lib/guardianApi';
 import { practiceMethods, presentPracticeQuestion, type PracticeMethod } from '../lib/practiceMethods';
 import {
@@ -52,6 +53,16 @@ type Question = {
 
 type PracticeMode = PracticeMethod;
 
+type AnswerResult = {
+  outcome: 'correct' | 'incorrect';
+  correctAnswer: string;
+  steps: string[];
+  pointsAwarded: number;
+  /** True while the answer is still withheld and the child may try again. */
+  retry: boolean;
+  tries: number;
+};
+
 type Persona = 'student' | 'parent' | 'teacher';
 type Profile = {
   persona: Persona;
@@ -72,6 +83,24 @@ type ProfileForm = {
 function curriculumRowId(row: CurriculumRow): string {
   return `${row.subject}-${row.level}-${row.pathway}-${row.objective_code}`;
 }
+// The step and hint come from the answer route. Anything unexpected is dropped
+// rather than rendered, so a broken reply cannot show a half-made message.
+function readStepFeedbackFrom(data: Record<string, unknown>): StepFeedback | null {
+  const raw = data.stepFeedback;
+  if (!raw || typeof raw !== 'object') return null;
+  const value = raw as Partial<StepFeedback>;
+  if (typeof value.stepIndex !== 'number' || typeof value.stepCount !== 'number' || typeof value.hint !== 'string') {
+    return null;
+  }
+  return {
+    stepIndex: value.stepIndex,
+    stepCount: value.stepCount,
+    stepText: typeof value.stepText === 'string' && value.stepText.trim() !== '' ? value.stepText : null,
+    hint: value.hint,
+    stoppedAtStep: typeof value.stoppedAtStep === 'number' ? value.stoppedAtStep : null,
+  };
+}
+
 function nextStepAdvice(mode: PracticeMode, correct: number, wrong: number): string {
   if (correct + wrong === 0) return 'No answers were checked this time. Practise again when you are ready.';
   if (wrong === 0) return 'Great work. Practise again, or choose another option for a different pace.';
@@ -114,7 +143,10 @@ export default function PracticePage() {
   const [attemptId, setAttemptId] = useState<string>('');
   const [curriculumTitle, setCurriculumTitle] = useState<string>('');
   const [answer, setAnswer] = useState<string>('');
-  const [result, setResult] = useState<{ outcome: string; correctAnswer: string; steps: string[]; pointsAwarded: number } | null>(null);
+  const [result, setResult] = useState<AnswerResult | null>(null);
+  // The step and hint stay on screen while the child tries the question again.
+  const [feedback, setFeedback] = useState<StepFeedback | null>(null);
+  const answerInput = useRef<HTMLInputElement | null>(null);
   const [guidedStepIndex, setGuidedStepIndex] = useState(0);
   const [questionNumber, setQuestionNumber] = useState<number>(0);
   const [sessionCorrect, setSessionCorrect] = useState<number>(0);
@@ -322,6 +354,7 @@ export default function PracticePage() {
     setQuestion(null);
     setAttemptId('');
     setResult(null);
+    setFeedback(null);
     setAnswer('');
     setGuidedStepIndex(0);
     setQuestionNumber(0);
@@ -448,6 +481,7 @@ export default function PracticePage() {
     setLoading(true);
     setError('');
     setResult(null);
+    setFeedback(null);
     setAnswer('');
     setGuidedStepIndex(methodId === 'guided' ? 1 : 0);
     try {
@@ -473,6 +507,9 @@ export default function PracticePage() {
   // Load the next question by itself after the answer is checked.
   useEffect(() => {
     if (!result || !mode || sessionDone) return;
+    // A wrong first answer waits for the child: the next question only loads
+    // after they try again or choose another option.
+    if (result.retry) return;
     const delay = mode.stepsWhen === 'always' ? AUTO_NEXT_STEPS_MS : AUTO_NEXT_MS;
     const timer = window.setTimeout(() => {
       if (questionNumber >= mode.questionCount) {
@@ -634,19 +671,39 @@ export default function PracticePage() {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? 'Failed to check answer.');
-      const outcome = String(data.outcome);
+      const outcome: 'correct' | 'incorrect' = String(data.outcome) === 'correct' ? 'correct' : 'incorrect';
       const pointsAwarded = Number(data.pointsAwarded ?? 0);
-      const checked = { outcome, correctAnswer: String(data.correctAnswer), steps: (data.steps ?? []) as string[], pointsAwarded };
+      const stepFeedback = readStepFeedbackFrom(data);
+      const checked: AnswerResult = {
+        outcome,
+        correctAnswer: typeof data.correctAnswer === 'string' ? data.correctAnswer : '',
+        steps: Array.isArray(data.steps) ? (data.steps as string[]) : [],
+        pointsAwarded,
+        retry: data.retry === true,
+        tries: Number(data.tries ?? 1),
+      };
       setResult(checked);
+      setFeedback(checked.retry ? stepFeedback : null);
       // The wallet lives in the app shell, so tell it that points may have changed.
       if (pointsAwarded > 0) window.dispatchEvent(new Event('medhora:points-changed'));
-      if (outcome === 'correct') setSessionCorrect((count) => count + 1);
-      else setSessionWrong((count) => count + 1);
+      // The first answer decides the score, so a retry never changes it.
+      if (!data.duplicate && checked.tries <= 1) {
+        if (outcome === 'correct') setSessionCorrect((count) => count + 1);
+        else setSessionWrong((count) => count + 1);
+      }
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Failed to check answer.');
     } finally {
       setLoading(false);
     }
+  }
+
+  // Try the same question again: the answer box reopens and the step and hint
+  // stay on screen. The answer is still not shown.
+  function tryAgain() {
+    setResult(null);
+    setAnswer('');
+    window.setTimeout(() => answerInput.current?.focus(), 0);
   }
 
   if (!authReady || (user && !profileReady)) {
@@ -767,6 +824,10 @@ export default function PracticePage() {
     mode.stepsWhen === 'always' ||
     (mode.stepsWhen === 'wrong' && result.outcome !== 'correct')
   );
+  // The answer box closes once the answer may be shown. While a retry is open
+  // the box stays open and the step and hint stay on screen.
+  const answerLocked = result !== null && !result.retry;
+  const retrying = result === null && feedback !== null;
   const presentation = mode && question
     ? presentPracticeQuestion(question, mode.id, curriculumId)
     : null;
@@ -915,7 +976,7 @@ export default function PracticePage() {
                           name="mh-answer"
                           value={choice}
                           checked={answer === choice}
-                          disabled={!!result || loading}
+                          disabled={answerLocked || loading}
                           onChange={() => setAnswer(choice)}
                         />
                         {choice}
@@ -924,27 +985,53 @@ export default function PracticePage() {
                   </div>
                 ) : (
                   <input
+                    ref={answerInput}
                     className="mh-answer-input"
                     aria-label="Your answer"
                     value={answer}
-                    disabled={!!result || loading}
+                    disabled={answerLocked || loading}
                     onChange={(event) => setAnswer(event.target.value)}
                     placeholder="Type your answer"
                   />
                 )}
-                {!result && (
+                {!answerLocked && (
                   <button
                     className="mh-button-primary"
                     onClick={() => { void checkAnswer(); }}
                     disabled={loading || !answer.trim()}
                   >
-                    {loading ? 'Checking…' : 'Check my answer'}
+                    {loading ? 'Checking…' : retrying ? 'Check my second try' : 'Check my answer'}
                   </button>
                 )}
-                {result && (
+                {result?.retry && (
+                  <div role="status" aria-live="polite" className="mh-feedback is-review">
+                    <strong>Not quite.</strong>
+                    {feedback ? (
+                      <>
+                        <p className="practice-step-line">
+                          Look at step {feedback.stepIndex} of {feedback.stepCount}
+                          {feedback.stoppedAtStep !== null ? ' — you finished the step before it.' : '.'}
+                        </p>
+                        {feedback.stepText && <p className="practice-step-text">{feedback.stepText}</p>}
+                        <p className="practice-step-hint"><strong>Try this:</strong> {feedback.hint}</p>
+                      </>
+                    ) : (
+                      <p>Read the question once more, then try it again.</p>
+                    )}
+                    <button type="button" className="mh-button-primary" onClick={tryAgain} disabled={loading}>
+                      Try again
+                    </button>
+                    <p className="practice-next-note">You can try this question once more. The answer is not shown yet.</p>
+                  </div>
+                )}
+                {result && !result.retry && (
                   <div role="status" aria-live="polite" className={result.outcome === 'correct' ? 'mh-feedback is-correct' : 'mh-feedback is-review'}>
-                    <strong>{result.outcome === 'correct' ? 'That is correct!' : 'Not quite.'}</strong>
-                    <p>Correct answer: {result.correctAnswer}</p>
+                    <strong>
+                      {result.outcome === 'correct'
+                        ? (result.tries > 1 ? 'Well done — you got it on your second try!' : 'That is correct!')
+                        : 'Not quite.'}
+                    </strong>
+                    {result.correctAnswer !== '' && <p>Correct answer: {result.correctAnswer}</p>}
                     {result.pointsAwarded > 0 && (
                       <p className="practice-points-note">+{result.pointsAwarded} points added to your wallet.</p>
                     )}
@@ -953,9 +1040,16 @@ export default function PracticePage() {
                         {result.steps.map((step, index) => <li key={index}>{step}</li>)}
                       </ol>
                     )}
-                    
+
                     {presentation?.reflectionPrompt && <p className="practice-reflection-prompt"><strong>Think back:</strong> {presentation.reflectionPrompt}</p>}
                     <p className="practice-next-note">The next question loads automatically after a short pause.</p>
+                  </div>
+                )}
+                {!result && feedback && (
+                  <div className="mh-feedback is-review">
+                    <p className="practice-step-line">Step {feedback.stepIndex} of {feedback.stepCount} is the one to check.</p>
+                    {feedback.stepText && <p className="practice-step-text">{feedback.stepText}</p>}
+                    <p className="practice-step-hint"><strong>Try this:</strong> {feedback.hint}</p>
                   </div>
                 )}
               </>
@@ -969,7 +1063,7 @@ export default function PracticePage() {
             )}
 
             <div className="mh-practice-actions">
-              {!result && (
+              {!answerLocked && (
                 <button
                   className="mh-outline-button"
                   onClick={() => { void pauseLesson(); }}

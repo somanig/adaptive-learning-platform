@@ -80,7 +80,9 @@ describe('Medhora Worker Firebase authentication', () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({ outcome: 'correct', duplicate: false, pointsAwarded: 10 });
     expect(hasActiveConsent).toHaveBeenCalled();
-    expect(execute).toHaveBeenCalledTimes(5);
+    // Profile, stored question, recorded outcome, tries, the attempt itself, then
+    // the two wallet writes for the points. No query is repeated.
+    expect(execute).toHaveBeenCalledTimes(7);
     expect(execute).toHaveBeenCalledWith(expect.objectContaining({
       sql: expect.stringContaining('INSERT INTO practice_attempts'),
       args: expect.arrayContaining(['firebase-user-123', 'curriculum-1']),
@@ -104,22 +106,49 @@ describe('Medhora Worker Firebase authentication', () => {
   });
 
   it('does not accept a browser-tampered question as the answer key', async () => {
+    const storedQuestion = { uid: 'firebase-user-123', curriculum_id: 'curriculum-1', question_json: JSON.stringify(question) };
+    // First answer: nothing recorded yet, so the step and hint come back and the
+    // answer stays hidden.
+    execute.mockReset();
+    execute.mockResolvedValue({ rows: [] });
     execute
       .mockResolvedValueOnce({ rows: [{ persona: 'student' }] })
-      .mockResolvedValueOnce({ rows: [{ uid: 'firebase-user-123', curriculum_id: 'curriculum-1', question_json: JSON.stringify(question) }] })
+      .mockResolvedValueOnce({ rows: [storedQuestion] })
       .mockResolvedValueOnce({ rows: [] })
       .mockResolvedValueOnce({ rows: [] });
-    const request = new Request('https://medhora.test/api/practice/answer', {
+
+    const tampered = new Request('https://medhora.test/api/practice/answer', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer valid-token' },
       body: JSON.stringify({ attemptId: 'attempt-1', answer: '999', question: { ...question, answer: '999' }, curriculumId: 'attacker-controlled' }),
     });
-    const response = await worker.fetch(request, env);
-    expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({ outcome: 'incorrect', correctAnswer: '2', pointsAwarded: 4 });
+    const first = await worker.fetch(tampered, env);
+    expect(first.status).toBe(200);
+    expect(await first.json()).toMatchObject({ outcome: 'incorrect', retry: true, pointsAwarded: 4 });
+    // The attempt is saved against the stored curriculum, not the one sent.
     expect(execute).toHaveBeenCalledWith(expect.objectContaining({
+      sql: expect.stringContaining('INSERT INTO practice_attempts'),
       args: expect.arrayContaining(['firebase-user-123', 'curriculum-1']),
     }));
+
+    // Second answer: the first one is recorded, so the stored answer is shown. It
+    // is the stored key, not the answer the browser sent.
+    execute.mockReset();
+    execute.mockResolvedValue({ rows: [] });
+    execute
+      .mockResolvedValueOnce({ rows: [{ persona: 'student' }] })
+      .mockResolvedValueOnce({ rows: [storedQuestion] })
+      .mockResolvedValueOnce({ rows: [{ outcome: 'incorrect' }] })
+      .mockResolvedValueOnce({ rows: [{ try_number: 1, answer_text: '999', outcome: 'incorrect' }] });
+
+    const retry = new Request('https://medhora.test/api/practice/answer', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer valid-token' },
+      body: JSON.stringify({ attemptId: 'attempt-1', answer: '888', question: { ...question, answer: '888' }, curriculumId: 'attacker-controlled' }),
+    });
+    const second = await worker.fetch(retry, env);
+    expect(second.status).toBe(200);
+    expect(await second.json()).toMatchObject({ outcome: 'incorrect', retry: false, correctAnswer: '2' });
   });
 
   it('returns no profile for a signed-in account that has not completed onboarding', async () => {

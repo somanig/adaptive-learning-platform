@@ -46,6 +46,7 @@ function response(data: unknown) {
 
 function createFetchMock() {
   let nextCount = 0;
+  const tries = new Map<string, number>();
   return vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
     if (url.includes('/api/me/profile')) return response({ profile: profileData });
@@ -60,12 +61,54 @@ function createFetchMock() {
       return response({ attemptId: `attempt-${nextCount}`, curriculumTitle: 'Algebra', question: next });
     }
     if (url.includes('/api/practice/answer')) {
-      const body = JSON.parse(String(init?.body)) as { question: { answer: string; steps: string[] }; answer: string };
-      const correct = body.answer === body.question.answer;
+      const body = JSON.parse(String(init?.body)) as {
+        attemptId?: string;
+        question: { answer: string; steps: string[] };
+        answer: string;
+      };
+      const key = String(body.attemptId ?? 'attempt');
+      const used = (tries.get(key) ?? 0) + 1;
+      tries.set(key, used);
+      if (body.answer === body.question.answer) {
+        return response({
+          outcome: 'correct',
+          correctAnswer: body.question.answer,
+          steps: body.question.steps,
+          duplicate: false,
+          retry: false,
+          tries: used,
+          pointsAwarded: 1,
+          pointsBalance: 1,
+        });
+      }
+      // The first wrong answer names the step and the hint, and withholds the
+      // answer until the child has tried again.
+      if (used === 1) {
+        return response({
+          outcome: 'incorrect',
+          duplicate: false,
+          retry: true,
+          tries: 1,
+          stepFeedback: {
+            stepIndex: 1,
+            stepCount: body.question.steps.length,
+            stepText: 'Add 2 and 3',
+            hint: 'Line up the digits by place value, ones under ones, before you add.',
+            stoppedAtStep: null,
+          },
+          hint: 'Line up the digits by place value, ones under ones, before you add.',
+          hintSource: 'stored',
+          pointsAwarded: 0,
+          pointsBalance: 0,
+        });
+      }
       return response({
-        outcome: correct ? 'correct' : 'incorrect',
+        outcome: 'incorrect',
         correctAnswer: body.question.answer,
         steps: body.question.steps,
+        duplicate: false,
+        retry: false,
+        tries: used,
       });
     }
     return response({});
@@ -237,7 +280,7 @@ describe('MEDHORA onboarding and topic picker', () => {
     expect(screen.queryByText('That is correct!')).not.toBeInTheDocument();
   });
 
-  it('marks the answer, shows the correct answer, and loads the next question by itself', async () => {
+  it('names the step and gives one small hint on a wrong answer without giving the answer away', async () => {
     vi.stubGlobal('fetch', createFetchMock());
     await openPractice();
     fireEvent.click(screen.getByRole('button', { name: /^Visual models/i }));
@@ -247,7 +290,31 @@ describe('MEDHORA onboarding and topic picker', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Check my answer' }));
 
     expect(await screen.findByText('Not quite.')).toBeInTheDocument();
-    expect(screen.getByText('Correct answer: 5')).toBeInTheDocument();
+    expect(screen.getByText(/Look at step 1 of 2/)).toBeInTheDocument();
+    expect(screen.getByText('Add 2 and 3')).toBeInTheDocument();
+    expect(screen.getByText(/Line up the digits by place value/)).toBeInTheDocument();
+    // The answer and the worked steps stay hidden until the child tries again.
+    expect(screen.queryByText('Correct answer: 5')).not.toBeInTheDocument();
+    expect(screen.queryByText('The answer is 5.')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
+  });
+
+  it('shows the answer after the second try and then loads the next question by itself', async () => {
+    vi.stubGlobal('fetch', createFetchMock());
+    await openPractice();
+    fireEvent.click(screen.getByRole('button', { name: /^Visual models/i }));
+    expect(await screen.findByText('What is 2 + 3?')).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: '4' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Check my answer' }));
+    expect(await screen.findByText('Not quite.')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(screen.getByText(/Step 1 of 2 is the one to check/)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: '6' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Check my second try' }));
+
+    expect(await screen.findByText('Correct answer: 5')).toBeInTheDocument();
     expect(screen.getAllByText('Add 2 and 3.').length).toBeGreaterThan(0);
     expect(screen.queryByRole('button', { name: /next question/i })).not.toBeInTheDocument();
 
@@ -273,10 +340,17 @@ describe('MEDHORA onboarding and topic picker', () => {
     expect(screen.getByText('That is correct!')).toBeInTheDocument();
     await advance(5000);
 
-    // Question 2: wrong.
+    // Question 2: wrong, then wrong again on the second try. The first answer
+    // decides the score, so the summary still counts one wrong answer.
     expect(screen.getByText('What is 4 + 4?')).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: '9' } });
     fireEvent.click(screen.getByRole('button', { name: 'Check my answer' }));
+    await flush();
+    expect(screen.getByText('Not quite.')).toBeInTheDocument();
+    expect(screen.queryByText('Correct answer: 8')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: '10' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Check my second try' }));
     await flush();
     expect(screen.getByText('Correct answer: 8')).toBeInTheDocument();
     await advance(5000);
@@ -328,9 +402,18 @@ describe('MEDHORA onboarding and topic picker', () => {
     await flush();
 
     expect(screen.getByRole('status')).toHaveTextContent('Not quite.');
-    await advance(4999);
+    // A wrong first answer waits for the child: no timer moves the page on.
+    await advance(60000);
     expect(screen.getByText('Not quite.')).toBeInTheDocument();
-    await advance(1);
+    expect(screen.getByText('What is 2 + 3?')).toBeInTheDocument();
+
+    // After the second try the answer shows, and the next question follows.
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: '4' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Check my second try' }));
+    await flush();
+    expect(screen.getByText('Correct answer: 5')).toBeInTheDocument();
+    await advance(5000);
     expect(screen.getByText('What is 4 + 4?')).toBeInTheDocument();
   });
 

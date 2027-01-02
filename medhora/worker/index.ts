@@ -21,16 +21,16 @@ import {
   listReportedGeneratedItems, listServedGeneratedItems, parseReviewLimit,
 } from './generatedReview';
 import { computeDailyStreak } from './pointsStreak';
-import { awardPoints, ensureWallet } from './points';
-import { practicePointsFor } from '../shared/world';
+import { ensureWallet } from './points';
 import { handleWorldRoute } from './world';
 import { getStudentProgress } from './progress';
 import { getStudentNextSteps } from './nextSteps';
 import { handlePracticeResumeRoute } from './resume';
 import { handleStartingCheckRoute } from './startingCheckRoute';
+import { handlePracticeAnswer } from './practiceAnswer';
 import { readStartingMethod } from './startingCheck';
 import { readWorkedExample, validTopic } from './workedExamples';
-import { generateQuestion, checkAnswer } from '../shared/questionGenerator';
+import { generateQuestion } from '../shared/questionGenerator';
 import { readQuestionDiagram } from '../shared/questionDiagram';
 import type { Question, CurriculumRow } from '../shared/questionGenerator';
 
@@ -350,68 +350,6 @@ async function handleNext(uid: string, env: Env, url: URL): Promise<Response> {
     db.close();
   }
 }
-
-async function handleAnswer(uid: string, request: Request, env: Env): Promise<Response> {
-  let body: Record<string, unknown>;
-  try { body = await request.json() as Record<string, unknown>; }
-  catch { return jsonResponse({ error: 'Invalid JSON body.' }, 400); }
-  const attemptId = body.attemptId;
-  const answer = body.answer;
-  if (typeof attemptId !== 'string' || !attemptId || attemptId.length > 128) return jsonResponse({ error: 'attemptId is required.' }, 400);
-  if (typeof answer !== 'string' || answer.length > 500) return jsonResponse({ error: 'answer is required.' }, 400);
-
-  const db = getDb(env);
-  if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
-  try {
-    const profileResult = await db.execute({
-      sql: 'SELECT persona FROM medhora_profiles WHERE uid = ?',
-      args: [uid],
-    });
-    if (!profileResult.rows.length || String(profileResult.rows[0]!.persona) !== 'student') {
-      return jsonResponse({ error: 'A student account is required to submit practice answers.' }, 403);
-    }
-    if (!(await hasActiveConsent(db, uid))) {
-      return jsonResponse({ error: 'Guardian consent is required before submitting answers.', code: 'CONSENT_REQUIRED' }, 403);
-    }
-    const stored = await db.execute({
-      sql: 'SELECT uid, curriculum_id, question_json FROM practice_questions WHERE attempt_id = ?',
-      args: [attemptId],
-    });
-    if (!stored.rows.length || String(stored.rows[0]!.uid) !== uid) return jsonResponse({ error: 'Practice question not found for this account.' }, 404);
-    const storedRow = stored.rows[0]!;
-    let question: Question;
-    try { question = JSON.parse(String(storedRow.question_json)) as Question; }
-    catch { return jsonResponse({ error: 'Stored practice question is invalid.' }, 500); }
-    if (!question || typeof question.text !== 'string' || typeof question.answer !== 'string' ||
-        !Array.isArray(question.steps) || typeof question.difficulty !== 'string') {
-      return jsonResponse({ error: 'Stored practice question is invalid.' }, 500);
-    }
-    const curriculumId = String(storedRow.curriculum_id);
-    const existing = await db.execute({
-      sql: 'SELECT outcome FROM practice_attempts WHERE id = ? AND uid = ?',
-      args: [attemptId, uid],
-    });
-    if (existing.rows.length > 0) {
-      return jsonResponse({ outcome: String(existing.rows[0]!.outcome), correctAnswer: question.answer, steps: question.steps, duplicate: true });
-    }
-    const outcome = checkAnswer(question, answer) ? 'correct' : 'incorrect';
-    await db.execute({
-      sql: `INSERT INTO practice_attempts
-            (id, uid, curriculum_id, question_json, difficulty, answer_text, outcome)
-            VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      args: [attemptId, uid, curriculumId, JSON.stringify(question), question.difficulty, answer, outcome],
-    });
-    const earned = practicePointsFor(outcome);
-    const wallet = earned > 0
-      ? await awardPoints(db, uid, 'practice', attemptId, earned, 'Practice answer')
-      : await ensureWallet(db, uid);
-    return jsonResponse({
-      outcome, correctAnswer: question.answer, steps: question.steps, duplicate: false,
-      pointsAwarded: earned, pointsBalance: wallet.balance,
-    });
-  } finally { db.close(); }
-}
-
 
 function numberValue(value: unknown): number {
   const parsed = Number(value ?? 0);
@@ -1154,7 +1092,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         const uid = await authenticatedUid(request, env, verify);
         if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
         if (url.pathname === '/api/practice/next') return handleNext(uid, env, url);
-        return handleAnswer(uid, request, env);
+        return handlePracticeAnswer(uid, request, env);
       }
 
       if (url.pathname.startsWith('/api/world/')) {
