@@ -322,6 +322,35 @@ describe('MEDHORA onboarding and topic picker', () => {
     expect(screen.getByText('Question 2 of 3')).toBeInTheDocument();
   }, 12000);
 
+  it('holds the next question while the doubt box is open', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('fetch', createFetchMock());
+    render(<PracticePage />);
+    await flush();
+    fireEvent.click(screen.getByRole('button', { name: 'Practice' }));
+    await flush();
+    fireEvent.click(screen.getByRole('button', { name: /^Visual models/i }));
+    await flush();
+    expect(screen.getByText('What is 2 + 3?')).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: '5' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Check my answer' }));
+    await flush();
+    expect(screen.getByText('That is correct!')).toBeInTheDocument();
+
+    // A question being written must not be swapped away by the automatic next question.
+    fireEvent.click(screen.getByRole('button', { name: /stuck on this question/i }));
+    await flush();
+    await advance(8000);
+    expect(screen.getByText('What is 2 + 3?')).toBeInTheDocument();
+    expect(screen.queryByText('What is 4 + 4?')).not.toBeInTheDocument();
+
+    // Closing the box lets the next question load again.
+    fireEvent.click(screen.getByRole('button', { name: /^cancel$/i }));
+    await advance(5000);
+    expect(screen.getByText('What is 4 + 4?')).toBeInTheDocument();
+  });
+
   it('ends a session with a summary, then allows practise again and choosing another option', async () => {
     vi.useFakeTimers();
     vi.stubGlobal('fetch', createFetchMock());

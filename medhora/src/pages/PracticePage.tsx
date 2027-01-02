@@ -10,6 +10,7 @@ import { medhoraRequest, type DailyTask, type StudentProgress, type StudentSumma
 import QuestionDiagramView from '../components/QuestionDiagram';
 import ReportQuestionButton from '../components/ReportQuestionButton';
 import ReadAloudButton from '../components/ReadAloudButton';
+import DoubtBox from '../components/DoubtBox';
 import SpokenAnswerButton from '../components/SpokenAnswerButton';
 import TextSizeControl from '../components/TextSizeControl';
 import WorkedExample from '../components/WorkedExample';
@@ -154,6 +155,7 @@ export default function PracticePage() {
   const questionHeading = useRef<HTMLHeadingElement | null>(null);
   const feedbackPanel = useRef<HTMLDivElement | null>(null);
   const [guidedStepIndex, setGuidedStepIndex] = useState(0);
+  const [doubtOpen, setDoubtOpen] = useState(false);
   const [questionNumber, setQuestionNumber] = useState<number>(0);
   const [sessionCorrect, setSessionCorrect] = useState<number>(0);
   const [sessionWrong, setSessionWrong] = useState<number>(0);
@@ -514,8 +516,9 @@ export default function PracticePage() {
   useEffect(() => {
     if (!result || !mode || sessionDone) return;
     // A wrong first answer waits for the child: the next question only loads
-    // after they try again or choose another option.
-    if (result.retry) return;
+    // after they try again or choose another option. An open doubt box holds the
+    // next question too, so a question being written is never swapped away.
+    if (result.retry || doubtOpen) return;
     const delay = mode.stepsWhen === 'always' ? AUTO_NEXT_STEPS_MS : AUTO_NEXT_MS;
     const timer = window.setTimeout(() => {
       if (questionNumber >= mode.questionCount) {
@@ -525,7 +528,7 @@ export default function PracticePage() {
       }
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [result, mode, sessionDone, questionNumber, curriculumId, fetchQuestion]);
+  }, [result, mode, sessionDone, questionNumber, curriculumId, fetchQuestion, doubtOpen]);
 
   async function handleSignIn() {
     if (!auth) return;
@@ -1089,6 +1092,16 @@ export default function PracticePage() {
                 <p>We could not load a question.</p>
                 <button className="mh-outline-button" onClick={() => { void fetchQuestion(curriculumId, questionNumber || 1, mode.id); }}>Try again</button>
               </div>
+            )}
+
+            {question && (
+              <DoubtBox
+                user={user as User}
+                topic={curriculumId}
+                attemptId={attemptId}
+                questionText={presentation?.prompt ?? question.text}
+                onOpenChange={setDoubtOpen}
+              />
             )}
 
             <div className="mh-practice-actions">

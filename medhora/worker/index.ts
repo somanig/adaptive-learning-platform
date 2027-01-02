@@ -31,6 +31,7 @@ import { handlePracticeResumeRoute } from './resume';
 import { handleStartingCheckRoute } from './startingCheckRoute';
 import { readDonationConfig, handleDonationAdminRoute, handleDonationRoute, isDonationPath } from './donationRoutes';
 import { handlePracticeAnswer } from './practiceAnswer';
+import { handleReviewDoubtRoute, handleStudentDoubtRequest } from './doubts';
 import { readStartingMethod } from './startingCheck';
 import { readWorkedExample, validTopic } from './workedExamples';
 import { generateQuestion } from '../shared/questionGenerator';
@@ -839,6 +840,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
       const isContentReviewRoute = url.pathname === '/api/release-gates' ||
         url.pathname === '/api/release-batch' || url.pathname === '/api/withdraw-batch' ||
         url.pathname === '/api/review-reports' || url.pathname === '/api/review-samples' ||
+        url.pathname === '/api/review-doubts' || url.pathname.startsWith('/api/review-doubts/') ||
         /^\/api\/(review-queue|review|signoff-queue|signoff|signoff-batch|release-gate|release|withdraw)\//.test(url.pathname);
       if (isContentReviewRoute) {
         if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
@@ -851,12 +853,17 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           if (!role) return jsonResponse({ error: 'This account has not been enrolled.' }, 403);
           const reviewerOnly = url.pathname === '/api/release-gates' ||
             url.pathname === '/api/review-reports' || url.pathname === '/api/review-samples' ||
+            url.pathname === '/api/review-doubts' || url.pathname.startsWith('/api/review-doubts/') ||
             /^\/api\/(review-queue|review|signoff-queue|signoff|signoff-batch|release-gate)\//.test(url.pathname);
           if (reviewerOnly && !isReviewerRole(role)) {
             return jsonResponse({ error: 'Reviewer access required.' }, 403);
           }
           if (!reviewerOnly && role !== 'admin') {
             return jsonResponse({ error: 'Administrator access required.' }, 403);
+          }
+
+          if (url.pathname === '/api/review-doubts' || url.pathname.startsWith('/api/review-doubts/')) {
+            return await handleReviewDoubtRoute(db, uid, role, url, request);
           }
 
           if (url.pathname === '/api/review-reports' && request.method === 'GET') {
@@ -1042,6 +1049,15 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         } finally {
           db.close();
         }
+      }
+
+      const isDoubtRoute = url.pathname === '/api/me/doubts' &&
+        (request.method === 'GET' || request.method === 'POST');
+      if (isDoubtRoute) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        return await handleStudentDoubtRequest(uid, request, env);
       }
 
       const isNextStepsRead = url.pathname === '/api/me/next-steps' && request.method === 'GET';

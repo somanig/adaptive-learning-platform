@@ -51,7 +51,7 @@ export async function pseudonymousKey(uid: string): Promise<string> {
     .join('');
 }
 
-function tursoTutorStore(db: Client): TutorStore {
+export function tursoTutorStore(db: Client): TutorStore {
   return {
     async saveExchange(entry: TutorExchangeLog): Promise<void> {
       await db.execute({
@@ -92,7 +92,7 @@ function tursoTutorStore(db: Client): TutorStore {
   };
 }
 
-function tursoTutorLimiter(db: Client, now: () => Date): TutorRateLimiter {
+export function tursoTutorLimiter(db: Client, now: () => Date): TutorRateLimiter {
   return {
     async check(key: string): Promise<TutorRateLimitDecision> {
       const since = new Date(now().getTime() - 24 * 60 * 60 * 1000).toISOString();

@@ -157,6 +157,28 @@ export type PracticeAnswerReply = {
   steps: string[];
 };
 
+export type StudentDoubt = {
+  id: string;
+  topic: string;
+  attemptId: string | null;
+  questionText: string;
+  message: string;
+  hint: string;
+  hintSource: 'tutor' | 'fallback' | 'safety';
+  safetyFlag: boolean;
+  status: 'open' | 'answered' | 'closed';
+  reply: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+/** A reviewer sees the child only as a stable reference, never by name or account. */
+export type ReviewerDoubt = StudentDoubt & { actorRef: string };
+
+export type DoubtsPayload = { doubts: StudentDoubt[] };
+export type ReviewDoubtsPayload = { doubts: ReviewerDoubt[] };
+export type DoubtPayload = { doubt: StudentDoubt; duplicate?: boolean };
+
 export async function medhoraRequest<T>(user: User, path: string, init: RequestInit = {}): Promise<T> {
   const token = await user.getIdToken();
   const headers = new Headers(init.headers);

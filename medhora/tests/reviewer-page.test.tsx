@@ -40,6 +40,14 @@ const reports = {
     templateVersion: '1.0.0', parameters: { a: 2, b: 3, operation: 'multiply' }, servedCount: 4, flagged: true,
   }],
 };
+const reviewDoubts = {
+  doubts: [{
+    id: 'doubt-1', topic: 'topic-a', attemptId: 'attempt-1', questionText: 'Synthetic prompt?',
+    message: 'Synthetic doubt from a child.', hint: 'Synthetic hint.', hintSource: 'fallback',
+    safetyFlag: false, status: 'open', reply: null, actorRef: 'AB12CD34',
+    createdAt: '2027-01-02T08:00:00.000Z', updatedAt: '2027-01-02T08:00:00.000Z',
+  }],
+};
 const samples = {
   samples: [{
     itemId: 'gen-sample-1', objectiveId: 'objective-1', templateId: 'number-algebra',
@@ -62,6 +70,7 @@ describe('MEDHORA reviewer workspace screen', () => {
       if (path === '/api/review/topic-a?ordinal=0') return reviewPage as never;
       if (path === '/api/review-reports?limit=20') return reports as never;
       if (path === '/api/review-samples?limit=10') return samples as never;
+      if (path === '/api/review-doubts') return reviewDoubts as never;
       return {} as never;
     });
   });
@@ -73,6 +82,8 @@ describe('MEDHORA reviewer workspace screen', () => {
     expect(await screen.findByText('Reviewer queue and review decisions')).toBeInTheDocument();
     expect(await screen.findByText('Reported questions')).toBeInTheDocument();
     expect(await screen.findByText('Sample served generated questions')).toBeInTheDocument();
+    expect(await screen.findByText('Synthetic doubt from a child.')).toBeInTheDocument();
+    expect(await screen.findByText('Child ref AB12CD34')).toBeInTheDocument();
     expect(await screen.findByText('gen-report-1')).toBeInTheDocument();
     expect(await screen.findByText('gen-sample-1')).toBeInTheDocument();
     expect(await screen.findByText(/PASS · Answer is valid/i)).toBeInTheDocument();

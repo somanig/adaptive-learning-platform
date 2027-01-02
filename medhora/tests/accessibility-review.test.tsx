@@ -75,6 +75,16 @@ function staffApi(role = 'admin') {
     if (path.startsWith('/api/admin/accounts')) return { accounts: accountRows } as never;
     if (path.startsWith('/api/admin/audit')) return { entries: auditRows } as never;
     if (path === '/api/release-gates') return { topics: [] } as never;
+    if (path === '/api/review-doubts') {
+      return {
+        doubts: [{
+          id: 'doubt-1', topic: 'fractions', attemptId: null, questionText: 'Synthetic prompt?',
+          message: 'Synthetic doubt from a child.', hint: 'Synthetic hint.', hintSource: 'fallback',
+          safetyFlag: true, status: 'open', reply: null, actorRef: 'AB12CD34',
+          createdAt: '2027-01-02T08:00:00.000Z', updatedAt: '2027-01-02T08:00:00.000Z',
+        }],
+      } as never;
+    }
     if (path.startsWith('/api/admin/donations')) return donationReply as never;
     return {} as never;
   });

@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { apiHeaders, installSyntheticSignIn } from './medhoraAuth.mjs';
 
 const LEARNER_UID = 'e2e-student';
+const REVIEWER_UID = 'e2e-reviewer';
 const GUARDIAN_UID = 'e2e-guardian';
 const NEWCOMER_UID = 'e2e-newcomer';
 const NEWCOMER_LINK_CODE = 'XYZ789';
@@ -103,6 +104,51 @@ test.describe('student job', () => {
 
     // The attempt itself is saved, so the learner's progress moved by one.
     expect(await attemptsFor(request, FRACTIONS_ID)).toBe(attemptsBefore + 1);
+  });
+
+  test('a learner asks a doubt, gets a safe hint and a reviewer can answer it', async ({ page, request }) => {
+    await installSyntheticSignIn(page, { uid: LEARNER_UID, displayName: 'Sample Learner' });
+    await openPracticeSession(page);
+
+    const doubtText = 'I do not know which operation to use here';
+    await page.getByRole('button', { name: /stuck on this question/i }).click();
+    await page.getByLabel('What is confusing?').fill(doubtText);
+    await page.getByRole('button', { name: 'Send my question' }).click();
+
+    // The child gets one hint back on the same screen, and the hint is not the answer.
+    const answer = page.locator('.mh-doubt-result');
+    await expect(answer).toBeVisible();
+    await expect(answer).toContainText('Here is a hint while you wait.');
+    const hintText = await answer.locator('p').first().innerText();
+    expect(hintText.toLowerCase()).not.toContain('answer is');
+
+    // A learner cannot read the reviewer list.
+    const asLearner = await request.get('/api/review-doubts', { headers: apiHeaders(LEARNER_UID) });
+    expect(asLearner.status()).toBe(403);
+
+    // A reviewer sees the doubt, without any account id or name for the child.
+    const asReviewer = await request.get('/api/review-doubts', { headers: apiHeaders(REVIEWER_UID) });
+    expect(asReviewer.status()).toBe(200);
+    const queue = await asReviewer.json();
+    const doubt = queue.doubts.find((item) => item.message.includes('which operation to use here'));
+    expect(doubt).toBeTruthy();
+    expect(JSON.stringify(queue)).not.toContain(LEARNER_UID);
+    expect(doubt.actorRef).toMatch(/^[0-9A-F]{8}$/);
+
+    // The reviewer replies, and the child sees the reply in their own list.
+    const replied = await request.post(`/api/review-doubts/${doubt.id}`, {
+      headers: apiHeaders(REVIEWER_UID),
+      data: { reply: 'Look at the words in the question that tell you what to do.' },
+    });
+    expect(replied.status()).toBe(200);
+
+    const mine = await request.get('/api/me/doubts', { headers: apiHeaders(LEARNER_UID) });
+    expect(mine.status()).toBe(200);
+    const { doubts } = await mine.json();
+    expect(doubts[0]).toMatchObject({
+      status: 'answered',
+      reply: 'Look at the words in the question that tell you what to do.',
+    });
   });
 
   test('the same answer submitted twice is only paid once', async ({ request }) => {
