@@ -54,6 +54,7 @@ export default function AdminUsagePanel({ user }: { user: User }) {
         <>
           <p><strong>Week:</strong> <span data-testid="usage-week">{weekLabel(report)}</span></p>
           {report.lines.every((line) => line.used === 0) && <p>Nothing has been recorded yet this week.</p>}
+          <div className="admin-table-wrap">
           <table className="admin-table">
             <thead>
               <tr><th scope="col">Activity</th><th scope="col">This week</th><th scope="col">Weekly budget</th><th scope="col">Used</th></tr>
@@ -78,6 +79,7 @@ export default function AdminUsagePanel({ user }: { user: User }) {
               ))}
             </tbody>
           </table>
+          </div>
           <h3>Provider quotas</h3>
           <ul>
             {report.providerQuotas.map((quota) => (

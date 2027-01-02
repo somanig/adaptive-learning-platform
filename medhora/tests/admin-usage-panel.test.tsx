@@ -48,6 +48,9 @@ describe('the weekly usage panel', () => {
     expect(row.textContent).toContain('100');
     expect(row.textContent).toContain('120%');
     expect(screen.getByTestId('usage-tutor_hints').textContent).toContain('4%');
+    // A wide table sits in the shared scroller so the page never scrolls sideways
+    // at 200% zoom (WCAG 1.4.10). The browser test proves it; this keeps it true.
+    expect(document.querySelector('.admin-table-wrap table')).toBeTruthy();
   });
 
   it('tells the truth about a trend line and about a counter it cannot read', async () => {
