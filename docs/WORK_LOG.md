@@ -1,3 +1,40 @@
+## 2027-01-02 - OpenHands - TASK-094 classes, join codes and student mapping
+
+- What: a teacher creates a class and gets a six-character join code. A learner joins from the new `My class` area in the student shell. The teacher opens the roster from `/teacher` and sees the learner's display name, primary level and join date. A learner can leave, and the roster updates. Another teacher's class answers 404; a student cannot create a class and a teacher cannot join one.
+- Add-only storage: `medhora/migrations/0019_classes.sql` creates `classes` and `class_members`. No existing table or column is dropped or changed. The migration is on the branch and has not been run against Turso.
+- Privacy: the roster query joins only the display name and primary level. It never selects email, age, answers, scores or progress. A class membership is not guardian consent.
+- Files:
+
+| File | Change | Purpose | Lines now | Tests covering it |
+|---|---|---|---|---|
+| `medhora/migrations/0019_classes.sql` | added | add-only classes and learner mapping | 24 | `medhora/tests/classes.test.ts` |
+| `medhora/worker/access.ts` | added | teacher/admin and student checks shared by class and world routes | 23 | `medhora/tests/classes.test.ts`, `medhora/tests/world-points.test.ts` |
+| `medhora/worker/joinCode.ts` | added | one six-character join-code generator and reader | 12 | `medhora/tests/classes.test.ts`, `medhora/tests/world-points.test.ts` |
+| `medhora/worker/classes.ts` | added | create, list, join, leave and roster handlers with role and ownership checks | 206 | `medhora/tests/classes.test.ts` |
+| `medhora/worker/studyCircle.ts` | changed | reuse the shared join-code helper | 285 | `medhora/tests/world-points.test.ts` |
+| `medhora/worker/world.ts` | changed | reuse the shared student check | 115 | `medhora/tests/world-points.test.ts`, `medhora/tests/student-world-ui.test.tsx` |
+| `medhora/worker/index.ts` | changed | `/api/classes` route block and shared teacher check | 1187 | `medhora/tests/classes.test.ts`, `medhora/tests/account-admin.test.ts` |
+| `medhora/src/lib/classApi.ts` | added | class request types and client calls | 55 | `medhora/tests/teacher-classes.test.tsx`, `medhora/tests/student-class.test.tsx` |
+| `medhora/src/components/TeacherClasses.tsx` | added | teacher create, join code, roster and empty/error states | 160 | `medhora/tests/teacher-classes.test.tsx` |
+| `medhora/src/components/StudentClassPage.tsx` | added | student join, class list and leave | 144 | `medhora/tests/student-class.test.tsx` |
+| `medhora/src/components/class-pages.css` | added | class forms, roster and student page styles | 170 | none (visual only) |
+| `medhora/src/pages/TeacherPage.tsx` | changed | render the real class panel instead of the empty placeholder | 221 | `medhora/tests/teacher-page.test.tsx` |
+| `medhora/src/components/StudentAppShell.tsx` | changed | `My class` navigation and page | 350 | `medhora/tests/student-class.test.tsx` |
+| `medhora/tests/classes.test.ts` | added | create, join, roster, ownership, duplicate, leave and validation | 167 | this file |
+| `medhora/tests/teacher-classes.test.tsx` | added | teacher list, create and roster UI | 58 | this file |
+| `medhora/tests/student-class.test.tsx` | added | student join, leave and error UI | 59 | this file |
+| `docs/DATABASE.md` | changed | class tables and privacy boundary | 34 | not applicable (documentation) |
+| `docs/HANDOVER.md` | changed | migration range includes 0019 | 322 | not applicable (documentation) |
+| `medhora/README.md` | changed | class workspace and API calls | 430 | not applicable (documentation) |
+| `docs/WORK_LOG.md` | changed | this entry | 261 | not applicable (documentation) |
+| `docs/AGENT_STATE.md` | changed | records TASK-094 progress | 48 | not applicable (documentation) |
+| `docs/tasks/ASSIGNMENTS.md` | changed | marks TASK-094 drafted | 123 | not applicable (documentation) |
+
+- Checks: MEDHORA `npm run lint` pass with the two existing `TopicVideo` warnings, `npm run typecheck` pass, `npm run test` 450 pass, `npm run build` pass. Root `npm run lint` pass, `npm run question-bank:validate-drafts` pass (230 files, 8,800 questions), `npm run build` pass, `npm run test` 64 checks pass, `npx tsx --test tests/*.test.ts` 176 pass. GitHub `CI gate` passed for PR #374, with the Medhora checks job successful.
+- Rule exceptions: F4, `medhora/worker/index.ts` was already over 500 lines and grew by 8 lines for the class route block and the shared teacher-check call. No new package (D3 not used). `docs/ARCHITECTURE.md` was not changed because the handover marks it owner-only.
+- Branch: `agent/openhands/task-094-classes-join-codes`, PR #374 (draft). No live Firestore or Turso write, migration run, rules deploy or hosting deploy was performed.
+
+
 ## 2027-01-02 - Integrator - PR #361 and PR #362
 
 - What: merged eight task branches via PR #361 (squash f240b154): TASK-057 starting check, TASK-054 worked examples, TASK-058 adaptive next question with saved reason, TASK-060 daily task and Singapore-time streak and badges, TASK-020 tutor module, TASK-106 animated tutorials and video library, TASK-067 backup restore drill, TASK-052 reviewer helper flags and queue order. Merged TASK-115 to 118 student world via PR #362 (squash 81f392f2): one points wallet and ledger, Chill corner, Stories, Pet shop and Study circle, plus the teacher study circle panel. Old PRs #313, #314, #317, #328, #339, #343, #345 and #349 closed as merged via #361; #319 closed earlier. No task PR is open now.

@@ -1,4 +1,5 @@
 import type { Client } from '@libsql/client/web';
+import { isStudent } from './access';
 import { hasActiveConsent } from './guardian';
 import { jsonResponse, listLedger, ensureWallet, type WorldDb } from './points';
 import { completeCalmActivity, completeChillGame, readChill, startChillGame } from './chill';
@@ -26,11 +27,6 @@ async function readJsonObject(request: Request): Promise<Record<string, unknown>
   } catch {
     return null;
   }
-}
-
-async function isStudent(db: WorldRouteDb, uid: string): Promise<boolean> {
-  const result = await db.execute({ sql: 'SELECT persona FROM medhora_profiles WHERE uid = ?', args: [uid] });
-  return result.rows.length > 0 && String(result.rows[0]!.persona) === 'student';
 }
 
 export async function walletPayload(db: WorldRouteDb, uid: string) {

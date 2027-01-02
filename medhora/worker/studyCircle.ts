@@ -5,8 +5,8 @@ import {
 import {
   awardPoints, ensureWallet, jsonResponse, minutesBetween, readWallet, singaporeDayKey, type WorldDb,
 } from './points';
+import { newJoinCode, normalizeJoinCode } from './joinCode';
 
-const codePattern = /^[A-Z0-9]{6}$/;
 const idPattern = /^[A-Za-z0-9_-]{8,64}$/;
 const MAX_SESSIONS_PER_DAY = 6;
 
@@ -21,12 +21,6 @@ export function singaporeWeekStart(now: Date = new Date()): string {
   const weekday = new Date(`${day}T00:00:00Z`).getUTCDay();
   const back = (weekday + 6) % 7;
   return new Date(Date.parse(`${day}T00:00:00Z`) - back * 86400000).toISOString().slice(0, 10);
-}
-
-function newJoinCode(): string {
-  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  const bytes = crypto.getRandomValues(new Uint8Array(6));
-  return Array.from(bytes, (byte) => alphabet[byte % alphabet.length]).join('');
 }
 
 type CircleRow = { id: string; name: string; join_code: string; created_at: string };
@@ -129,8 +123,8 @@ export async function readStudyCircle(db: WorldDb, uid: string, now: Date = new 
 }
 
 export async function joinCircle(db: WorldDb, uid: string, body: Record<string, unknown>) {
-  const code = String(body.code ?? '').trim().toUpperCase();
-  if (!codePattern.test(code)) return jsonResponse({ error: 'Enter the six-character join code from your teacher.' }, 400);
+  const code = normalizeJoinCode(body.code);
+  if (!code) return jsonResponse({ error: 'Enter the six-character join code from your teacher.' }, 400);
   const found = await db.execute({
     sql: 'SELECT id, name FROM study_circles WHERE join_code = ? AND closed_at IS NULL',
     args: [code],
