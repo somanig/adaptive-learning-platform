@@ -1,0 +1,169 @@
+.parent-guide {
+  margin-bottom: 26px;
+  padding: 22px 25px 20px;
+  border: 1px solid #e6dcf4;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #fff 0%, #f7f2ff 55%, #eef7ff 100%);
+  box-shadow: 0 8px 25px rgba(68, 42, 100, 0.05);
+}
+
+.parent-guide-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.parent-guide-heading h2 {
+  margin: 4px 0 0;
+  color: #2d2045;
+  font-size: 21px;
+  letter-spacing: -0.03em;
+}
+
+.parent-guide-progress {
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: #5b3a92;
+  background: #efe6ff;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.parent-guide-steps {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.parent-guide-steps li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 13px;
+  padding: 14px 16px;
+  border: 1px solid #efe8f8;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.parent-guide-steps li[data-state='current'] {
+  border-color: #c8aef0;
+  background: linear-gradient(120deg, #fff, #f6efff);
+  box-shadow: 0 6px 18px rgba(113, 66, 181, 0.1);
+}
+
+.parent-guide-steps li[data-state='todo'] {
+  background: #fcfbff;
+}
+
+.parent-guide-marker {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: #7142b5;
+  background: #f0e8ff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.parent-guide-steps li[data-state='done'] .parent-guide-marker {
+  color: #287254;
+  background: #e8f8ef;
+}
+
+.parent-guide-steps h3 {
+  margin: 0;
+  color: #34264a;
+  font-size: 15px;
+}
+
+.parent-guide-steps p {
+  margin: 5px 0 0;
+  color: #7c7189;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.parent-guide-state {
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: #8b7d9c;
+  background: #f5f1fa;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.parent-guide-steps li[data-state='current'] .parent-guide-state {
+  color: #5b3a92;
+  background: #efe6ff;
+}
+
+.parent-guide-steps li[data-state='done'] .parent-guide-state {
+  color: #287254;
+  background: #e8f8ef;
+}
+
+.parent-guide.is-complete {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 22px;
+  border-color: #cdebdc;
+  background: linear-gradient(120deg, #f2fdf7, #f7fbff);
+}
+
+.parent-guide.is-complete h2 {
+  margin: 0;
+  color: #276b51;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.parent-guide.is-complete p {
+  margin: 5px 0 0;
+  color: #5d7a6c;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.parent-guide-badge {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: #276b51;
+  background: #d9f5e6;
+  font-size: 17px;
+}
+
+@media (max-width: 720px) {
+  .parent-guide {
+    padding: 18px 16px;
+  }
+
+  .parent-guide-heading {
+    flex-direction: column;
+    align-items: start;
+    gap: 8px;
+  }
+
+  .parent-guide-steps li {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  .parent-guide-state {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
