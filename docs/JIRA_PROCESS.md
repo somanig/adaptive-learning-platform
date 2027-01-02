@@ -1,0 +1,98 @@
+# Jira management process
+
+Project: **medhora** (key `KAN`) at https://gksomani.atlassian.net.
+
+Jira is the owner's live view of open work. The repository stays the source of truth for agents: `docs/tasks/ASSIGNMENTS.md` for assignments and `docs/tasks/ROADMAP_TASKS.md` plus the task docs for the full task block.
+
+## What is in Jira
+
+One Jira task for each open roadmap task, plus the owner gate TASK-066. Done tasks (TASK-001 to 037, 040 to 042, 044 to 049, 051 to 055, 057 to 062, 064 to 065, 067 to 069, 077, 079 to 081, 086, 090, 093 to 094, 106, 115 to 118 and the donations work) are not loaded; they stay in the repository history.
+
+Jira keys TASK-001 to TASK-003 are the template examples. They are not part of this process.
+
+## Status and what it means
+
+| Jira status | Meaning | Who moves it |
+| --- | --- | --- |
+| To Do | Assigned, not started. A `blocked-by-...` label means a prerequisite is not merged yet. A `ready` label means it can start now. | Freebuff sets at load and when a prerequisite merges |
+| In Progress | A room claimed the task on issue #302 and is working on it. | Freebuff when the claim is noted |
+| In Review | Pull request is open for this task. | Freebuff when the PR opens |
+| Done | PR is merged on main, CI is green and any deploy is checked. | Freebuff after merge |
+
+Agents do not need a Jira login. They claim on issue #302 and work by the one-sentence rule in `AGENTS.md`. Freebuff mirrors their state into Jira.
+
+## Labels
+
+- `openhands`: the task is in the OpenHands queue.
+- `owner`: the task is an owner account action (TASK-066 only).
+- `batch-2`, `batch-3`, `batch-4`, `batch-5`, `moved`: which queue batch the task came from.
+- `ready`: all prerequisites are merged. The task can start now.
+- `blocked-by-TASK-xxx`: a prerequisite is not merged. Freebuff removes this label and adds `ready` when the prerequisite merges.
+- `blocker`: the task opens other work.
+- `gate`: safety or privacy gate before any real child uses the product.
+
+## Priority
+
+- Highest: TASK-038. It opens TASK-071 and TASK-072, and through those most of batch five.
+- High: TASK-050, TASK-085, TASK-043 and TASK-066. These are safety gates or pilot retirement.
+- Medium: every other task.
+
+## Freebuff update rules
+
+1. When a PR opens for a task, set its Jira status to In Review and add the PR link in a comment.
+2. When the PR merges, set the task to Done and add the merge commit in a comment.
+3. For each waiting task whose last prerequisite merged, remove the `blocked-by-...` label, add `ready`, and post a comment that it can start.
+4. When a task is claimed on issue #302, set it to In Progress.
+5. Keep `docs/tasks/ASSIGNMENTS.md` and Jira in step after each change. Jira is never edited by a room or other agent.
+
+## Open task map
+
+| Task | Jira | Batch | State at load |
+| --- | --- | --- | --- |
+| TASK-076 | KAN-4 | batch-2 | ready |
+| TASK-082 | KAN-5 | batch-2 | ready |
+| TASK-083 | KAN-6 | batch-2 | ready |
+| TASK-084 | KAN-7 | batch-2 | ready |
+| TASK-105 | KAN-8 | batch-2 | ready |
+| TASK-119 | KAN-9 | batch-2 | ready |
+| TASK-078 | KAN-10 | batch-2 | ready |
+| TASK-085 | KAN-11 | batch-3 | ready |
+| TASK-089 | KAN-12 | batch-3 | ready |
+| TASK-091 | KAN-13 | batch-3 | blocked by TASK-082 |
+| TASK-092 | KAN-14 | batch-3 | ready |
+| TASK-097 | KAN-15 | batch-3 | ready |
+| TASK-101 | KAN-16 | batch-3 | ready |
+| TASK-109 | KAN-17 | batch-3 | blocked by TASK-083 |
+| TASK-120 | KAN-18 | batch-3 | blocked by TASK-119 |
+| TASK-087 | KAN-19 | batch-3 | ready |
+| TASK-108 | KAN-20 | batch-3 | blocked by TASK-078 |
+| TASK-098 | KAN-21 | batch-4 | ready |
+| TASK-102 | KAN-22 | batch-4 | ready |
+| TASK-104 | KAN-23 | batch-4 | blocked by TASK-073 |
+| TASK-095 | KAN-24 | batch-4 | blocked by TASK-073 |
+| TASK-096 | KAN-25 | batch-4 | blocked by TASK-095 |
+| TASK-100 | KAN-26 | batch-4 | blocked by TASK-095 |
+| TASK-103 | KAN-27 | batch-4 | blocked by TASK-096 |
+| TASK-099 | KAN-28 | batch-4 | blocked by TASK-095 and TASK-100 |
+| TASK-070 | KAN-29 | batch-5 | blocked by TASK-072 |
+| TASK-071 | KAN-30 | batch-5 | blocked by TASK-038 |
+| TASK-072 | KAN-31 | batch-5 | blocked by TASK-038 |
+| TASK-073 | KAN-32 | batch-5 | blocked by TASK-070 |
+| TASK-074 | KAN-33 | batch-5 | blocked by TASK-073 |
+| TASK-075 | KAN-34 | batch-5 | blocked by TASK-074 |
+| TASK-088 | KAN-35 | batch-5 | blocked by TASK-073 |
+| TASK-107 | KAN-36 | batch-5 | blocked by TASK-072 |
+| TASK-110 | KAN-37 | batch-5 | blocked by TASK-073 |
+| TASK-111 | KAN-38 | batch-5 | blocked by TASK-110 |
+| TASK-112 | KAN-39 | batch-5 | blocked by TASK-111 |
+| TASK-113 | KAN-40 | batch-5 | blocked by TASK-085 |
+| TASK-114 | KAN-41 | batch-5 | blocked by TASK-085 |
+| TASK-121 | KAN-42 | batch-5 | blocked by TASK-050 |
+| TASK-038 | KAN-43 | moved | ready, key blocker |
+| TASK-039 | KAN-44 | moved | ready |
+| TASK-050 | KAN-45 | moved | ready |
+| TASK-043 | KAN-46 | moved | ready |
+| TASK-068 | KAN-47 | moved | ready |
+| TASK-066 | KAN-48 | owner | owner action |
+
+Count at load: 45 open tasks. 21 ready now (20 OpenHands tasks plus the owner gate), 24 blocked on prerequisites.
