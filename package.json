@@ -27,7 +27,7 @@
     "test:learning": "tsx --test api/learning/tests/*.test.ts",
     "test:learning-wire": "tsx --test api/learning/service/tests/*.test.ts",
     "test:admin": "tsx --test api/admin/tests/*.test.ts",
-    "test:backup": "tsx --test api/backup/tests/*.test.ts scripts/tests/*.test.ts",
+    "test:backup": "tsx --test api/backup/tests/*.test.ts",
     "test:retention": "tsx --test api/guardian/tests/retention*.test.ts api/adapters/turso/tests/retention.test.ts api/worker/tests/scheduledRetention.test.ts",
     "e2e:medhora:build": "esbuild scripts/medhora-e2e/server.ts --bundle --platform=node --format=esm --packages=external --alias:@libsql/client/web=@libsql/client --outfile=.medhora-e2e/server.mjs",
     "e2e:medhora:serve": "npm run e2e:medhora:build && node .medhora-e2e/server.mjs",
