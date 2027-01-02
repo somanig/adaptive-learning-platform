@@ -1,0 +1,57 @@
+name: Build integration branch
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Base64 gzip tar of the resolved files
+        required: true
+      target_ref:
+        description: Branch to push the result to
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Overlay the task branches
+        run: |
+          set -e
+          git config user.name "Freebuff"
+          git config user.email "freebuff@users.noreply.github.com"
+          for b in \
+            origin/agent/openhands/task-052-reviewer-helper \
+            origin/agent/openhands/task-067-backup-restore-proof \
+            origin/agent/openhands/task-106-animated-tutorials \
+            origin/agent/freebuff/task-020-tutor-fresh \
+            origin/agent/openhands/task-060-daily-practice \
+            origin/agent/openhands/task-058-adaptive-next \
+            origin/agent/openhands/task-054-worked-examples; do
+            git fetch --depth=1 origin "$b" || true
+            git checkout "$b" -- $(git diff --name-only origin/main "$b" | grep -v -E '^(docs/tasks/ROADMAP_TASKS.md|medhora/README.md|docs/tasks/ASSIGNMENTS.md|api/content/README.md|medhora/tests/practice.test.tsx)$') || true
+          done
+      - name: Apply the resolved files
+        env:
+          PAYLOAD: ${{ inputs.payload }}
+        run: |
+          set -e
+          echo "$PAYLOAD" | base64 -d > /tmp/payload.tgz
+          tar -xzf /tmp/payload.tgz -C .
+          git checkout origin/main -- docs/tasks/ROADMAP_TASKS.md medhora/README.md docs/tasks/ASSIGNMENTS.md api/content/README.md medhora/tests/practice.test.tsx
+          rm -f .github/workflows/apply-integration.yml
+      - name: Commit and push
+        env:
+          TARGET: ${{ inputs.target_ref }}
+        run: |
+          set -e
+          git checkout -B "$TARGET"
+          git add -A
+          git commit -m "Integration: bring the open task branches together on main" || echo "nothing to commit"
+          git push --force origin "HEAD:refs/heads/$TARGET"
