@@ -29,13 +29,13 @@ const draftsByTopic = new Map(Object.keys(P5_TOPIC_AUTHORS).map((topicId) => [to
 const allDrafts = [...draftsByTopic.values()].flat();
 
 describe('P5 question drafts match the authoring pipeline', () => {
-  it('authors 800 drafts for every registered P5 Standard topic', () => {
+  it('authors 800 drafts for every registered P5 topic', () => {
     const catalog = new Map(SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.map((topic) => [topic.id, topic]));
     for (const topicId of Object.keys(P5_TOPIC_AUTHORS)) {
       const topic = catalog.get(topicId);
       assert.ok(topic, 'registered topic ' + topicId + ' is not in the catalog');
       assert.equal(topic.grade, 'P5', topicId);
-      assert.equal(topic.pathway, 'Standard', topicId);
+      assert.ok(['Standard', 'Foundation'].includes(topic.pathway), topicId + ' has an unexpected pathway');
       assert.equal((draftsByTopic.get(topicId) as DraftQuestion[]).length, 800, topicId + ' should hold 800 drafts');
     }
     assert.equal(allDrafts.length, 800 * Object.keys(P5_TOPIC_AUTHORS).length);
@@ -65,13 +65,13 @@ describe('P5 question drafts match the authoring pipeline', () => {
     }
   });
 
-  it('maps every draft to a P5 Standard topic in the official catalog', () => {
+  it('maps every draft to a P5 topic in the official catalog', () => {
     const catalog = new Map(SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.map((topic) => [topic.id, topic]));
     for (const draft of allDrafts) {
       const topic = catalog.get(draft.microTopicId);
       assert.ok(topic, 'unknown micro topic ' + draft.microTopicId);
       assert.equal(draft.grade, 'P5');
-      assert.equal(draft.pathway, 'Standard');
+      assert.equal(draft.pathway, topic.pathway, draft.questionId);
       assert.equal(draft.officialTopicId, topic.officialTopicId, draft.questionId);
       assert.equal(topic.grade, 'P5');
     }
@@ -522,6 +522,87 @@ const FRACTION_ADDSUB_MIXED_CHECKS: readonly FamilyCheck[] = [
   { pattern: /^Remember the mixed-number rule: write (\d+) (\d+)\/10 as an improper fraction\.$/, answerText: (n) => reduced(10 * n[0] + n[1], 10) },
 ];
 
+function divisors(n: number): number {
+  let count = 0;
+  for (let value = 1; value <= n; value += 1) if (n % value === 0) count += 1;
+  return count;
+}
+
+function primeFactor(n: number): number {
+  for (let value = 2; value * value <= n; value += 1) if (n % value === 0) return value;
+  return n;
+}
+
+const PLACE_VALUE_CHECKS: readonly FamilyCheck[] = [
+  { pattern: /^Round (\d+) to the nearest ten\.$/, answer: (n) => Math.round(n[0] / 10) * 10 },
+  { pattern: /^Round (\d+) to the nearest hundred\.$/, answer: (n) => Math.round(n[0] / 100) * 100 },
+  { pattern: /^Round (\d+) to the nearest thousand\.$/, answer: (n) => Math.round(n[0] / 1000) * 1000 },
+  { pattern: /^What is the digit in the tens place of (\d+)\?$/, answer: (n) => Math.floor(n[0] / 10) % 10 },
+  { pattern: /^What is the digit in the hundreds place of (\d+)\?$/, answer: (n) => Math.floor(n[0] / 100) % 10 },
+  { pattern: /^Work out (\d+) rounded to the nearest ten\.$/, answer: (n) => Math.round(n[0] / 10) * 10 },
+  { pattern: /^Work out (\d+) rounded to the nearest hundred\.$/, answer: (n) => Math.round(n[0] / 100) * 100 },
+  { pattern: /^Work out (\d+) rounded to the nearest thousand\.$/, answer: (n) => Math.round(n[0] / 1000) * 1000 },
+  { pattern: /^Work out the digit in the tens place of (\d+)\.$/, answer: (n) => Math.floor(n[0] / 10) % 10 },
+  { pattern: /^Which is larger, (\d+) or (\d+)\?/, answer: (n) => Math.max(n[0], n[1]) },
+  { pattern: /^A school has (\d+) pupils\. Round/, answer: (n) => Math.round(n[0] / 100) * 100 },
+  { pattern: /^A stadium holds (\d+) people\. Round/, answer: (n) => Math.round(n[0] / 1000) * 1000 },
+  { pattern: /^A shop sells (\d+) items in a week\. Round/, answer: (n) => Math.round(n[0] / 10) * 10 },
+  { pattern: /^A library holds (\d+) books\. What is the digit in the thousands place\?$/, answer: (n) => Math.floor(n[0] / 1000) % 10 },
+  { pattern: /^One town has (\d+) people and another has (\d+) people\./, answer: (n) => Math.max(n[0], n[1]) },
+  { pattern: /^Remember the rounding rule: round (\d+) to the nearest ten\.$/, answer: (n) => Math.round(n[0] / 10) * 10 },
+  { pattern: /^Remember the rounding rule: round (\d+) to the nearest hundred\.$/, answer: (n) => Math.round(n[0] / 100) * 100 },
+  { pattern: /^Remember the rounding rule: round (\d+) to the nearest thousand\.$/, answer: (n) => Math.round(n[0] / 1000) * 1000 },
+  { pattern: /^Remember the place-value rule: give the digit in the tens place of (\d+)\.$/, answer: (n) => Math.floor(n[0] / 10) % 10 },
+  { pattern: /^Remember the place-value rule: give the digit in the hundreds place of (\d+)\.$/, answer: (n) => Math.floor(n[0] / 100) % 10 },
+];
+
+const FACTORS_CHECKS: readonly FamilyCheck[] = [
+  { pattern: /^How many factors does (\d+) have\?$/, answer: (n) => divisors(n[0]) },
+  { pattern: /^What is the highest common factor of (\d+) and (\d+)\?$/, answer: (n) => gcd(n[0], n[1]) },
+  { pattern: /^What is the lowest common multiple of (\d+) and (\d+)\?$/, answer: (n) => (n[0] * n[1]) / gcd(n[0], n[1]) },
+  { pattern: /^How many multiples of (\d+) are there from 1 to (\d+)\?$/, answer: (n) => Math.floor(n[n.length - 1] / n[0]) },
+  { pattern: /^What is the largest factor of (\d+) that is smaller than \d+\?$/, answer: (n) => n[0] / primeFactor(n[0]) },
+  { pattern: /^Work out how many factors (\d+) has\.$/, answer: (n) => divisors(n[0]) },
+  { pattern: /^Work out the highest common factor of (\d+) and (\d+)\.$/, answer: (n) => gcd(n[0], n[1]) },
+  { pattern: /^Work out the lowest common multiple of (\d+) and (\d+)\.$/, answer: (n) => (n[0] * n[1]) / gcd(n[0], n[1]) },
+  { pattern: /^Work out how many multiples of (\d+) lie from 1 to (\d+)\.$/, answer: (n) => Math.floor(n[n.length - 1] / n[0]) },
+  { pattern: /^Work out the smallest factor of (\d+) that is greater than one\.$/, answer: (n) => primeFactor(n[0]) },
+  { pattern: /^A teacher arranges (\d+) chairs into rows of equal size\./, answer: (n) => divisors(n[0]) },
+  { pattern: /^Two ribbons are (\d+) cm and (\d+) cm long\./, answer: (n) => gcd(n[0], n[1]) },
+  { pattern: /^Two bells ring every (\d+) minutes and (\d+) minutes\./, answer: (n) => (n[0] * n[1]) / gcd(n[0], n[1]) },
+  { pattern: /^A machine stamps (\d+) labels a minute\. How many whole minutes pass before it stamps (\d+) labels\?$/, answer: (n) => n[1] / n[0] },
+  { pattern: /^A garden has (\d+) plants to set in equal rows\./, answer: (n) => primeFactor(n[0]) },
+  { pattern: /^Remember the factor rule: how many factors does (\d+) have\?$/, answer: (n) => divisors(n[0]) },
+  { pattern: /^Remember the common-factor rule: give the highest common factor of (\d+) and (\d+)\.$/, answer: (n) => gcd(n[0], n[1]) },
+  { pattern: /^Remember the common-multiple rule: give the lowest common multiple of (\d+) and (\d+)\.$/, answer: (n) => (n[0] * n[1]) / gcd(n[0], n[1]) },
+  { pattern: /^Remember the multiple rule: how many multiples of (\d+) are there up to (\d+)\?$/, answer: (n) => Math.floor(n[1] / n[0]) },
+  { pattern: /^Remember the factor rule: give the smallest factor of (\d+) above one\.$/, answer: (n) => primeFactor(n[0]) },
+];
+
+/** Time prompts print the hour first and the minutes past that hour second. */
+const TIME_CHECKS: readonly FamilyCheck[] = [
+  { pattern: /^How many minutes are there in \d+ hours? \d+ minutes\?$/, answer: (n) => 60 * n[0] + n[1] },
+  { pattern: /^Write \d+:\d+ in the afternoon on the twenty-four hour clock\.$/, answer: (n) => (n[0] + 12) * 100 + n[1] },
+  { pattern: /^A bus leaves at \d+:\d+ and the next bus leaves 15 minutes later\./, answer: (n) => n[1] + 15 },
+  { pattern: /^A film starts at \d+:\d+ and lasts 20 minutes\./, answer: (n) => n[1] + 20 },
+  { pattern: /^A clock shows (\d+) minutes past \d+ o'clock\. How many minutes are there until the next hour\?$/, answer: (n) => 60 - n[0] },
+  { pattern: /^Work out how many minutes there are in \d+ hour/, answer: (n) => 60 * n[0] + n[1] },
+  { pattern: /^Work out the time \d+:\d+ in the afternoon on the twenty-four hour clock\.$/, answer: (n) => (n[0] + 12) * 100 + n[1] },
+  { pattern: /^Work out how many minutes are left in the hour when the time is \d+:\d+\.$/, answer: (n) => 60 - n[1] },
+  { pattern: /^Work out how many minutes past \d+ o'clock it is at \d+:\d+\.$/, answer: (n) => n[n.length - 1] },
+  { pattern: /^Work out how many minutes past \d+ o'clock a clock reading \d+:\d+ shows\.$/, answer: (n) => n[n.length - 1] },
+  { pattern: /^A train leaves at \d+:\d+ and the journey takes 35 minutes\./, answer: (n) => n[1] + 35 },
+  { pattern: /^A shop opens at \d+:\d+ in the afternoon\. Write the opening time on the twenty-four hour clock\.$/, answer: (n) => (n[0] + 12) * 100 + n[1] },
+  { pattern: /^A lesson lasts \d+ hour/, answer: (n) => 60 * n[0] + n[1] },
+  { pattern: /^A film ends when the clock shows \d+:\d+\./, answer: (n) => 60 - n[1] },
+  { pattern: /^A bell rings at (\d+) minutes past \d+ o'clock\. How many minutes is that in quarter hours\?$/, answer: (n) => n[0] / 5 },
+  { pattern: /^Remember the time rule: how many minutes are there in \d+ hour/, answer: (n) => 60 * n[0] + n[1] },
+  { pattern: /^Remember the clock rule: write \d+:\d+ in the afternoon on the twenty-four hour clock\.$/, answer: (n) => (n[0] + 12) * 100 + n[1] },
+  { pattern: /^Remember the clock rule: at \d+:\d+, how many minutes remain until the next hour\?$/, answer: (n) => 60 - n[1] },
+  { pattern: /^Remember the clock rule: at \d+:\d+, how many minutes past the hour is it\?$/, answer: (n) => n[n.length - 1] },
+  { pattern: /^Remember the clock rule: how many minutes are in a quarter of an hour after \d+:\d+\?$/, answer: () => 15 },
+];
+
 describe('the P5 draft mathematics holds up under an independent check', () => {
   const topics: Array<[string, readonly FamilyCheck[]]> = [
     ['sg-math-p5-ops-order', ORDER_OF_OPERATIONS_CHECKS],
@@ -540,6 +621,9 @@ describe('the P5 draft mathematics holds up under an independent check', () => {
     ['sg-math-p5-volume', VOLUME_UNITS_CHECKS],
     ['sg-math-p5-fraction-division', FRACTION_DIVISION_CHECKS],
     ['sg-math-p5-fraction-addsub-mixed', FRACTION_ADDSUB_MIXED_CHECKS],
+    ['sg-math-p5f-place', PLACE_VALUE_CHECKS],
+    ['sg-math-p5f-factors', FACTORS_CHECKS],
+    ['sg-math-p5f-time', TIME_CHECKS],
   ];
 
   it('uses one recognisable prompt family per archetype, forty questions each', () => {

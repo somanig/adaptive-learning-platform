@@ -781,6 +781,139 @@ const FRACTION_ADDSUB_MIXED: TopicAuthor = {
   },
 };
 
+function smallestPrimeFactor(n: number): number {
+  for (let divisor = 2; divisor * divisor <= n; divisor += 1) if (n % divisor === 0) return divisor;
+  return n;
+}
+
+const divisorCount = (n: number) => {
+  let count = 0;
+  for (let divisor = 1; divisor <= n; divisor += 1) if (n % divisor === 0) count += 1;
+  return count;
+};
+
+const PLACE_VALUE: TopicAuthor = {
+  hints: {
+    identify: 'Find the digit column the question asks about, or the column you are rounding to.',
+    method: 'A rounded number keeps the digits above the rounding column and replaces the rest with zeros.',
+    apply: 'Look at the digit just after the column: five or more rounds up, anything smaller stays the same.',
+    check: 'Read your answer back and confirm it sits closer to the original number than the next round multiple.',
+  },
+  archetypes: {
+    guided_practice: [
+      (k) => { const n = 101 + 2 * k; return task(`Round ${n} to the nearest ten.`, Math.round(n / 10) * 10, `${n} is between ${Math.floor(n / 10) * 10} and ${Math.ceil(n / 10) * 10}, and nearer to ${Math.round(n / 10) * 10}.`); },
+      (k) => { const n = 151 + 2 * k; return task(`Round ${n} to the nearest hundred.`, Math.round(n / 100) * 100, `${n} is nearer to ${Math.round(n / 100) * 100} than to the next hundred.`); },
+      (k) => { const n = 1003 + 3 * k; return task(`Round ${n} to the nearest thousand.`, Math.round(n / 1000) * 1000, `${n} rounded to the nearest thousand is ${Math.round(n / 1000) * 1000}.`); },
+      (k) => { const n = 1000 + 7 * k; return task(`What is the digit in the tens place of ${n}?`, Math.floor(n / 10) % 10, `The tens digit of ${n} is ${Math.floor(n / 10) % 10}.`); },
+      (k) => { const n = 2000 + 9 * k; return task(`What is the digit in the hundreds place of ${n}?`, Math.floor(n / 100) % 10, `The hundreds digit of ${n} is ${Math.floor(n / 100) % 10}.`); },
+    ],
+    independent_check: [
+      (k) => { const n = 205 + 2 * k; return task(`Work out ${n} rounded to the nearest ten.`, Math.round(n / 10) * 10, `The nearest ten to ${n} is ${Math.round(n / 10) * 10}.`); },
+      (k) => { const n = 255 + 2 * k; return task(`Work out ${n} rounded to the nearest hundred.`, Math.round(n / 100) * 100, `The nearest hundred to ${n} is ${Math.round(n / 100) * 100}.`); },
+      (k) => { const n = 2504 + 3 * k; return task(`Work out ${n} rounded to the nearest thousand.`, Math.round(n / 1000) * 1000, `The nearest thousand to ${n} is ${Math.round(n / 1000) * 1000}.`); },
+      (k) => { const n = 3000 + 7 * k; return task(`Work out the digit in the tens place of ${n}.`, Math.floor(n / 10) % 10, `The tens digit of ${n} is ${Math.floor(n / 10) % 10}.`); },
+      (k) => { const a = 40 + 3 * k; const b = 400 + 2 * k; return task(`Which is larger, ${a} or ${b}? Give the larger number.`, Math.max(a, b), `${b} is larger, because it has a digit in the hundreds place.`); },
+    ],
+    transfer: [
+      (k) => { const n = 307 + 2 * k; return task(`A school has ${n} pupils. Round the number of pupils to the nearest hundred.`, Math.round(n / 100) * 100, `The nearest hundred to ${n} is ${Math.round(n / 100) * 100} pupils.`); },
+      (k) => { const n = 3506 + 3 * k; return task(`A stadium holds ${n} people. Round that number to the nearest thousand.`, Math.round(n / 1000) * 1000, `The nearest thousand to ${n} is ${Math.round(n / 1000) * 1000} people.`); },
+      (k) => { const n = 409 + 2 * k; return task(`A shop sells ${n} items in a week. Round the number of items to the nearest ten.`, Math.round(n / 10) * 10, `The nearest ten to ${n} is ${Math.round(n / 10) * 10} items.`); },
+      (k) => { const n = 4000 + 11 * k; return task(`A library holds ${n} books. What is the digit in the thousands place?`, Math.floor(n / 1000) % 10, `The thousands digit of ${n} is ${Math.floor(n / 1000) % 10}.`); },
+      (k) => { const a = 500 + 4 * k; const b = 50 + 4 * k; return task(`One town has ${a} people and another has ${b} people. Give the larger number.`, Math.max(a, b), `${a} is larger, because it has three digits rather than two.`); },
+    ],
+    retention_check: [
+      (k) => { const n = 511 + 2 * k; return task(`Remember the rounding rule: round ${n} to the nearest ten.`, Math.round(n / 10) * 10, `The nearest ten to ${n} is ${Math.round(n / 10) * 10}.`); },
+      (k) => { const n = 651 + 2 * k; return task(`Remember the rounding rule: round ${n} to the nearest hundred.`, Math.round(n / 100) * 100, `The nearest hundred to ${n} is ${Math.round(n / 100) * 100}.`); },
+      (k) => { const n = 4507 + 3 * k; return task(`Remember the rounding rule: round ${n} to the nearest thousand.`, Math.round(n / 1000) * 1000, `The nearest thousand to ${n} is ${Math.round(n / 1000) * 1000}.`); },
+      (k) => { const n = 5000 + 7 * k; return task(`Remember the place-value rule: give the digit in the tens place of ${n}.`, Math.floor(n / 10) % 10, `The tens digit of ${n} is ${Math.floor(n / 10) % 10}.`); },
+      (k) => { const n = 6000 + 9 * k; return task(`Remember the place-value rule: give the digit in the hundreds place of ${n}.`, Math.floor(n / 100) % 10, `The hundreds digit of ${n} is ${Math.floor(n / 100) % 10}.`); },
+    ],
+  },
+};
+
+const FACTORS: TopicAuthor = {
+  hints: {
+    identify: 'Decide whether the question asks for factors, multiples, a common factor or a common multiple.',
+    method: 'A factor divides a number exactly, and a multiple is what you reach by counting up in that number.',
+    apply: 'List the factor pairs for each number, then compare the two lists for the largest shared value or the lowest shared multiple.',
+    check: 'Divide the numbers by your common factor, or divide your multiple by each number, and confirm there is no remainder.',
+  },
+  archetypes: {
+    guided_practice: [
+      (k) => { const n = 12 + k; return task(`How many factors does ${n} have?`, divisorCount(n), `The factors of ${n} are exactly the numbers that divide it with no remainder, and there are ${divisorCount(n)} of them.`); },
+      (k) => { const m = 5 + k; const a = 2 * m; const b = 3 * m; return task(`What is the highest common factor of ${a} and ${b}?`, m, `${a} and ${b} share the factor ${m}, and nothing larger divides both.`); },
+      (k) => { const m = 3 + k; const a = 4 * m; const b = 6 * m; return task(`What is the lowest common multiple of ${a} and ${b}?`, 12 * m, `Counting up in both numbers, the first value they share is ${12 * m}.`); },
+      (k) => { const d = 3 + k; const n = 10 * d; return task(`How many multiples of ${d} are there from 1 to ${n}?`, n / d, `The multiples run ${d}, ${2 * d}, ${3 * d} and so on up to ${n}, which is ${n / d} multiples.`); },
+      (k) => { const n = 20 + k; return task(`What is the largest factor of ${n} that is smaller than ${n}?`, n / smallestPrimeFactor(n), `The smallest factor of ${n} above one is ${smallestPrimeFactor(n)}, so the largest factor below ${n} is ${n / smallestPrimeFactor(n)}.`); },
+    ],
+    independent_check: [
+      (k) => { const n = 16 + k; return task(`Work out how many factors ${n} has.`, divisorCount(n), `${n} has ${divisorCount(n)} factors.`); },
+      (k) => { const m = 4 + k; const a = 3 * m; const b = 5 * m; return task(`Work out the highest common factor of ${a} and ${b}.`, m, `The largest number dividing both is ${m}.`); },
+      (k) => { const m = 2 + k; const a = 3 * m; const b = 4 * m; return task(`Work out the lowest common multiple of ${a} and ${b}.`, 12 * m, `The lowest shared multiple is ${12 * m}.`); },
+      (k) => { const d = 2 + k; const n = 12 * d; return task(`Work out how many multiples of ${d} lie from 1 to ${n}.`, n / d, `There are ${n / d} multiples of ${d} up to ${n}.`); },
+      (k) => { const n = 30 + k; return task(`Work out the smallest factor of ${n} that is greater than one.`, smallestPrimeFactor(n), `The smallest factor above one is ${smallestPrimeFactor(n)}.`); },
+    ],
+    transfer: [
+      (k) => { const n = 18 + k; return task(`A teacher arranges ${n} chairs into rows of equal size. How many factors of ${n} could the number of rows be?`, divisorCount(n), `Each factor of ${n} gives one possible number of rows, so there are ${divisorCount(n)} choices.`); },
+      (k) => { const m = 6 + k; const a = 4 * m; const b = 6 * m; return task(`Two ribbons are ${a} cm and ${b} cm long. They are cut into equal pieces with none wasted. What is the longest piece in cm?`, 2 * m, `Both lengths are multiples of ${2 * m} cm and nothing longer divides both, so the longest piece is ${2 * m} cm.`); },
+      (k) => { const m = 4 + k; const a = 5 * m; const b = 6 * m; return task(`Two bells ring every ${a} minutes and ${b} minutes. After how many minutes do they next ring together?`, 30 * m, `The first shared time is the lowest common multiple, ${30 * m} minutes.`); },
+      (k) => { const d = 4 + k; const n = 8 * d; return task(`A machine stamps ${d} labels a minute. How many whole minutes pass before it stamps ${n} labels?`, n / d, `${n} ÷ ${d} = ${n / d} minutes.`); },
+      (k) => { const n = 40 + k; return task(`A garden has ${n} plants to set in equal rows. What is the smallest number of rows above one that works?`, smallestPrimeFactor(n), `The smallest number of rows above one is the smallest factor above one, which is ${smallestPrimeFactor(n)}.`); },
+    ],
+    retention_check: [
+      (k) => { const n = 24 + k; return task(`Remember the factor rule: how many factors does ${n} have?`, divisorCount(n), `${n} has ${divisorCount(n)} factors.`); },
+      (k) => { const m = 7 + k; const a = 2 * m; const b = 5 * m; return task(`Remember the common-factor rule: give the highest common factor of ${a} and ${b}.`, m, `The highest common factor is ${m}.`); },
+      (k) => { const m = 5 + k; const a = 2 * m; const b = 3 * m; return task(`Remember the common-multiple rule: give the lowest common multiple of ${a} and ${b}.`, 6 * m, `The lowest common multiple is ${6 * m}.`); },
+      (k) => { const d = 6 + k; const n = 5 * d; return task(`Remember the multiple rule: how many multiples of ${d} are there up to ${n}?`, n / d, `There are ${n / d} multiples.`); },
+      (k) => { const n = 50 + k; return task(`Remember the factor rule: give the smallest factor of ${n} above one.`, smallestPrimeFactor(n), `The smallest factor above one is ${smallestPrimeFactor(n)}.`); },
+    ],
+  },
+};
+
+const pad = (value: number) => String(value).padStart(2, '0');
+const hourWord = (hours: number) => (hours === 1 ? 'hour' : 'hours');
+const clockHour = (k: number) => 1 + ((k - 1) % 10);
+const clockMinute = (k: number) => 5 * (1 + Math.floor((k - 1) / 10));
+
+const TIME: TopicAuthor = {
+  hints: {
+    identify: 'Decide what the question gives you: a time on the clock, a length of time, or a change between two times.',
+    method: 'An hour holds sixty minutes, and the afternoon hours on a 24-hour clock are the twelve-hour value plus twelve.',
+    apply: 'Convert the hours to minutes, add or subtract the minutes in the question, then read the result back as a time or a number of minutes.',
+    check: 'Convert your answer back to hours and minutes and confirm it matches the times in the question.',
+  },
+  archetypes: {
+    guided_practice: [
+      (k) => { const h = clockHour(k); const m = clockMinute(k); return task(`How many minutes are there in ${h} ${hourWord(h)} ${m} minutes?`, 60 * h + m, `${h} hours is ${60 * h} minutes, then add ${m} to get ${60 * h + m} minutes.`); },
+      (k) => { const h = clockHour(k); const m = clockMinute(k); return task(`Write ${h}:${pad(m)} in the afternoon on the twenty-four hour clock.`, (h + 12) * 100 + m, `Add twelve to the hour: ${h} + 12 = ${h + 12}, so the time is ${h + 12}${pad(m)}.`); },
+      (k) => { const h = clockHour(k); const m = clockMinute(k); return task(`A bus leaves at ${h}:${pad(m)} and the next bus leaves 15 minutes later. How many minutes after ${h} o'clock does the next bus leave?`, m + 15, `${m} + 15 = ${m + 15} minutes after ${h} o'clock.`); },
+      (k) => { const h = clockHour(k); const m = clockMinute(k); return task(`A film starts at ${h}:${pad(m)} and lasts 20 minutes. How many minutes after ${h} o'clock does it end?`, m + 20, `${m} + 20 = ${m + 20} minutes after ${h} o'clock.`); },
+      (k) => { const h = clockHour(k); const m = clockMinute(k); return task(`A clock shows ${m} minutes past ${h} o'clock. How many minutes are there until the next hour?`, 60 - m, `An hour is 60 minutes, so 60 − ${m} = ${60 - m} minutes remain.`); },
+    ],
+    independent_check: [
+      (k) => { const h = clockHour(k); const m = clockMinute(k); return task(`Work out how many minutes there are in ${h} ${hourWord(h)} ${m} minutes.`, 60 * h + m, `${60 * h} + ${m} = ${60 * h + m} minutes.`); },
+      (k) => { const h = clockHour(k); const m = clockMinute(k); return task(`Work out the time ${h}:${pad(m)} in the afternoon on the twenty-four hour clock.`, (h + 12) * 100 + m, `${h} + 12 = ${h + 12}, giving ${h + 12}${pad(m)}.`); },
+      (k) => { const h = clockHour(k); const m = clockMinute(k); return task(`Work out how many minutes are left in the hour when the time is ${h}:${pad(m)}.`, 60 - m, `60 − ${m} = ${60 - m} minutes.`); },
+      (k) => { const h = clockHour(k); const m = clockMinute(k); return task(`Work out how many minutes past ${h} o'clock it is at ${h}:${pad(m)}.`, m, `The minutes past the hour are ${m}.`); },
+      (k) => { const h = clockHour(k); const m = clockMinute(k); return task(`Work out how many minutes past ${h} o'clock a clock reading ${h}:${pad(m)} shows.`, m, `The clock reads ${m} minutes past the hour.`); },
+    ],
+    transfer: [
+      (k) => { const h = clockHour(k); const m = clockMinute(k); return task(`A train leaves at ${h}:${pad(m)} and the journey takes 35 minutes. How many minutes past ${h} o'clock does it arrive?`, m + 35, `${m} + 35 = ${m + 35} minutes past ${h} o'clock.`); },
+      (k) => { const h = clockHour(k); const m = clockMinute(k); return task(`A shop opens at ${h}:${pad(m)} in the afternoon. Write the opening time on the twenty-four hour clock.`, (h + 12) * 100 + m, `The afternoon hour is ${h + 12}, so the time is ${h + 12}${pad(m)}.`); },
+      (k) => { const h = clockHour(k); const m = clockMinute(k); return task(`A lesson lasts ${h} ${hourWord(h)} and ${m} minutes. How many minutes is that in total?`, 60 * h + m, `${60 * h} + ${m} = ${60 * h + m} minutes.`); },
+      (k) => { const h = clockHour(k); const m = clockMinute(k); return task(`A film ends when the clock shows ${h}:${pad(m)}. How many minutes are there until the next hour?`, 60 - m, `60 − ${m} = ${60 - m} minutes.`); },
+      (k) => { const h = clockHour(k); const m = clockMinute(k); return task(`A bell rings at ${m} minutes past ${h} o'clock. How many minutes is that in quarter hours?`, m / 5, `Every quarter of an hour is 5 minutes, so ${m} ÷ 5 = ${m / 5} quarter hours.`); },
+    ],
+    retention_check: [
+      (k) => { const h = clockHour(k); const m = clockMinute(k); return task(`Remember the time rule: how many minutes are there in ${h} ${hourWord(h)} ${m} minutes?`, 60 * h + m, `${60 * h} + ${m} = ${60 * h + m} minutes.`); },
+      (k) => { const h = clockHour(k); const m = clockMinute(k); return task(`Remember the clock rule: write ${h}:${pad(m)} in the afternoon on the twenty-four hour clock.`, (h + 12) * 100 + m, `The afternoon hour is ${h + 12}, so the time is ${h + 12}${pad(m)}.`); },
+      (k) => { const h = clockHour(k); const m = clockMinute(k); return task(`Remember the clock rule: at ${h}:${pad(m)}, how many minutes remain until the next hour?`, 60 - m, `60 − ${m} = ${60 - m} minutes.`); },
+      (k) => { const h = clockHour(k); const m = clockMinute(k); return task(`Remember the clock rule: at ${h}:${pad(m)}, how many minutes past the hour is it?`, m, `The clock shows ${m} minutes past the hour.`); },
+      (k) => { const h = clockHour(k); const m = clockMinute(k); return task(`Remember the clock rule: how many minutes are in a quarter of an hour after ${h}:${pad(m)}?`, 15, `A quarter of an hour is 15 minutes.`); },
+    ],
+  },
+};
+
 export const P5_TOPIC_AUTHORS: Record<string, TopicAuthor> = {
   'sg-math-p5-ops-order': ORDER_OF_OPERATIONS,
   'sg-math-p5-percentage': PERCENTAGE,
@@ -798,6 +931,9 @@ export const P5_TOPIC_AUTHORS: Record<string, TopicAuthor> = {
   'sg-math-p5-volume': VOLUME_UNITS,
   'sg-math-p5-fraction-division': FRACTION_DIVISION,
   'sg-math-p5-fraction-addsub-mixed': FRACTION_ADDSUB_MIXED,
+  'sg-math-p5f-place': PLACE_VALUE,
+  'sg-math-p5f-factors': FACTORS,
+  'sg-math-p5f-time': TIME,
 };
 
 function hintLadder(hints: TopicAuthor['hints'], purpose: P5Purpose): Record<string, string> {

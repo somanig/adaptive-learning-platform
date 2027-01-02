@@ -29,6 +29,14 @@ This branch adds the authoring pipeline for P5 and runs it on all sixteen P5 Sta
 
 Twelve thousand eight hundred drafts: every P5 Standard topic in the official catalogue.
 
+Foundation has started:
+
+| Topic | Strand | Drafts |
+| --- | --- | --- |
+| `sg-math-p5f-place` | Number and Algebra | 800 |
+| `sg-math-p5f-factors` | Number and Algebra | 800 |
+| `sg-math-p5f-time` | Measurement and Geometry | 800 |
+
 Each topic ships ten level files of 80 drafts: twenty per purpose (guided practice, independent check, transfer, retention recall) at each of ten internal difficulty levels. That is the volume `scripts/validate-question-bank-drafts.ts` requires for a non-P6 grade, so every batch passes or fails on the same rule as P6.
 
 `scripts/draft-p5-topics.ts` holds one authoring record per topic: five prompt families per purpose plus the four-layer hint set. `npm run question-bank:draft-p5` dry-runs every registered topic; `npm run question-bank:draft-p5 -- --write <topic-id>` writes the level files and refuses to overwrite an existing topic directory.
@@ -37,7 +45,7 @@ Each topic ships ten level files of 80 drafts: twenty per purpose (guided practi
 
 ## What is still open
 
-Seventeen Foundation topics remain, plus one textbook-supported extension.
+Fourteen Foundation topics remain, plus one textbook-supported extension.
 
 Foundation keeps its own bank of `sg-math-p5f-*` topics with simpler language, authored after the Standard pathway, because the repository rule keeps the two pathways separate. Every parent topic now has a Standard bank to model them on.
 
