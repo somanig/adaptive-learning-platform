@@ -12,9 +12,10 @@ Last updated: 2 January 2027.
 - Still open: TASK-043 (retire the pilot Worker and prototype folders, now unblocked), TASK-066 (make the repo private; the repo is still public), and the pilot-lead tasks TASK-038 (accessibility), TASK-039 (end-to-end tests) and TASK-050 (tutor consent).
 - Freebuff: next is TASK-043 (retire the pilot Worker and prototype folders). Its prerequisites, TASK-032, TASK-034 and TASK-035, are merged, so it is ready to start.
 - OpenHands, assigned 2 January 2027, one task at a time, each on its own branch from latest main: TASK-056 step feedback and one small hint, TASK-062 parent monthly progress summary, TASK-069 alert thresholds and daily health email, TASK-063 privacy notice and terms of use update. All prerequisites are merged.
+- OpenHands parallel batch two, assigned 2 January 2027, each task on its own branch from latest main so they can run at the same time: TASK-076 student doubt box, TASK-079 feedback pages, TASK-082 parent onboarding guide, TASK-083 help page and FAQ, TASK-084 cost and free-tier usage watch, TASK-086 end-to-end browser tests for the four roles, TASK-094 classes, join codes and student mapping, TASK-105 student-chosen study plan, TASK-119 streak leaderboard with parent opt-in, and TASK-078 email service and weekly parent summary (TASK-078 starts after TASK-062 merges).
 - Pilot lead (Gopal and Pushpa): TASK-038 accessibility, TASK-039 end to end tests, TASK-050 tutor consent. All prerequisites are merged.
 - Extra unclaimed branch: `agent/openhands/donations-support-medhora` (no PR yet).
-- Open and unassigned: the later roadmap tasks from TASK-071 onward. See `docs/tasks/ASSIGNMENTS.md`.
+- Open and unassigned: the later roadmap tasks that need a prerequisite which is still open. See `docs/tasks/ASSIGNMENTS.md`.
 
 ## Recent merges
 

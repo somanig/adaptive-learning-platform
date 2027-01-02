@@ -26,7 +26,7 @@ Roles: Freebuff, pilot lead, second coder, OpenHands. gpt1 is out of the project
 3. TASK-035 admin screens on the unified API: done, merged (#307).
 4. TASK-053 admin question edit withdraws the topic: done, merged (#310).
 5. TASK-080 account and role admin screen: done, merged (#322).
-6. TASK-043 retire the pilot Worker and prototype folders. Needs TASK-032, TASK-034 and TASK-035. All three are merged, so it is ready to start.
+6. TASK-043 retire the pilot Worker and prototype folders. Needs TASK-032, TASK-034 and TASK-035. Waits on TASK-034.
 
 Note: TASK-040 rate limits is done, merged (#311).
 
@@ -60,6 +60,16 @@ Note: TASK-040 rate limits is done, merged (#311).
 26. TASK-062 parent monthly progress summary: assigned 2 January 2027. Needs TASK-030 and TASK-033, both merged.
 27. TASK-069 alert thresholds and daily health email: assigned 2 January 2027. Needs TASK-047, merged.
 28. TASK-063 privacy notice and terms of use: assigned 2 January 2027. Needs TASK-033, merged. Update the pages to the retention periods in `docs/RETENTION_POLICY.md`.
+29. TASK-076 student doubt box: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-020, TASK-032 and TASK-052, all merged. Own branch from latest main.
+30. TASK-079 feedback pages: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-032 and TASK-033, both merged. Own branch from latest main.
+31. TASK-082 parent onboarding guide: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-033, merged. Own branch from latest main.
+32. TASK-083 help page, FAQ and support contact: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-032, TASK-033 and TASK-035, all merged. Own branch from latest main.
+33. TASK-084 cost and free-tier usage watch: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-047, merged. Own branch from latest main.
+34. TASK-086 end-to-end browser tests for the four roles: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-032, TASK-033, TASK-034 and TASK-035, all merged. Own branch from latest main.
+35. TASK-094 classes, join codes and student mapping: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-093, merged. Own branch from latest main.
+36. TASK-105 student-chosen study plan: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-058 and TASK-061, both merged. Own branch from latest main.
+37. TASK-119 streak leaderboard with display names and parent opt-in: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-060 and TASK-115, both merged. Own branch from latest main.
+38. TASK-078 email service and weekly parent summary: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-062, so start it when TASK-062 is merged. Own branch from latest main.
 
 ## second coder
 
@@ -77,7 +87,7 @@ Note: TASK-040 rate limits is done, merged (#311).
 12. TASK-064 child data policy and retention expiry: moved to OpenHands, merged (#325).
 13. TASK-058 adaptive next question with saved reason: done, merged 2 January 2027 via PR #361. Then TASK-072 read-aloud, text size and keyboard use (needs TASK-038).
 
-Tasks moved to OpenHands from the roadmap: TASK-059, TASK-077, TASK-081 and TASK-106 (assigned 2 January 2027). Tasks 029, 031 and 036 were assigned to OpenHands on 2 January 2027. Tasks 052, 067, 090 and 093 were assigned to OpenHands on 2 January 2027. TASK-034, TASK-020 and TASK-033 were assigned to OpenHands on 2 January 2027. TASK-056, TASK-062, TASK-069 and TASK-063 were assigned to OpenHands on 2 January 2027.
+Tasks moved to OpenHands from the roadmap: TASK-059, TASK-077, TASK-081 and TASK-106 (assigned 2 January 2027). Tasks 029, 031 and 036 were assigned to OpenHands on 2 January 2027. Tasks 052, 067, 090 and 093 were assigned to OpenHands on 2 January 2027. TASK-034, TASK-020 and TASK-033 were assigned to OpenHands on 2 January 2027. TASK-056, TASK-062, TASK-069 and TASK-063 were assigned to OpenHands on 2 January 2027. Parallel batch two, also assigned to OpenHands on 2 January 2027: TASK-076, TASK-079, TASK-082, TASK-083, TASK-084, TASK-086, TASK-094, TASK-105, TASK-119 and TASK-078.
 
 ## pilot lead
 
@@ -100,4 +110,4 @@ TASK-065 incident and safeguarding runbook: merged.
 
 ## Still unassigned
 
-The later roadmap tasks from TASK-071 onward. Any later work decided by the owner.
+The later roadmap tasks that need a prerequisite which is still open (for example TASK-071, 072, 073, 074, 075, 087, 088, 089, 091, 092, 095 to 104, 107 to 114 and 120). Any later work decided by the owner.
