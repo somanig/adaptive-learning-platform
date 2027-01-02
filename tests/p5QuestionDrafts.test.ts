@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
-import { SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG } from '../src/data/mathTopicCatalog';
-import { normalizeStudentFacingPrompt } from '../src/lib/questionBankPrompt';
+import { SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG } from '../content/taxonomy/mathTopicCatalog';
+import { normalizeStudentFacingPrompt } from '../content/taxonomy/questionBankPrompt';
 import {
   P5_PURPOSES, P5_TOPIC_AUTHORS, PER_PURPOSE, buildP5Batches,
 } from '../scripts/draft-p5-topics';

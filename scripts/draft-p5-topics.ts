@@ -1,8 +1,8 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG } from '../src/data/mathTopicCatalog';
-import { normalizeStudentFacingPrompt } from '../src/lib/questionBankPrompt';
+import { SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG } from '../content/taxonomy/mathTopicCatalog';
+import { normalizeStudentFacingPrompt } from '../content/taxonomy/questionBankPrompt';
 
 export type P5Purpose = 'guided_practice' | 'independent_check' | 'transfer' | 'retention_check';
 
