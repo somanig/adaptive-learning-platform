@@ -12,7 +12,7 @@ const DRAFT_ROOT = join(process.cwd(), 'content', 'drafts', 'question-bank');
 
 interface DraftQuestion {
   questionId: string; microTopicId: string; grade: string; pathway: string; officialTopicId?: string;
-  purpose: string; prompt: string; answer: string; workedSolution: string;
+  purpose: string; format: string; prompt: string; answer: string; workedSolution: string;
   hintLadder: Record<string, string>; difficultyLevel: number; studentFacingDifficulty: string;
   publicationStatus: string; requiresHumanReview: boolean; studentHintPolicy: string;
 }
@@ -120,14 +120,35 @@ describe('P5 question drafts match the authoring pipeline', () => {
  * a reviewer would use. Numbers are the prompt's numbers, in prompt order, and the
  * percentage is separated from the amount where a family states both.
  */
-type FamilyCheck = { pattern: RegExp; answer: (numbers: number[], percent?: number) => number };
+type FamilyCheck = {
+  pattern: RegExp;
+  answer?: (numbers: number[], percent?: number) => number;
+  /** Fraction answers are canonical improper fractions in lowest terms. */
+  answerText?: (numbers: number[], percent?: number) => string;
+};
+
+function gcd(a: number, b: number): number {
+  return b === 0 ? Math.abs(a) : gcd(b, a % b);
+}
+
+function reduced(numerator: number, denominator: number): string {
+  const divisor = gcd(numerator, denominator);
+  return numerator / divisor + '/' + denominator / divisor;
+}
 
 function checkFamily(draft: DraftQuestion, checks: readonly FamilyCheck[]) {
   const matched = checks.filter((check) => check.pattern.test(draft.prompt));
   assert.equal(matched.length, 1, draft.questionId + ' matched ' + matched.length + ' families: ' + draft.prompt);
   const numbers = (draft.prompt.replace(/(\d+)%/g, '').match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
   const percent = draft.prompt.match(/(\d+)%/);
-  const expected = matched[0].answer(numbers, percent ? Number(percent[1]) : undefined);
+  const check = matched[0];
+  if (check.answerText) {
+    const expectedText = check.answerText(numbers, percent ? Number(percent[1]) : undefined);
+    assert.equal(draft.format, 'fraction_input', draft.questionId + ' should take a fraction answer');
+    assert.equal(draft.answer, expectedText, draft.questionId + ': ' + draft.prompt);
+    return;
+  }
+  const expected = (check.answer as NonNullable<FamilyCheck['answer']>)(numbers, percent ? Number(percent[1]) : undefined);
   assert.ok(Number.isFinite(expected), draft.questionId + ' produced a non-finite expectation');
   assert.equal(Number(draft.answer), Number(expected.toFixed(10)), draft.questionId + ': ' + draft.prompt);
 }
@@ -454,6 +475,53 @@ const VOLUME_UNITS_CHECKS: readonly FamilyCheck[] = [
   { pattern: /^Remember the litre rule: a tank of (\d+) litres holds how many 1 cm³ cubes\?$/, answer: (n) => n[0] * 1000 },
 ];
 
+const FRACTION_DIVISION_CHECKS: readonly FamilyCheck[] = [
+  { pattern: /^Write 3 ÷ (\d+) as a fraction in its simplest form\.$/, answerText: (n) => reduced(3, n[1]) },
+  { pattern: /^Write the fraction (\d+)\/(\d+) in its simplest form\.$/, answerText: (n) => reduced(n[0], n[1]) },
+  { pattern: /^What is (\d+)\/(\d+) as a decimal\?$/, answer: (n) => n[0] / n[1] },
+  { pattern: /^Write (\d+) ÷ 100 as a decimal\.$/, answer: (n) => n[0] / 100 },
+  { pattern: /^Write the fraction (\d+)\/(\d+) in its lowest terms\.$/, answerText: (n) => reduced(n[0], n[1]) },
+  { pattern: /^Work out 5 ÷ (\d+) and give the answer as a fraction in its simplest form\.$/, answerText: (n) => reduced(5, n[1]) },
+  { pattern: /^Work out (\d+)\/(\d+) in its simplest form\.$/, answerText: (n) => reduced(n[0], n[1]) },
+  { pattern: /^Work out (\d+)\/(\d+) as a decimal\.$/, answer: (n) => n[0] / n[1] },
+  { pattern: /^Work out (\d+) ÷ 10 as a fraction in its simplest form\.$/, answerText: (n) => reduced(n[0], 10) },
+  { pattern: /^Work out (\d+) ÷ 1000 as a decimal\.$/, answer: (n) => n[0] / 1000 },
+  { pattern: /^A baker shares 3 cakes equally among (\d+) children\./, answerText: (n) => reduced(3, n[1]) },
+  { pattern: /^A recipe uses (\d+)\/(\d+) of a bag of flour\./, answerText: (n) => reduced(n[0], n[1]) },
+  { pattern: /^A pupil scores (\d+) out of (\d+) in a test\./, answerText: (n) => reduced(n[0], n[1]) },
+  { pattern: /^A jug holds 4 litres of juice poured equally into (\d+) glasses\./, answerText: (n) => reduced(4, n[1]) },
+  { pattern: /^A model is (\d+)\/(\d+) of the real length\./, answer: (n) => n[0] / n[1] },
+  { pattern: /^Remember the decimal fact: write (\d+)\/2 as a decimal\.$/, answer: (n) => n[0] / 2 },
+  { pattern: /^Remember the decimal fact: write (\d+)\/4 as a decimal\.$/, answer: (n) => n[0] / 4 },
+  { pattern: /^Remember the decimal fact: write (\d+)\/5 as a decimal\.$/, answer: (n) => n[0] / 5 },
+  { pattern: /^Remember the fraction fact: write (\d+)\/(\d+) in its simplest form\.$/, answerText: (n) => reduced(n[0], n[1]) },
+  { pattern: /^Remember the fraction fact: write (\d+)\/8 as a decimal\.$/, answer: (n) => n[0] / 8 },
+];
+
+/** These prompts print [whole, numerator, denominator, numerator, denominator] in that order. */
+const FRACTION_ADDSUB_MIXED_CHECKS: readonly FamilyCheck[] = [
+  { pattern: /^Work out (\d+) 1\/2 \+ (\d+)\/8\./, answerText: (n) => reduced(8 * n[0] + 4 + n[3], 8) },
+  { pattern: /^Work out (\d+) 1\/3 \+ (\d+)\/6\./, answerText: (n) => reduced(6 * n[0] + 2 + n[3], 6) },
+  { pattern: /^Work out (\d+) 3\/4 − (\d+)\/8\./, answerText: (n) => reduced(8 * n[0] + 6 - n[3], 8) },
+  { pattern: /^Work out (\d+) 1\/2 − (\d+)\/8\./, answerText: (n) => reduced(8 * n[0] + 4 - n[3], 8) },
+  { pattern: /^What is (\d+) 1\/5 \+ (\d+)\/5\?/, answerText: (n) => reduced(5 * n[0] + 1 + n[3], 5) },
+  { pattern: /^Work out (\d+) 1\/4 \+ (\d+)\/12\./, answerText: (n) => reduced(12 * n[0] + 3 + n[3], 12) },
+  { pattern: /^Work out (\d+) 3\/4 − (\d+)\/6\./, answerText: (n) => reduced(12 * n[0] + 9 - 2 * n[3], 12) },
+  { pattern: /^Work out (\d+) 2\/3 − (\d+)\/6\./, answerText: (n) => reduced(6 * n[0] + 4 - n[3], 6) },
+  { pattern: /^Work out (\d+) 1\/8 \+ (\d+)\/8\./, answerText: (n) => reduced(8 * n[0] + 1 + n[3], 8) },
+  { pattern: /^Work out (\d+) 1\/2 − (\d+)\/6\./, answerText: (n) => reduced(6 * n[0] + 3 - n[3], 6) },
+  { pattern: /^A baker uses (\d+) 1\/2 kg of flour one day and (\d+) 1\/4 kg/, answerText: (n) => reduced(4 * n[0] + 2 + n[3], 4) },
+  { pattern: /^A runner covers (\d+) 1\/2 km in the morning and (\d+) 1\/4 km/, answerText: (n) => reduced(4 * n[0] + 2 + n[3], 4) },
+  { pattern: /^A tank holds (\d+) 3\/4 litres and (\d+) 1\/4 litres are poured out\./, answerText: (n) => reduced(4 * n[0] + 3 - n[3], 4) },
+  { pattern: /^A ribbon is (\d+) 1\/3 m long and a piece (\d+)\/6 m is cut off\./, answerText: (n) => reduced(6 * n[0] + 2 - n[3], 6) },
+  { pattern: /^A jug holds (\d+) 1\/5 litres of juice and a second jug holds (\d+)\/5 litres more\./, answerText: (n) => reduced(5 * n[0] + 1 + n[3], 5) },
+  { pattern: /^Remember the mixed-number rule: write (\d+) (\d+)\/5 as an improper fraction\.$/, answerText: (n) => reduced(5 * n[0] + n[1], 5) },
+  { pattern: /^Remember the mixed-number rule: write (\d+) (\d+)\/6 as an improper fraction\.$/, answerText: (n) => reduced(6 * n[0] + n[1], 6) },
+  { pattern: /^Remember the mixed-number rule: write (\d+) (\d+)\/8 as an improper fraction\.$/, answerText: (n) => reduced(8 * n[0] + n[1], 8) },
+  { pattern: /^Remember the mixed-number rule: write (\d+) (\d+)\/9 as an improper fraction\.$/, answerText: (n) => reduced(9 * n[0] + n[1], 9) },
+  { pattern: /^Remember the mixed-number rule: write (\d+) (\d+)\/10 as an improper fraction\.$/, answerText: (n) => reduced(10 * n[0] + n[1], 10) },
+];
+
 describe('the P5 draft mathematics holds up under an independent check', () => {
   const topics: Array<[string, readonly FamilyCheck[]]> = [
     ['sg-math-p5-ops-order', ORDER_OF_OPERATIONS_CHECKS],
@@ -470,6 +538,8 @@ describe('the P5 draft mathematics holds up under an independent check', () => {
     ['sg-math-p5-percent-quantity', PERCENT_QUANTITY_CHECKS],
     ['sg-math-p5-decimal-units', DECIMAL_UNITS_CHECKS],
     ['sg-math-p5-volume', VOLUME_UNITS_CHECKS],
+    ['sg-math-p5-fraction-division', FRACTION_DIVISION_CHECKS],
+    ['sg-math-p5-fraction-addsub-mixed', FRACTION_ADDSUB_MIXED_CHECKS],
   ];
 
   it('uses one recognisable prompt family per archetype, forty questions each', () => {

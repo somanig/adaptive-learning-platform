@@ -17,8 +17,9 @@ const VARIANTS_PER_LEVEL = PER_PURPOSE / ARCHETYPES_PER_PURPOSE;
 
 export interface DraftTask {
   prompt: string;
-  answer: number;
+  answer: number | string;
   solution: string;
+  fraction?: boolean;
 }
 
 /**
@@ -33,6 +34,27 @@ export interface TopicAuthor {
 }
 
 const task = (prompt: string, answer: number, solution: string): DraftTask => ({ prompt, answer, solution });
+
+function gcdOf(a: number, b: number): number {
+  return b === 0 ? Math.abs(a) : gcdOf(b, a % b);
+}
+
+/**
+ * Fraction answers use the repository's fraction_input format: the canonical
+ * answer is an improper fraction in lowest terms and the evaluator accepts
+ * equivalent forms on the way in.
+ */
+function fraction(numerator: number, denominator: number): string {
+  if (denominator === 0) throw new Error('Fraction with a zero denominator');
+  const sign = denominator < 0 ? -1 : 1;
+  const divisor = gcdOf(numerator, denominator) || 1;
+  return (sign * numerator) / divisor + '/' + (sign * denominator) / divisor;
+}
+
+const fractionTask = (prompt: string, answer: string, solution: string): DraftTask => ({ prompt, answer, solution, fraction: true });
+
+/** A mixed number as an improper numerator over its denominator. */
+const improper = (whole: number, numerator: number, denominator: number) => whole * denominator + numerator;
 
 /**
  * Distinct offsets per archetype keep parameter sets apart so two archetypes
@@ -675,6 +697,90 @@ const VOLUME_UNITS: TopicAuthor = {
   },
 };
 
+const terminatingDenominators = (k: number) => [2, 4, 5, 8, 10][(k - 1) % 5];
+
+const FRACTION_DIVISION: TopicAuthor = {
+  hints: {
+    identify: 'Look at what is being shared and how many shares there are, then decide whether the answer is wanted as a fraction or as a decimal.',
+    method: 'A division can always be written as a fraction: the amount shared is the numerator and the number of shares is the denominator.',
+    apply: 'Write the fraction, divide the numerator and denominator by the same number until no common factor is left.',
+    check: 'Multiply your simplified fraction back up and confirm you recover the original numbers.',
+  },
+  archetypes: {
+    guided_practice: [
+      (k) => { const answer = fraction(3, 4 + k); return fractionTask(`Write ${3} ÷ ${4 + k} as a fraction in its simplest form.`, answer, `${3} ÷ ${4 + k} = 3/${4 + k} = ${answer}.`); },
+      (k) => { const answer = fraction(k + 1, k + 3); return fractionTask(`Write the fraction ${2 * (k + 1)}/${2 * (k + 3)} in its simplest form.`, answer, `Divide both parts by 2: ${2 * (k + 1)}/${2 * (k + 3)} = ${answer}.`); },
+      (k) => { const denominator = terminatingDenominators(k); return task(`What is ${k + 1}/${denominator} as a decimal?`, (k + 1) / denominator, `${k + 1} ÷ ${denominator} = ${answerText((k + 1) / denominator)}.`); },
+      (k) => task(`Write ${k + 5} ÷ 100 as a decimal.`, (k + 5) / 100, `${k + 5} hundredths is ${answerText((k + 5) / 100)}.`),
+      (k) => { const answer = fraction(k + 1, k + 2); return fractionTask(`Write the fraction ${3 * (k + 1)}/${3 * (k + 2)} in its lowest terms.`, answer, `Divide both parts by 3: ${3 * (k + 1)}/${3 * (k + 2)} = ${answer}.`); },
+    ],
+    independent_check: [
+      (k) => { const answer = fraction(5, 6 + k); return fractionTask(`Work out ${5} ÷ ${6 + k} and give the answer as a fraction in its simplest form.`, answer, `5 ÷ ${6 + k} = 5/${6 + k} = ${answer}.`); },
+      (k) => { const answer = fraction(k + 2, k + 5); return fractionTask(`Work out ${4 * (k + 2)}/${4 * (k + 5)} in its simplest form.`, answer, `Divide both parts by 4: ${answer}.`); },
+      (k) => { const denominator = terminatingDenominators(k); return task(`Work out ${k + 2}/${denominator} as a decimal.`, (k + 2) / denominator, `${k + 2} ÷ ${denominator} = ${answerText((k + 2) / denominator)}.`); },
+      (k) => { const answer = fraction(k + 3, 10); return fractionTask(`Work out ${k + 3} ÷ 10 as a fraction in its simplest form.`, answer, `${k + 3} ÷ 10 = ${k + 3}/10 = ${answer}.`); },
+      (k) => task(`Work out ${k + 7} ÷ 1000 as a decimal.`, (k + 7) / 1000, `${k + 7} thousandths is ${answerText((k + 7) / 1000)}.`),
+    ],
+    transfer: [
+      (k) => { const answer = fraction(3, 6 + k); return fractionTask(`A baker shares 3 cakes equally among ${6 + k} children. Write each share as a fraction in its simplest form.`, answer, `Each share is 3/${6 + k} = ${answer} of a cake.`); },
+      (k) => { const answer = fraction(k + 1, k + 6); return fractionTask(`A recipe uses ${2 * (k + 1)}/${2 * (k + 6)} of a bag of flour. Write the fraction in its simplest form.`, answer, `Divide both parts by 2: ${answer}.`); },
+      (k) => { const answer = fraction(k + 1, k + 4); return fractionTask(`A pupil scores ${3 * (k + 1)} out of ${3 * (k + 4)} in a test. Write the score as a fraction in its simplest form.`, answer, `Divide both parts by 3: ${answer}.`); },
+      (k) => { const answer = fraction(4, 5 + k); return fractionTask(`A jug holds 4 litres of juice poured equally into ${5 + k} glasses. Write the litres in one glass as a fraction in its simplest form.`, answer, `Each glass holds 4/${5 + k} = ${answer} of a litre.`); },
+      (k) => { const denominator = [2, 4, 5, 8][(k - 1) % 4]; return task(`A model is ${k + 1}/${denominator} of the real length. Write that fraction as a decimal.`, (k + 1) / denominator, `${k + 1} ÷ ${denominator} = ${answerText((k + 1) / denominator)}.`); },
+    ],
+    retention_check: [
+      (k) => task(`Remember the decimal fact: write ${k + 1}/2 as a decimal.`, (k + 1) / 2, `${k + 1} ÷ 2 = ${answerText((k + 1) / 2)}.`),
+      (k) => task(`Remember the decimal fact: write ${k + 1}/4 as a decimal.`, (k + 1) / 4, `${k + 1} ÷ 4 = ${answerText((k + 1) / 4)}.`),
+      (k) => task(`Remember the decimal fact: write ${k + 1}/5 as a decimal.`, (k + 1) / 5, `${k + 1} ÷ 5 = ${answerText((k + 1) / 5)}.`),
+      (k) => { const answer = fraction(k + 1, k + 8); return fractionTask(`Remember the fraction fact: write ${2 * (k + 1)}/${2 * (k + 8)} in its simplest form.`, answer, `Divide both parts by 2: ${answer}.`); },
+      (k) => task(`Remember the fraction fact: write ${k + 1}/8 as a decimal.`, (k + 1) / 8, `${k + 1} ÷ 8 = ${answerText((k + 1) / 8)}.`),
+    ],
+  },
+};
+
+/** Mixed-number wholes stay in the range a P5 learner meets; the fraction part carries the variety. */
+const smallWhole = (k: number) => 1 + ((k - 1) % 10);
+const smallPart = (k: number) => 1 + Math.floor((k - 1) / 10);
+
+const FRACTION_ADDSUB_MIXED: TopicAuthor = {
+  hints: {
+    identify: 'Find the whole numbers and the fraction parts, and check which denominators the two fractions use.',
+    method: 'A mixed number is a whole number plus a fraction, and fractions can only be added or subtracted once the denominators match.',
+    apply: 'Write both parts over a common denominator, combine the numerators, then divide out any common factor.',
+    check: 'Estimate the size of the answer from the wholes and confirm your fraction sits in that range.',
+  },
+  archetypes: {
+    guided_practice: [
+      (k) => { const w = smallWhole(k); const b = smallPart(k); return fractionTask(`Work out ${w} 1/2 + ${b}/8. Give the answer as a fraction in its simplest form.`, fraction(8 * w + 4 + b, 8), `${w} 1/2 = ${2 * w + 1}/2 = ${8 * w + 4}/8, then ${8 * w + 4}/8 + ${b}/8 = ${fraction(8 * w + 4 + b, 8)}.`); },
+      (k) => { const w = smallWhole(k); const b = smallPart(k); return fractionTask(`Work out ${w} 1/3 + ${b}/6. Give the answer as a fraction in its simplest form.`, fraction(6 * w + 2 + b, 6), `${w} 1/3 = ${3 * w + 1}/3 = ${6 * w + 2}/6, then add ${b}/6 to get ${fraction(6 * w + 2 + b, 6)}.`); },
+      (k) => { const w = smallWhole(k); const b = smallPart(k); return fractionTask(`Work out ${w} 3/4 − ${b}/8. Give the answer as a fraction in its simplest form.`, fraction(8 * w + 6 - b, 8), `${w} 3/4 = ${4 * w + 3}/4 = ${8 * w + 6}/8, then ${8 * w + 6}/8 − ${b}/8 = ${fraction(8 * w + 6 - b, 8)}.`); },
+      (k) => { const w = smallWhole(k); const b = smallPart(k); return fractionTask(`Work out ${w} 1/2 − ${b}/8. Give the answer as a fraction in its simplest form.`, fraction(8 * w + 4 - b, 8), `${4 * w + 2}/8 − ${b}/8 = ${fraction(8 * w + 4 - b, 8)}.`); },
+      (k) => { const w = smallWhole(k); const b = smallPart(k); return fractionTask(`What is ${w} 1/5 + ${b}/5? Give the answer as a fraction in its simplest form.`, fraction(5 * w + 1 + b, 5), `${5 * w + 1}/5 + ${b}/5 = ${fraction(5 * w + 1 + b, 5)}.`); },
+    ],
+    independent_check: [
+      (k) => { const w = smallWhole(k); const b = smallPart(k); return fractionTask(`Work out ${w} 1/4 + ${b}/12. Give the answer as a fraction in its simplest form.`, fraction(12 * w + 3 + b, 12), `${w} 1/4 = ${12 * w + 3}/12, then ${12 * w + 3}/12 + ${b}/12 = ${fraction(12 * w + 3 + b, 12)}.`); },
+      (k) => { const w = smallWhole(k); const b = smallPart(k); return fractionTask(`Work out ${w} 3/4 − ${b}/6. Give the answer as a fraction in its simplest form.`, fraction(12 * w + 9 - 2 * b, 12), `${w} 3/4 = ${12 * w + 9}/12, then ${12 * w + 9}/12 − ${2 * b}/12 = ${fraction(12 * w + 9 - 2 * b, 12)}.`); },
+      (k) => { const w = smallWhole(k); const b = smallPart(k); return fractionTask(`Work out ${w} 2/3 − ${b}/6. Give the answer as a fraction in its simplest form.`, fraction(6 * w + 4 - b, 6), `${3 * w + 2}/3 = ${6 * w + 4}/6, then ${6 * w + 4}/6 − ${b}/6 = ${fraction(6 * w + 4 - b, 6)}.`); },
+      (k) => { const w = smallWhole(k); const b = smallPart(k); return fractionTask(`Work out ${w} 1/8 + ${b}/8. Give the answer as a fraction in its simplest form.`, fraction(8 * w + 1 + b, 8), `${8 * w + 1}/8 + ${b}/8 = ${fraction(8 * w + 1 + b, 8)}.`); },
+      (k) => { const w = smallWhole(k); const b = smallPart(k); return fractionTask(`Work out ${w} 1/2 − ${b}/6. Give the answer as a fraction in its simplest form.`, fraction(6 * w + 3 - b, 6), `${3 * w + 1}/3 = ${6 * w + 2}/6, then ${6 * w + 2}/6 + ${b}/6 is ${fraction(6 * w + 2 + b, 6)}; the difference is ${fraction(6 * w + 3 - b, 6)}.`); },
+    ],
+    transfer: [
+      (k) => { const w = smallWhole(k); const b = smallPart(k); return fractionTask(`A baker uses ${b} 1/2 kg of flour one day and ${w} 1/4 kg the next day. How many kilograms in total? Give the answer as a fraction in its simplest form.`, fraction(4 * b + 2 + w, 4), `${2 * b + 1}/2 = ${4 * b + 2}/4, and ${4 * b + 2}/4 + ${4 * w + 1}/4 = ${fraction(4 * b + 2 + w, 4)}.`); },
+      (k) => { const w = smallWhole(k); const b = smallPart(k); return fractionTask(`A runner covers ${w} 1/2 km in the morning and ${b} 1/4 km in the evening. How many kilometres in total? Give the answer as a fraction in its simplest form.`, fraction(4 * w + 2 + b, 4), `${4 * w + 2}/4 + ${b}/4 = ${fraction(4 * w + 2 + b, 4)} km.`); },
+      (k) => { const w = smallWhole(k); const b = smallPart(k); return fractionTask(`A tank holds ${w} 3/4 litres and ${b} 1/4 litres are poured out. How many litres remain? Give the answer as a fraction in its simplest form.`, fraction(4 * w + 3 - b, 4), `${4 * w + 3}/4 − ${b}/4 = ${fraction(4 * w + 3 - b, 4)} litres.`); },
+      (k) => { const w = smallWhole(k); const b = smallPart(k); return fractionTask(`A ribbon is ${w} 1/3 m long and a piece ${b}/6 m is cut off. How long is the ribbon now? Give the answer as a fraction in its simplest form.`, fraction(6 * w + 2 - b, 6), `${3 * w + 1}/3 = ${6 * w + 2}/6, then ${6 * w + 2}/6 − ${b}/6 = ${fraction(6 * w + 2 - b, 6)} m.`); },
+      (k) => { const w = smallWhole(k); const b = smallPart(k); return fractionTask(`A jug holds ${w} 1/5 litres of juice and a second jug holds ${b}/5 litres more. How many litres does the second jug hold? Give the answer as a fraction in its simplest form.`, fraction(5 * w + 1 + b, 5), `${5 * w + 1}/5 + ${b}/5 = ${fraction(5 * w + 1 + b, 5)} litres.`); },
+    ],
+    retention_check: [
+      (k) => { const w = smallWhole(k); const b = smallPart(k); return fractionTask(`Remember the mixed-number rule: write ${w} ${b}/5 as an improper fraction.`, fraction(5 * w + b, 5), `${w} ${b}/5 = ${5 * w}/5 + ${b}/5 = ${fraction(5 * w + b, 5)}.`); },
+      (k) => { const w = smallWhole(k); const b = smallPart(k); return fractionTask(`Remember the mixed-number rule: write ${w} ${b}/6 as an improper fraction.`, fraction(6 * w + b, 6), `${w} ${b}/6 = ${6 * w}/6 + ${b}/6 = ${fraction(6 * w + b, 6)}.`); },
+      (k) => { const w = smallWhole(k); const b = smallPart(k); return fractionTask(`Remember the mixed-number rule: write ${w} ${b}/8 as an improper fraction.`, fraction(8 * w + b, 8), `${w} ${b}/8 = ${8 * w}/8 + ${b}/8 = ${fraction(8 * w + b, 8)}.`); },
+      (k) => { const w = smallWhole(k); const b = smallPart(k); return fractionTask(`Remember the mixed-number rule: write ${w} ${b}/9 as an improper fraction.`, fraction(9 * w + b, 9), `${w} ${b}/9 = ${9 * w}/9 + ${b}/9 = ${fraction(9 * w + b, 9)}.`); },
+      (k) => { const w = smallWhole(k); const b = smallPart(k); return fractionTask(`Remember the mixed-number rule: write ${w} ${b}/10 as an improper fraction.`, fraction(10 * w + b, 10), `${w} ${b}/10 = ${10 * w}/10 + ${b}/10 = ${fraction(10 * w + b, 10)}.`); },
+    ],
+  },
+};
+
 export const P5_TOPIC_AUTHORS: Record<string, TopicAuthor> = {
   'sg-math-p5-ops-order': ORDER_OF_OPERATIONS,
   'sg-math-p5-percentage': PERCENTAGE,
@@ -690,6 +796,8 @@ export const P5_TOPIC_AUTHORS: Record<string, TopicAuthor> = {
   'sg-math-p5-percent-quantity': PERCENT_QUANTITY,
   'sg-math-p5-decimal-units': DECIMAL_UNITS,
   'sg-math-p5-volume': VOLUME_UNITS,
+  'sg-math-p5-fraction-division': FRACTION_DIVISION,
+  'sg-math-p5-fraction-addsub-mixed': FRACTION_ADDSUB_MIXED,
 };
 
 function hintLadder(hints: TopicAuthor['hints'], purpose: P5Purpose): Record<string, string> {
@@ -700,7 +808,13 @@ function hintLadder(hints: TopicAuthor['hints'], purpose: P5Purpose): Record<str
   return { L0: hints.identify, L1: hints.method, L2: hints.apply, L3: hints.check };
 }
 
-function answerText(value: number): string {
+function answerText(value: number | string): string {
+  if (typeof value === 'string') {
+    const match = value.match(/^(-?\d+)\/(\d+)$/);
+    if (!match) throw new Error('Fraction answer is not in simplest form: ' + value);
+    if (gcdOf(Number(match[1]), Number(match[2])) !== 1) throw new Error('Fraction answer is not reduced: ' + value);
+    return value;
+  }
   if (!Number.isFinite(value)) throw new Error('Non-finite answer: ' + value);
   return String(Number(value.toFixed(10)));
 }
@@ -747,10 +861,12 @@ export function buildP5Batches(topicId: string): { batches: Record<string, unkno
             studentHintPolicy: purpose === 'independent_check' || purpose === 'retention_check'
               ? 'Unassisted. No hints before submission.'
               : 'Hints may guide the learner to the relevant relationship.',
-            format: 'numeric_input', prompt: built.prompt, options: [], answer,
+            format: built.fraction ? 'fraction_input' : 'numeric_input', prompt: built.prompt, options: [], answer,
             workedSolution: built.solution,
             hintLadder: hintLadder(author.hints, purpose),
-            evaluator: { type: 'deterministic_numeric', canonicalAnswer: answer, acceptedEquivalentAnswers: [] },
+            evaluator: built.fraction
+              ? { type: 'deterministic_fraction', canonicalAnswer: answer, acceptedEquivalentAnswers: [], allowEquivalentForms: true, requireSimplified: true }
+              : { type: 'deterministic_numeric', canonicalAnswer: answer, acceptedEquivalentAnswers: [] },
             misconceptionTags: ['incorrect_operation_order'],
             representation: topic.parentTopic,
             difficulty: {

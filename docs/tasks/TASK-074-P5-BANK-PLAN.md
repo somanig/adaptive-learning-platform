@@ -6,12 +6,14 @@ Roadmap task 26. Build: author P5 questions where needed, then review and releas
 
 P5 had no question-bank drafts at all. `docs/QUESTION_BANK_COVERAGE_AND_EXPANSION_PLAN.md` and `docs/PRIVATE_BETA_RELEASE_READINESS.md` both record that gap, with 33 official P5 micro topics and a per-topic target of 800 drafts.
 
-This branch adds the authoring pipeline for P5 and runs it on fourteen of the sixteen P5 Standard topics.
+This branch adds the authoring pipeline for P5 and runs it on all sixteen P5 Standard topics.
 
 | Topic | Strand | Drafts |
 | --- | --- | --- |
 | `sg-math-p5-10m` | Number and Algebra | 800 |
 | `sg-math-p5-ops-order` | Number and Algebra | 800 |
+| `sg-math-p5-fraction-division` | Number and Algebra | 800 |
+| `sg-math-p5-fraction-addsub-mixed` | Number and Algebra | 800 |
 | `sg-math-p5-fraction-multiply` | Number and Algebra | 800 |
 | `sg-math-p5-decimal-shift` | Number and Algebra | 800 |
 | `sg-math-p5-decimal-units` | Number and Algebra | 800 |
@@ -25,7 +27,7 @@ This branch adds the authoring pipeline for P5 and runs it on fourteen of the si
 | `sg-math-p5-triangle-properties` | Measurement and Geometry | 800 |
 | `sg-math-p5-quad-properties` | Measurement and Geometry | 800 |
 
-Eleven thousand two hundred drafts, covering every P5 Standard strand and topic except the two fraction topics below.
+Twelve thousand eight hundred drafts: every P5 Standard topic in the official catalogue.
 
 Each topic ships ten level files of 80 drafts: twenty per purpose (guided practice, independent check, transfer, retention recall) at each of ten internal difficulty levels. That is the volume `scripts/validate-question-bank-drafts.ts` requires for a non-P6 grade, so every batch passes or fails on the same rule as P6.
 
@@ -35,18 +37,19 @@ Each topic ships ten level files of 80 drafts: twenty per purpose (guided practi
 
 ## What is still open
 
-Nineteen official P5 topics remain: two Standard and seventeen Foundation, plus one textbook-supported extension.
+Seventeen Foundation topics remain, plus one textbook-supported extension.
 
-The two Standard topics left are blocked on one decision, not on effort:
+Foundation keeps its own bank of `sg-math-p5f-*` topics with simpler language, authored after the Standard pathway, because the repository rule keeps the two pathways separate. Every parent topic now has a Standard bank to model them on.
 
-- `sg-math-p5-fraction-division` - division written as a fraction, fraction-decimal conversion
-- `sg-math-p5-fraction-addsub-mixed` - addition and subtraction with mixed numbers
+The extension topic `sg-math-p5s-fraction-remainder-unitary` still needs an owner decision, because it is not MOE-official scope.
 
-Both produce answers that are fractions, so they need a decision on learner answer format: a fraction input with an equivalence check, or a rewritten question whose answer is a whole number or decimal. Every topic on this branch avoids that question by construction, which is why the bank has no fraction answers yet.
+## Fraction answers
 
-After that, Foundation keeps its own bank of seventeen `sg-math-p5f-*` topics with simpler language, authored once the Standard pathway is complete, because the repository rule keeps the two pathways separate.
+The two fraction topics originally looked blocked on a learner answer format. They were not: `format: "fraction_input"` with a `deterministic_fraction` evaluator is already part of the draft schema and is already used by the P6 fraction topics. What the decision would have changed is presentation, not capability.
 
-The extension topic `sg-math-p5s-fraction-remainder-unitary` needs an owner decision first, because it is not MOE-official scope.
+These drafts follow the existing convention. The canonical answer is an improper fraction in lowest terms, such as `25/4`, and the evaluator carries `allowEquivalentForms: true` and `requireSimplified: true`, so a learner typing `6 1/4` or `50/8` is graded against the same value. Prompts state the requirement in words: "Give the answer as a fraction in its simplest form."
+
+The generator now refuses to write a fraction answer that is not reduced, so a mis-simplified key cannot reach the bank.
 
 ## Definition of "enough", which only the owner can settle
 
