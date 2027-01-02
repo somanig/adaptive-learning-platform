@@ -100,6 +100,23 @@ export type StudyPlanOffer = {
   plan: StudyPlan | null;
 };
 
+export type AdminUsageLine = {
+  counter: string;
+  label: string;
+  used: number | null;
+  limit: number | null;
+  percent: number | null;
+  note?: string;
+};
+
+export type AdminUsageReport = {
+  weekStart: string;
+  weekEnd: string;
+  generatedAt: string;
+  lines: AdminUsageLine[];
+  providerQuotas: { name: string; quota: string; where: string }[];
+};
+
 export type AdminStudent = {
   uid: string;
   displayName: string;

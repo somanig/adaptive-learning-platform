@@ -32,6 +32,7 @@ import { handleStartingCheckRoute } from './startingCheckRoute';
 import { readDonationConfig, handleDonationAdminRoute, handleDonationRoute, isDonationPath } from './donationRoutes';
 import { handlePracticeAnswer } from './practiceAnswer';
 import { handleReviewDoubtRoute, handleStudentDoubtRequest } from './doubts';
+import { weeklyUsageReport } from './usage';
 import { buildLeaderboard, setGuardianShare, setNickname } from './leaderboard';
 import { buildStudyPlan, PLAN_LENGTHS, planOffer, savePlan, type FocusKind } from './studyPlan';
 import { readStartingMethod } from './startingCheck';
@@ -659,6 +660,9 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           if (!(await requireAdmin(db, uid))) return jsonResponse({ error: 'Administrator access required.' }, 403);
           const donationAdmin = await handleDonationAdminRoute(db, uid, url, request, readDonationConfig(env));
           if (donationAdmin) return donationAdmin;
+          if (url.pathname === '/api/admin/usage' && request.method === 'GET') {
+            return jsonResponse(await weeklyUsageReport(db, new Date()));
+          }
           if (url.pathname === '/api/admin/summary' && request.method === 'GET') {
             return jsonResponse(await getAdminSummary(db));
           }
