@@ -123,3 +123,27 @@ DRY_RUN=1 DEPLOYED_COMMIT=$(git rev-parse main) node scripts/release-notes.mjs
 ```
 
 `DRY_RUN=1` prints the notes and the email payload with sender and recipient redacted, and calls no mail API. To change the recipient later, update the GitHub Actions secret `RELEASE_NOTES_TO`. No code or docs change is needed.
+
+## GitHub issue to Jira bridge
+
+Workflow `.github/workflows/issue-to-jira.yml` runs when a new GitHub issue is opened (`issues`, type `opened`). It runs `node scripts/issue-to-jira.mjs` with built-in `fetch`, no Jira SDK and no third-party package. The job has only `contents: read` and `issues: write`.
+
+The script first reads the GitHub issue comments. If a comment already has a Jira key (for example `KAN-51`), it skips the run, so a replay does not create a second Jira issue. If there is no key, it creates one Jira issue in project `KAN` (project id `10001`, issue type `Task`). The summary is the GitHub issue title. The description is the issue body plus a line with the repository and issue number. GitHub labels become short valid Jira labels, at most six. The script then comments the Jira key and browse URL on the GitHub issue. The comment starts with a clear robot marker so readers know a machine wrote it. The script never closes or edits the GitHub issue. It never posts an `@openhands` comment and never starts an agent.
+
+Add these three GitHub Actions secrets (names only):
+
+- `JIRA_BASE_URL`: the Jira site URL, `https://gksomani.atlassian.net`.
+- `JIRA_USER_EMAIL`: the Atlassian account email for the API user.
+- `JIRA_API_TOKEN`: the Atlassian API token for that account.
+
+If a secret is missing, the job fails with a message that names the missing secret. If Jira returns an error, the job fails with a message that names the HTTP status. The script never prints the email, the token or the basic auth value.
+
+Test locally without sending anything:
+
+```bash
+DRY_RUN=1 node scripts/issue-to-jira.mjs
+```
+
+`DRY_RUN=1` prints the Jira create-issue payload and the GitHub comment payload (with the token redacted) and calls no API. To test with a real issue shape, set `GITHUB_REPOSITORY`, `ISSUE_NUMBER`, `ISSUE_TITLE`, `ISSUE_BODY`, `ISSUE_LABELS` (JSON array) and `ISSUE_HTML_URL` together with `DRY_RUN=1`.
+
+To change the Jira project later, update the constants `JIRA_PROJECT_KEY` and `JIRA_PROJECT_ID` in `scripts/issue-to-jira.mjs` (and the issue type if needed). The key is also used to find existing comments for idempotency. Do not change the secrets for a project change.
