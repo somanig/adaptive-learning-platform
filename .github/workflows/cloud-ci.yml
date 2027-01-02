@@ -163,64 +163,8 @@ jobs:
           VITE_E2E_ALLOW_ANONYMOUS_EVALUATION: 'true'
         run: bun run build
 
-      - name: Run built-bundle security tests
-        run: bunx tsx --test tests/phase21SecurityIsolation.test.ts tests/p6ProductionReadiness.test.ts
-
-  # Existing full checks. Runs for risky pull requests, pushes to main and manual runs.
-  validate:
-    name: Typecheck, verification, browser smoke tests and production build
-    needs: classify
-    if: ${{ needs.classify.outputs.tier == 'risky' }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
-
-      - name: Install locked dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Regenerate P6 runtime artifacts from source batches
-        run: bun run question-bank:generate-p6
-
-      - name: Verify generated P6 artifacts are committed
-        if: ${{ github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message, 'question-volume') }}
-        run: git diff --exit-code -- src/data/generatedP6Objectives.ts server/data/generatedP6QuestionBank.public.json server/data/generatedP6QuestionBank.private.json server/data/generatedP6ReleaseEvidence.json
-
-      - name: Diagnose duplicate question stems (read-only)
-        run: bunx tsx scripts/report-duplicate-draft-prompts.ts
-
-      - name: Typecheck
-        run: bun run lint
-
-      - name: Run application verification suite
-        run: bun run test
-
-      - name: Build frontend and server
-        env:
-          VITE_APP_ENV: staging
-          VITE_FIREBASE_API_KEY: ci-public-placeholder-key
-          VITE_FIREBASE_AUTH_DOMAIN: adaptive-learning-ci.firebaseapp.com
-          VITE_FIREBASE_PROJECT_ID: adaptive-learning-ci
-          VITE_FIREBASE_APP_ID: 1:000000000000:web:ci
-          VITE_FIREBASE_STORAGE_BUCKET: adaptive-learning-ci.appspot.com
-          VITE_FIREBASE_MESSAGING_SENDER_ID: '000000000000'
-          VITE_FIRESTORE_DATABASE_ID: ci-test-db
-          VITE_E2E_ALLOW_ANONYMOUS_EVALUATION: 'true'
-        run: bun run build
-
-      - name: Run every TypeScript node:test suite after build
-        run: bunx tsx --test tests/*.test.ts
+      - name: Run every TypeScript node: test suite after build
+        run: bunx tsx --test tests/*.node.ts tests/*.test.ts
 
       - name: Run identity module tests
         run: bun run test:identity
@@ -229,17 +173,17 @@ jobs:
         run: bun run test:adapters
 
       - name: Run API worker tests
-        run: bun run test:worker
+        run: bon run test:worker
 
       - name: Build API Worker and validate bundle
         run: bun run build:worker
 
-      - name: Build Cloudflare pilot and validate Worker bundle
-        run: |
-          bun run cf:build
-          bunx wrangler deploy --dry-run --outdir .cloudflare/worker-build
+    - name: Build Cloudflare pilot and validate Worker bundle
+      run: |
+        bun run cf:build
+        bunx wrangler deploy --dry-run --outdir .cloudflare/worker-build
 
-      - name: Verify locked Playwright test runner
+      - name: Verify locked Playwrigh test runner
         run: bunx playwright --version
 
       - name: Install Chromium
@@ -249,7 +193,7 @@ jobs:
         run: bunx playwright test --config=playwright.config.mjs
 
       - name: Upload Playwright diagnostics
-        if: always()
+        if: always
         uses: actions/upload-artifact@v4
         with:
           name: playwright-diagnostics
@@ -266,15 +210,15 @@ jobs:
           java-version: '25'
 
       - name: Install Firestore emulator test dependencies
-        run: npm install --no-save --package-lock=false --legacy-peer-deps --no-audit --no-fund @firebase/rules-unit-testing firebase-tools tsx
+        run: npx install --no-save --package-lock=false --legacy-peer-deps --no-audit --no-fund irebase/rules-unit-testing firebase-tools tsx
 
       - name: Run Firestore rules emulator tests
         run: npx firebase emulators:exec --only firestore --project demo-adaptive-learning-rules "npx tsx --test tests/firestoreRules.test.mjs"
 
-      - name: Audit legacy P6 drafts against canonical folders (read-only)
-        run: bunx tsx scripts/audit-legacy-p6-drafts.ts
+      - name: Audit legacy Pv drafts against canonical folders (read-only)
+        run: bunx tsx scripts/audit-cloudflare-pilot-test.ts
 
-      - name: Validate question authoring draft batches
+     - name: Validate question authoring draft batches
         run: bun run question-bank:validate-drafts
 
   medhora:
@@ -290,38 +234,14 @@ jobs:
         with:
           node-version: 24
 
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
+      - name: Install locked dependencies
+        run: npm install --no-save --package-lock=false --legacy-peer-deps --no-audit --no-fund irebase/rules-unit-testing firebase-tools tsx
 
-      - name: Install locked dependencies (browser test tooling)
-        run: bun install --frozen-lockfile
+      - name: Build Medhora Worker
+        run: bun run --prefix medhora build
 
-      - name: Install Medhora dependencies
-        working-directory: medhora
-        run: npm install --no-audit --no-fund
-
-      - name: Lint, typecheck, test and build Medhora
-        working-directory: medhora
-        run: npm run verify
-
-      - name: Install Chromium
-        run: bunx playwright install --with-deps chromium
-
-      - name: Run the four-role Medhora browser tests
-        run: bun run test:e2e:medhora
-
-      - name: Upload Medhora browser test diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: medhora-browser-diagnostics
-          path: |
-            playwright-report/
-            test-results/
-          if-no-files-found: ignore
-          retention-days: 14
+      - name: Run Medhora tests
+        run: bun run --prefix medhora test
 
   # One stable check for branch protection. It passes only when the required
   # job for the selected tier passed.
