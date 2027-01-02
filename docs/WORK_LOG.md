@@ -1,3 +1,10 @@
+## 2027-01-02 - Integrator - PR #361 and PR #362
+
+- What: merged eight task branches via PR #361 (squash f240b154): TASK-057 starting check, TASK-054 worked examples, TASK-058 adaptive next question with saved reason, TASK-060 daily task and Singapore-time streak and badges, TASK-020 tutor module, TASK-106 animated tutorials and video library, TASK-067 backup restore drill, TASK-052 reviewer helper flags and queue order. Merged TASK-115 to 118 student world via PR #362 (squash 81f392f2): one points wallet and ledger, Chill corner, Stories, Pet shop and Study circle, plus the teacher study circle panel. Old PRs #313, #314, #317, #328, #339, #343, #345 and #349 closed as merged via #361; #319 closed earlier. No task PR is open now.
+- Live: medhora-deploy workflow ran on 81f392f2; bundle assets/index-D7h0ONdN.js; health 200. Routes /api/me/starting-check, /api/world/wallet and /api/world/study-circle/owned answer 401 when signed out.
+- Migrations: 0012, 0013, 0014 and 0018 are on main and still need to be applied on Turso if they have not been run yet.
+- Branch: docs update branch. Not deployed by this entry.
+
 ## 2027-01-02 - OpenHands - TASK-093 teacher role and workspace
 
 - What: added administrator-approved teacher access and a teacher workspace shell at `/teacher`. The account screen and pending-enrollment approval now offer `Teacher`. The Worker resolves an enabled account with an active teacher grant as `teacher`, while `admin` still takes precedence. A teacher signs in and sees the workspace; an account without the grant sees a fail-closed access message. The workspace shows the class, assignment, report and message areas that later teacher tasks will fill, with no learner data before a class is connected.
@@ -43,7 +50,7 @@
 - Checks: pathway suite 36 tests pass, `npm run test:learning` pass, `npm run test:unit` pass, typecheck, lint, build, drafts, docs links clean.
 - Open: the route has no HTTP endpoint yet; `api/worker/routes/learning.ts` answers 501 until TASK-030. The migration is add-only and unrun.
 
-## 2027-01-01 - OpenHands - TASK-055 bar models and pictures inside questions
+## 2026-12-31 - OpenHands - TASK-055 bar models and pictures inside questions
 
 - What: a generated question can now carry an optional `diagram` field that is drawn from the numbers the question already uses, so the student sees a bar model or a simple picture inside the question, with no image files. Six generator templates attach one: addition (part-whole bar), subtraction (one part known), multiplication (equal groups), division (whole shared into groups), fraction addition (two bars of equal parts) and ratio (comparison bars). The Worker reads the stored diagram back as untrusted data and drops anything outside the drawing limits before it reaches the browser, and the student app draws the result as SVG with a screen-reader description.
 - Add-only: the diagram rides inside the existing `practice_questions.question_json`, so no migration was needed and no existing field changed. A question without a diagram behaves exactly as before.
@@ -122,7 +129,7 @@
 ## 2026-12-31 - Freebuff - TASK-006 review, PR #186 merged and deployed, TASK-007 opened
 
 - TASK-006 cover rebuild by ChatGPT, PR #186. Checked: CI gate green on head d7306c8 (Medhora verify passed, 4 test files, 19 tests). All changes under `medhora/` plus board and work log. Honest content only, no fake numbers or dead forms.
-- Merged as c05bbb1. Cloud CI gate green on main. Dispatched medhora-deploy.yml run 52906066313, approved production environment, deploy succeeded. Live check: medhora.gksomani.workers.dev returns 200, new title, /api/health ok. Cover screenshot checked at mobile width.
+- Merged as c05bbb1. Cloud CI gate green on main. Dispatched medhora-deploy.yml run 52906066313, approved production, deploy succeeded. Live check: medhora.gksomani.workers.dev returns 200, new title, /api/health ok. Cover screenshot checked at mobile width.
 - Board: TASK-006 set to done. TASK-007 set to open for ChatGPT. TASK-005 stays queued until TASK-007 is merged.
 
 ## 2026-12-31 - ChatGPT - TASK-006 MEDHORA public cover rebuild
@@ -155,7 +162,7 @@ Add the newest entry at the top. One entry per pull request or session. Read the
 - What: added Google sign-in and sign-out to Medhora; exposed the Firebase web app's public config through the Worker; verified Firebase ID tokens on both practice endpoints and used the verified UID for practice attempts; removed the temporary development ID and X-User-Id authentication path; added token-auth tests and documented configuration.
 - Branch / PR: `gpt/medhora-auth`, [PR #170](https://github.com/somanig/adaptive-learning-platform/pull/170), head `da96b3e3f50e957296106f0edb862c65b9ab09dc` before the task-board report commit.
 - Files: 13 files, all under `medhora/` (Worker auth, Firebase client setup, practice and landing screens, tests, package dependencies, styles, README and environment examples).
-- Checks: `npm run verify` in `medhora/` was not run. A network-enabled clone attempt failed because this runtime could not resolve `github.com`. Cloud CI run #1605 selected the full risky tier and was in progress at the last check; the existing root workflow does not run the Medhora package verification command.
+- Checks: `npm run verify` in `medhora/` was not run. A network-enabled clone attempt failed because this runtime could not resolve `github.com` for a checkout. Cloud CI run #1605 selected the full risky tier and was in progress at the last check; the existing root workflow does not run the Medhora package verification command.
 - Open: blocked pending `cd medhora && npm install && npm run verify` in a network-enabled checkout and a green required CI gate. No Firebase Console changes, merge or deployment.
 
 ## 2026-12-31 - ChatGPT - TASK-002 / PR #168
@@ -177,7 +184,7 @@ Add the newest entry at the top. One entry per pull request or session. Read the
 
 - What: corrected adaptive question cursor filtering so both purpose discovery and difficulty selection consider only questions with an ordinal strictly greater than the current cursor. This prevents a learner from being sent backwards to an earlier unattempted question.
 - Files: `cloudflare/worker.ts`.
-- Checks: the prior CI run passed typecheck, application verification, all TypeScript tests, frontend/server build and Cloudflare Worker build; browser smoke tests and Firestore emulator checks were still running when this follow-up was made. A fresh full Cloud CI run is required for this commit.
+- Checks: the prior CI run passed typecheck, application verification, all TypeScript tests, frontend/server build and Cloudflare Worker build; browser smoke tests and Firestore emulator checks were still running when this follow-up was made. A fresh full risky CI run is required for this commit.
 - Open: await exact-head full Cloud CI and Freebuff review; no merge or deployment.
 
 # Work log
