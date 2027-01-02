@@ -9,4 +9,7 @@ export interface Env {
   DONATIONS_LIVE?: string;
   DONATION_PAYNOW_NUMBER?: string;
   DONATION_PAYNOW_NAME?: string;
+  // TASK-083. The help page shows an "Email support" link only when an owner
+  // sets a support mailbox here. Unset, it stays on the in-app support steps.
+  SUPPORT_EMAIL?: string;
 }

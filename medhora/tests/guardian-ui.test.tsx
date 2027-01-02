@@ -1,4 +1,4 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import type { User } from 'firebase/auth';
 import { StudentConsentGate } from '../src/components/StudentConsentGate';
@@ -8,6 +8,16 @@ const mockUser = {
   uid: 'guardian-1',
   getIdToken: vi.fn().mockResolvedValue('mock-token'),
 } as unknown as User;
+
+describe('the parent help link', () => {
+  afterEach(() => { vi.unstubAllGlobals(); });
+
+  it('sits in the parent dashboard heading, for the parent workspace', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ children: [] }), { status: 200 })));
+    render(<GuardianDashboard user={mockUser} onSignOut={vi.fn()} />);
+    expect(await screen.findByRole('link', { name: 'Help' })).toHaveAttribute('href', '/help?workspace=parent');
+  });
+});
 
 describe('StudentConsentGate', () => {
   it('explains the next step, shows the link code and offers a re-check', () => {

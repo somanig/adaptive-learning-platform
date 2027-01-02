@@ -11,6 +11,10 @@ ENVIRONMENT = "development"
 # FIREBASE_PROJECT_ID
 # FIREBASE_WEB_CONFIG (public Firebase web config JSON)
 
+# The help page shows "Email support" only when a support mailbox is set here.
+# Unset, it keeps the in-app support steps, so no address is invented in the repo.
+# Set it with wrangler secret put SUPPORT_EMAIL
+
 # Donations stay switched off unless both are set. See docs/DONATIONS.md.
 # Set the number and name with wrangler secret put; never commit them:
 # DONATION_PAYNOW_NUMBER

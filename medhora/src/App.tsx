@@ -11,6 +11,7 @@ import TeacherPage from './pages/TeacherPage';
 import NextStepsPage from './pages/NextStepsPage';
 import StartingCheckPage from './pages/StartingCheckPage';
 import LegalPage from './pages/LegalPage';
+import HelpPage from './pages/HelpPage';
 import { LEGAL_DOCUMENTS } from './content/legal.generated';
 import DonatePage from './pages/DonatePage';
 import AdminDonationsPage from './pages/AdminDonationsPage';
@@ -30,14 +31,15 @@ export default function App() {
   return (
     <>
       <RouteAnnouncer path={path} />
-      <Screen path={path} />
+      <Screen path={path} search={search} />
     </>
   );
 }
 
-function Screen({ path }: { path: string }) {
+function Screen({ path, search }: { path: string; search: string }) {
   if (path === '/privacy') return <LegalPage document={LEGAL_DOCUMENTS.privacy} />;
   if (path === '/terms') return <LegalPage document={LEGAL_DOCUMENTS.terms} />;
+  if (path === '/help' || path.startsWith('/help/')) return <HelpPage path={path} search={search} />;
   if (path === '/practice') return <PracticePage />;
   if (path === '/progress') return <ProgressPage />;
   if (path === '/donate') return <DonatePage />;
