@@ -1,0 +1,66 @@
+/* TASK-107. Saying an answer instead of typing it. */
+.mh-spoken {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+
+.mh-spoken-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  padding: 10px 16px;
+  border: 1px solid #ddd6fe;
+  border-radius: 999px;
+  background: #f5f3ff;
+  color: #4c1d95;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mh-spoken-button:hover:not(:disabled) { background: #ede9fe; }
+.mh-spoken-button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.mh-spoken-button[aria-pressed='true'] {
+  border-color: #4c1d95;
+  background: #4c1d95;
+  color: #fff;
+}
+
+.mh-spoken-hint {
+  margin: 0;
+  color: #64748b;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.mh-spoken-status p { margin: 0 0 4px; color: #43356b; font-size: 12px; }
+
+.mh-spoken-note {
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid #f2d5a5;
+  border-radius: 12px;
+  background: #fff8e9;
+  color: #75420b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.mh-spoken-heard {
+  padding: 9px 12px;
+  border: 1px solid #e2e0f0;
+  border-radius: 12px;
+  background: #fbfaff;
+  color: #312e81;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.mh-spoken-heard.is-correct {
+  border-color: #cce8dc;
+  background: #f0fbf5;
+  color: #24543e;
+}

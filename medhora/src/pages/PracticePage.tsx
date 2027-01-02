@@ -10,6 +10,7 @@ import { medhoraRequest, type DailyTask, type StudentProgress, type StudentSumma
 import QuestionDiagramView from '../components/QuestionDiagram';
 import ReportQuestionButton from '../components/ReportQuestionButton';
 import ReadAloudButton from '../components/ReadAloudButton';
+import SpokenAnswerButton from '../components/SpokenAnswerButton';
 import TextSizeControl from '../components/TextSizeControl';
 import WorkedExample from '../components/WorkedExample';
 import type { QuestionDiagram } from '../../shared/questionDiagram';
@@ -662,7 +663,9 @@ export default function PracticePage() {
     }
   }
 
-  async function checkAnswer() {
+  // A spoken answer arrives as text, so it can be checked straight away without
+  // waiting for the answer box to finish updating.
+  async function checkAnswer(spokenAnswer?: string) {
     if (!question || !attemptId || !user) return;
     if (!activeCurriculumId) return;
     setLoading(true);
@@ -672,7 +675,7 @@ export default function PracticePage() {
       const response = await fetch(`${API_BASE}/api/practice/answer`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ attemptId, curriculumId: activeCurriculumId, answer, question }),
+        body: JSON.stringify({ attemptId, curriculumId: activeCurriculumId, answer: spokenAnswer ?? answer, question }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? 'Failed to check answer.');
@@ -1011,6 +1014,13 @@ export default function PracticePage() {
                     disabled={answerLocked || loading}
                     onChange={(event) => setAnswer(event.target.value)}
                     placeholder="Type your answer"
+                  />
+                )}
+                {question.format === 'numeric' && !answerLocked && (
+                  <SpokenAnswerButton
+                    expectedAnswer={question.answer}
+                    disabled={loading}
+                    onAnswer={(heard) => { setAnswer(heard); void checkAnswer(heard); }}
                   />
                 )}
                 {!answerLocked && (
