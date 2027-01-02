@@ -101,3 +101,11 @@
   .practice-step-text { font-size: 12px; }
   .mh-feedback.is-review .mh-button-primary { width: 100%; }
 }
+
+/* TASK-050: the tutor entry, shown only when the flag and the tutor consent are on. */
+.practice-tutor { display: grid; gap: 6px; margin-top: 10px; padding: 11px 12px; border: 1px solid #d7cdf2; border-radius: 12px; background: #faf8ff; }
+.practice-tutor-label { color: #33245f; font-size: 12px; font-weight: 800; }
+.practice-tutor-note { color: #5f6470; font-size: 12px; line-height: 1.6; }
+.practice-tutor-input { min-height: 36px; padding: 8px 10px; border: 1px solid #c9c2dd; border-radius: 10px; background: #ffffff; color: #33245f; font-size: 13px; }
+.practice-tutor-reply { color: #24543e; font-size: 12px; line-height: 1.6; }
+.practice-tutor-reply p { margin: 4px 0 0; }

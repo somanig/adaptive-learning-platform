@@ -37,6 +37,7 @@ import { handleReviewDoubtRoute, handleStudentDoubtRequest } from './doubts';
 import { weeklyUsageReport } from './usage';
 import { buildLeaderboard, setGuardianShare, setNickname } from './leaderboard';
 import { buildStudyPlan, PLAN_LENGTHS, planOffer, savePlan, type FocusKind } from './studyPlan';
+import { handleTutorRoute } from './tutorRoute';
 import { readStartingMethod } from './startingCheck';
 import { readWorkedExample, validTopic } from './workedExamples';
 import { generateQuestion } from '../shared/questionGenerator';
@@ -1218,6 +1219,20 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
         if (url.pathname === '/api/practice/next') return handleNext(uid, env, url);
         return handlePracticeAnswer(uid, request, env);
+      }
+
+      const isTutor = url.pathname === '/api/tutor/status' || url.pathname === '/api/tutor/ask';
+      if (isTutor) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          return await handleTutorRoute(db, uid, url, request) ?? jsonResponse({ error: 'Not found.' }, 404);
+        } finally {
+          db.close();
+        }
       }
 
       if (url.pathname === '/api/classes' || url.pathname.startsWith('/api/classes/')) {

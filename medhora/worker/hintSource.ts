@@ -7,13 +7,15 @@
 
 import type { Client } from '@libsql/client/web';
 import { askTutor } from '../../api/tutor/service';
-import { DeterministicTutorProvider } from '../../api/tutor/providers';
-import type { FlagReader, TutorRateLimiter, TutorRateLimitDecision, TutorStore } from '../../api/tutor/ports';
-import type { TutorExchangeLog } from '../../api/tutor/types';
 import { parseValue, type StepFeedback, type StepFeedbackQuestion } from '../shared/stepFeedback';
+import { buildTutorDeps, pseudonymousKey, readTutorFlag } from './tutorWiring';
 
-export const TUTOR_FLAG_KEY = 'tutor.enabled';
-export const MAX_HINTS_PER_DAY = 20;
+// tursoTutorStore and tursoTutorLimiter are re-exported because doubts.ts reads them
+// from this module; they live in tutorWiring.ts with the rest of the wiring.
+export {
+  MAX_TUTOR_CALLS_PER_DAY as MAX_HINTS_PER_DAY, TUTOR_FLAG_KEY, pseudonymousKey, readTutorFlag,
+  tursoTutorLimiter, tursoTutorStore,
+} from './tutorWiring';
 
 export type HintSource = 'stored' | 'tutor';
 
@@ -23,93 +25,6 @@ export type PracticeHint = {
 };
 
 const HINT_MAX_CHARS = 240;
-
-// The flag is off for a student while it is scoped to admins only, and off when
-// the table or the row is missing. Only a stored `enabled = 1` turns it on.
-export async function readTutorFlag(db: Client): Promise<boolean> {
-  try {
-    const result = await db.execute({
-      sql: 'SELECT enabled, scope FROM feature_flags WHERE key = ?',
-      args: [TUTOR_FLAG_KEY],
-    });
-    const row = result.rows[0];
-    if (!row) return false;
-    if (Number(row.enabled) !== 1) return false;
-    const scope = row.scope === null || row.scope === undefined ? '' : String(row.scope).trim().toLowerCase();
-    return scope === '' || scope === 'global' || scope === 'all';
-  } catch {
-    return false;
-  }
-}
-
-// A learner is counted by a hash, so the hint limit never stores a learner id.
-export async function pseudonymousKey(uid: string): Promise<string> {
-  const bytes = new TextEncoder().encode(`medhora-hint:${uid}`);
-  const digest = await crypto.subtle.digest('SHA-256', bytes);
-  return Array.from(new Uint8Array(digest).slice(0, 16))
-    .map((byte) => byte.toString(16).padStart(2, '0'))
-    .join('');
-}
-
-export function tursoTutorStore(db: Client): TutorStore {
-  return {
-    async saveExchange(entry: TutorExchangeLog): Promise<void> {
-      await db.execute({
-        sql: `INSERT INTO tutor_exchanges
-              (id, at, request_id, intent, hint_level, status, provider_id, model_version,
-               was_blocked, was_fallback, pii_redacted, distress_detected)
-              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        args: [
-          entry.id, entry.at, entry.requestId, entry.intent, entry.hintLevel, entry.status,
-          entry.providerId, entry.modelVersion,
-          entry.wasBlocked ? 1 : 0, entry.wasFallback ? 1 : 0,
-          entry.piiRedacted ? 1 : 0, entry.distressDetected ? 1 : 0,
-        ],
-      });
-    },
-    async listExchanges(): Promise<TutorExchangeLog[]> {
-      const result = await db.execute({
-        sql: `SELECT id, at, request_id, intent, hint_level, status, provider_id, model_version,
-                     was_blocked, was_fallback, pii_redacted, distress_detected
-              FROM tutor_exchanges ORDER BY at DESC LIMIT 50`,
-        args: [],
-      });
-      return result.rows.map((row) => ({
-        id: String(row.id),
-        at: String(row.at),
-        requestId: String(row.request_id),
-        intent: String(row.intent) === 'explain' ? 'explain' : 'hint',
-        hintLevel: Number(row.hint_level) as TutorExchangeLog['hintLevel'],
-        status: String(row.status) as TutorExchangeLog['status'],
-        providerId: String(row.provider_id),
-        modelVersion: String(row.model_version),
-        wasBlocked: Number(row.was_blocked) === 1,
-        wasFallback: Number(row.was_fallback) === 1,
-        piiRedacted: Number(row.pii_redacted) === 1,
-        distressDetected: Number(row.distress_detected) === 1,
-      }));
-    },
-  };
-}
-
-export function tursoTutorLimiter(db: Client, now: () => Date): TutorRateLimiter {
-  return {
-    async check(key: string): Promise<TutorRateLimitDecision> {
-      const since = new Date(now().getTime() - 24 * 60 * 60 * 1000).toISOString();
-      const counted = await db.execute({
-        sql: 'SELECT COUNT(*) AS calls FROM tutor_hint_calls WHERE caller_key = ? AND called_at >= ?',
-        args: [key, since],
-      });
-      const calls = Number(counted.rows[0]?.calls ?? 0);
-      if (calls >= MAX_HINTS_PER_DAY) return { allowed: false, retryAfterMs: 60 * 60 * 1000 };
-      await db.execute({
-        sql: 'INSERT INTO tutor_hint_calls (caller_key, called_at) VALUES (?, ?)',
-        args: [key, now().toISOString()],
-      });
-      return { allowed: true, retryAfterMs: 0 };
-    },
-  };
-}
 
 export function hintLeaksAnswer(text: string, answer: string): boolean {
   const trimmedAnswer = answer.trim();
@@ -137,29 +52,19 @@ export async function readPracticeHint(db: Client, request: PracticeHintRequest)
   if (!(await readTutorFlag(db))) return stored;
 
   try {
-    const flags: FlagReader = { isEnabled: () => readTutorFlag(db) };
-    const response = await askTutor(
-      {
-        provider: new DeterministicTutorProvider(),
-        store: tursoTutorStore(db),
-        flags,
-        limiter: tursoTutorLimiter(db, () => new Date()),
-        clock: () => new Date(),
+    const response = await askTutor(buildTutorDeps(db), {
+      requestId: request.attemptId,
+      callerKey: await pseudonymousKey(request.uid),
+      intent: 'hint',
+      hintLevel: 1,
+      question: {
+        questionId: request.attemptId,
+        prompt: request.question.text,
+        canonicalAnswer: request.question.answer,
+        hintLadder: { L1: request.stepFeedback.hint },
       },
-      {
-        requestId: request.attemptId,
-        callerKey: await pseudonymousKey(request.uid),
-        intent: 'hint',
-        hintLevel: 1,
-        question: {
-          questionId: request.attemptId,
-          prompt: request.question.text,
-          canonicalAnswer: request.question.answer,
-          hintLadder: { L1: request.stepFeedback.hint },
-        },
-        learnerMessage: '',
-      },
-    );
+      learnerMessage: '',
+    });
     if (response.status !== 'delivered') return stored;
     const text = response.text.trim();
     if (!text || hintLeaksAnswer(text, request.question.answer)) return stored;
