@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import axe from 'axe-core';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { User } from 'firebase/auth';
 import StudentAppShell from '../src/components/StudentAppShell';
@@ -219,6 +220,18 @@ async function openArea(name: string) {
   fireEvent.click(within(navigation).getByRole('button', { name }));
 }
 
+/**
+ * jsdom has no layout, so axe cannot measure rendered colour here. The colour
+ * pairs are checked from the stylesheets in tests/accessibility.test.tsx.
+ */
+async function expectNoViolations(area: string) {
+  const results = await axe.run(document.body, {
+    resultTypes: ['violations'],
+    rules: { 'color-contrast': { enabled: false } },
+  });
+  expect(results.violations.map((violation) => `${area}: ${violation.id}`)).toEqual([]);
+}
+
 beforeEach(() => {
   vi.clearAllMocks();
 });
@@ -364,5 +377,17 @@ describe('student areas read and write the one wallet', () => {
     await openArea('Stories');
     expect(await screen.findByRole('alert')).toHaveTextContent(/database not configured/i);
     await waitFor(() => expect(screen.getByRole('button', { name: /try again/i })).toBeInTheDocument());
+  });
+});
+
+describe('the student areas hold up to an automated accessibility scan', () => {
+  it('reports no violations in chill corner, stories, the pet shop, the study circle or my class', async () => {
+    const server = fakeServer(100);
+    vi.stubGlobal('fetch', server.handler);
+    renderShell();
+    for (const area of ['Chill corner', 'Stories', 'Pet shop', 'Study circle', 'My class', 'Levels & topics']) {
+      await openArea(area);
+      await expectNoViolations(area);
+    }
   });
 });

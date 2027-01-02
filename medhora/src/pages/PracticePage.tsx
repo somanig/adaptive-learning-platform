@@ -148,6 +148,8 @@ export default function PracticePage() {
   // The step and hint stay on screen while the child tries the question again.
   const [feedback, setFeedback] = useState<StepFeedback | null>(null);
   const answerInput = useRef<HTMLInputElement | null>(null);
+  const questionHeading = useRef<HTMLHeadingElement | null>(null);
+  const feedbackPanel = useRef<HTMLDivElement | null>(null);
   const [guidedStepIndex, setGuidedStepIndex] = useState(0);
   const [questionNumber, setQuestionNumber] = useState<number>(0);
   const [sessionCorrect, setSessionCorrect] = useState<number>(0);
@@ -699,6 +701,14 @@ export default function PracticePage() {
     }
   }
 
+  useEffect(() => {
+    if (attemptId) questionHeading.current?.focus();
+  }, [attemptId]);
+
+  useEffect(() => {
+    if (result) feedbackPanel.current?.focus();
+  }, [result]);
+
   // Try the same question again: the answer box reopens and the step and hint
   // stay on screen. The answer is still not shown.
   function tryAgain() {
@@ -946,7 +956,7 @@ export default function PracticePage() {
                   </div>
                 )}
                 {question.diagram && <QuestionDiagramView diagram={question.diagram} />}
-                <p className="mh-question-text">{presentation?.prompt ?? question.text}</p>
+                <h2 className="mh-question-text" id="practice-question" ref={questionHeading} tabIndex={-1}>{presentation?.prompt ?? question.text}</h2>
                 {attemptId && <ReportQuestionButton user={user} itemId={attemptId} />}
                 {presentation?.hint && <p className="practice-method-hint"><strong>Try this:</strong> {presentation.hint}</p>}
                 {!result && mode.id === 'guided' && question.steps.length > 0 && (
@@ -992,6 +1002,7 @@ export default function PracticePage() {
                     ref={answerInput}
                     className="mh-answer-input"
                     aria-label="Your answer"
+                    aria-describedby="practice-question"
                     value={answer}
                     disabled={answerLocked || loading}
                     onChange={(event) => setAnswer(event.target.value)}
@@ -1008,7 +1019,7 @@ export default function PracticePage() {
                   </button>
                 )}
                 {result?.retry && (
-                  <div role="status" aria-live="polite" className="mh-feedback is-review">
+                  <div role="status" aria-live="polite" className="mh-feedback is-review" ref={feedbackPanel} tabIndex={-1}>
                     <strong>Not quite.</strong>
                     {feedback ? (
                       <>
@@ -1029,7 +1040,7 @@ export default function PracticePage() {
                   </div>
                 )}
                 {result && !result.retry && (
-                  <div role="status" aria-live="polite" className={result.outcome === 'correct' ? 'mh-feedback is-correct' : 'mh-feedback is-review'}>
+                  <div role="status" aria-live="polite" className={result.outcome === 'correct' ? 'mh-feedback is-correct' : 'mh-feedback is-review'} ref={feedbackPanel} tabIndex={-1}>
                     <strong>
                       {result.outcome === 'correct'
                         ? (result.tries > 1 ? 'Well done — you got it on your second try!' : 'That is correct!')
