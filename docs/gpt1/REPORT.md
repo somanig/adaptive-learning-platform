@@ -117,3 +117,23 @@ section 9. No migration was run and nothing was deployed.
    with no amount and no button.
 6. `medhora/worker/index.ts` (1158 lines) was already over 500 lines; this change adds two dispatch
    blocks and does not split it (Rule F4).
+
+# Update: administrator view of the live switch (2 January 2027)
+
+The branch was rebased onto `main` after TASK-115 to 118 moved `StudentAppShell.tsx` and
+`worker/index.ts`, and one gap was closed.
+
+- An owner who sets the Worker secrets had no way to see, without reading the Worker code, whether
+  donations were actually open or which number donors would be shown. `GET /api/admin/donations` now
+  returns `payment: { paymentsEnabled, paynowConfigured, paynowNumber, paynowName }` and
+  `/admin/donations` shows it in a payment status panel. While donations are off the panel names the
+  settings to change. A child account receives none of it.
+- `medhora/tests/donations-workflow.test.ts` walks the whole path in order against a real database:
+  causes, confirm, duplicate submit, transfer sent, pending totals, child refused, another donor 404,
+  administrator check, received totals, donor refused when marking their own donation paid.
+- The donation secrets are now listed in the comments of `medhora/wrangler.toml` and
+  `medhora/wrangler.deploy.toml`, so an operator setting the Worker up finds them where the other
+  secrets are listed.
+
+Checks after the update: `npm run lint` 0 errors (the 2 existing `TopicVideo.tsx` warnings),
+`tsc -b --noEmit` clean, 64 test files / 482 tests, `vite build` succeeded, worker bundle builds.
