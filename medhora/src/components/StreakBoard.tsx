@@ -56,15 +56,20 @@ export default function StreakBoard({ user, onNavigate }: Props) {
               </div>
               {data.you.onBoard && data.you.rank !== null && <span className="w-tag">Rank {data.you.rank}</span>}
             </div>
-            {data.you.optedIn ? (
+            {!data.you.optedIn ? (
+              <p className="w-list-note">
+                Only a parent can add you to the board. Until then your streak is just for you: practise on two days in
+                a row and ask a parent if you would like to join.
+              </p>
+            ) : data.you.onBoard ? (
               <p className="w-list-note">
                 You are on the board as <strong>{data.you.displayName}</strong> — a parent can change or remove this in
                 the family settings.
               </p>
             ) : (
               <p className="w-list-note">
-                Only a parent can add you to the board. Until then your streak is just for you: practise on two days in
-                a row and ask a parent if you would like to join.
+                A parent added you as <strong>{data.you.displayName}</strong>, but practice is paused, so you stay off
+                the board until practice is switched back on.
               </p>
             )}
           </section>
@@ -93,8 +98,8 @@ export default function StreakBoard({ user, onNavigate }: Props) {
                   </tr>
                 </thead>
                 <tbody>
-                  {data.rows.map((row) => (
-                    <tr key={`${row.rank}-${row.displayName}`} className={row.isYou ? 'is-you' : undefined}>
+                  {data.rows.map((row, index) => (
+                    <tr key={`${row.rank}-${row.displayName}-${index}`} className={row.isYou ? 'is-you' : undefined}>
                       <td>{row.rank}</td>
                       <td>
                         {row.displayName}

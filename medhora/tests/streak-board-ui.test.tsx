@@ -74,6 +74,20 @@ describe('the streak board screen', () => {
     expect(screen.getByText(/no child has joined the board yet/i)).toBeInTheDocument();
   });
 
+  it('says the child stays off the board while practice is paused', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json({
+      ...boardPayload(),
+      you: { optedIn: true, displayName: 'Sunny S.', streakDays: 0, rank: null, onBoard: false },
+      rows: [],
+      participants: 0,
+    })));
+    render(<StreakBoard user={student} onNavigate={vi.fn()} />);
+
+    expect(await screen.findByRole('heading', { name: '0 days in a row' })).toBeInTheDocument();
+    expect(screen.getByText(/practice is paused, so you stay off the board/i)).toBeInTheDocument();
+    expect(screen.queryByText(/^Rank \d+$/)).toBeNull();
+  });
+
   it('offers a retry when the board cannot be read', async () => {
     const fetchMock = vi.fn()
       .mockResolvedValueOnce(json({ error: 'The streak board is not switched on yet.' }, 503))
