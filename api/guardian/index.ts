@@ -17,3 +17,4 @@ export * from './roles';
 export * from './validation';
 export * from './weeklyParentSummary';
 export * from './weeklyParentEmailSend';
+export * from './weeklyParentEmails';

@@ -26,15 +26,26 @@ export type WeeklySendOutcome =
   | { sent: true; key: string; message: EmailMessage; summary: WeeklyParentSummary }
   | { sent: false; key: string; reason: 'already_sent' };
 
-export function weeklyEmailKey(learnerId: string, to: string, weekOf: string): string {
-  return `${learnerId}:${to.trim().toLowerCase()}:${weekOf}`;
+/**
+ * A stable reference for a parent's address. The log stores this, never the
+ * address itself, so the send history cannot become a second copy of contact
+ * details.
+ */
+export async function parentRefFor(to: string): Promise<string> {
+  const normalised = to.trim().toLowerCase();
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(normalised));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+export function weeklyEmailKey(learnerId: string, parentRef: string, weekOf: string): string {
+  return `${learnerId}:${parentRef}:${weekOf}`;
 }
 
 export async function sendWeeklyParentSummary(
   input: SendWeeklyParentSummaryInput,
 ): Promise<WeeklySendOutcome> {
   const window = weekWindowFor(input.nowIso);
-  const key = weeklyEmailKey(input.monthly.learnerId, input.to, window.weekOf);
+  const key = weeklyEmailKey(input.monthly.learnerId, await parentRefFor(input.to), window.weekOf);
   if (await input.log.hasSent(key)) return { sent: false, key, reason: 'already_sent' };
 
   const summary = buildWeeklyParentSummary(input.monthly, input.nowIso);

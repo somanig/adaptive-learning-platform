@@ -3,7 +3,7 @@ import test from 'node:test';
 import { MemoryEmailSender } from '../../adapters/email/memoryEmailSender';
 import { MemoryWeeklyEmailLog } from '../../adapters/email/memoryWeeklyEmailLog';
 import type { MonthlySummary } from '../monthlySummaryPorts';
-import { sendWeeklyParentSummary, weeklyEmailKey } from '../weeklyParentEmailSend';
+import { parentRefFor, sendWeeklyParentSummary, weeklyEmailKey } from '../weeklyParentEmailSend';
 import { buildWeeklyParentSummary, weekWindowFor } from '../weeklyParentSummary';
 
 // Made-up learner and parent data only. No real child data appears here.
@@ -92,7 +92,8 @@ test('weekly send: the first email for the week goes out once', async () => {
   assert.equal(sender.sent().length, 1);
   assert.equal(sender.sent()[0]?.to, 'parent@example.test');
   assert.equal(sender.sent()[0]?.subject, 'This week in practice: January 2026');
-  assert.deepEqual(log.entries(), [{ key: weeklyEmailKey('learner-a', 'parent@example.test', '2026-01-05'), sentAt: MONDAY }]);
+  const ref = await parentRefFor('parent@example.test');
+  assert.deepEqual(log.entries(), [{ key: weeklyEmailKey('learner-a', ref, '2026-01-05'), sentAt: MONDAY }]);
 });
 
 test('weekly send: a second run in the same week sends nothing', async () => {
