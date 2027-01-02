@@ -80,12 +80,18 @@ describe('database backup and restore drill', () => {
     assert.equal(manifest.sourceDatabase, 'source');
     assert.equal(manifest.tableCount, 2);
     assert.deepEqual(
-      manifest.tables,
+      manifest.tables.map((table: { name: string; rows: number }) => ({ name: table.name, rows: table.rows })),
       [
         { name: 'synthetic_attempts', rows: 3 },
         { name: 'synthetic_students', rows: 2 },
       ],
     );
+    // Every table carries a digest of its first and last rows for the spot check.
+    for (const table of manifest.tables) {
+      assert.match(table.spot.head, /^[0-9a-f]{64}$/);
+      assert.match(table.spot.tail, /^[0-9a-f]{64}$/);
+      assert.equal(table.ordered, true);
+    }
     assert.equal(manifest.dumpSha256, sha256Hex(readFileSync(backup.dumpPath, 'utf8')));
     assert.ok(!JSON.stringify(manifest).includes('file:'), 'manifest must not contain a URL');
     assert.ok(!JSON.stringify(manifest).includes('authToken'), 'manifest must not contain a token field');
@@ -98,6 +104,14 @@ describe('database backup and restore drill', () => {
     });
     assert.equal(restore.pass, true);
     assert.deepEqual(restore.comparison.mismatches, []);
+    assert.deepEqual(restore.spotComparison.mismatches, []);
+    assert.deepEqual(
+      restore.spotComparison.spot.map((entry: { name: string; status: string }) => [entry.name, entry.status]),
+      [
+        ['synthetic_attempts', 'ok'],
+        ['synthetic_students', 'ok'],
+      ],
+    );
     assert.deepEqual(await readAllRows(restoredPath), await readAllRows(sourcePath));
 
     const db = createClient({ url: `file:${restoredPath}` });
@@ -169,8 +183,13 @@ describe('database backup and restore drill', () => {
     const outDir = join(dir, 'out');
     const result = await runDrill({ url: `file:${sourcePath}`, outDir });
     assert.equal(result.pass, true);
-    assert.equal(result.tableCount, 2);
-    assert.equal(result.totalRows, 5);
+    assert.ok(result.guard, 'the drill must report the guard result');
+    assert.equal(result.guard.ran, true);
+    assert.equal(result.guard.inBackup, true);
+    assert.equal(result.guard.roundTrip, true);
+    assert.equal(result.liveTargetRefused, true);
+    assert.equal(result.tableCount, 3);
+    assert.equal(result.totalRows, 6);
     assert.equal(result.tempDeleted, true);
     assert.deepEqual(readdirSync(outDir), []);
     assert.ok(!JSON.stringify(result).includes('synthetic only'), 'summary must not contain rows');
@@ -187,7 +206,8 @@ describe('database backup and restore drill', () => {
   test('drill exits non-zero on failure and deletes temp files', async () => {
     const dir = tempDir('medhora-drill-fail-test-');
 
-    // A missing source database makes the drill fail and exit non-zero.
+    // A source with no data tables makes the drill fail and exit non-zero. The
+    // guard would create its own restore point table, so nothing else is left.
     const outDir = join(dir, 'out');
     let failed = false;
     try {

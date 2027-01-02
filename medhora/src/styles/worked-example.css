@@ -1,0 +1,11 @@
+.worked-example{padding:22px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:var(--shadow)}
+.worked-example-head h2{margin:4px 0 4px;font-family:var(--display-font);font-size:22px;letter-spacing:-.02em}
+.worked-example-eyebrow{margin:0;color:var(--violet);font-size:10px;font-weight:800;letter-spacing:.13em}
+.worked-example-topic{margin:0;color:var(--soft);font-size:13px;font-weight:600}
+.worked-example-problem{margin:16px 0 14px;padding:14px 16px;border-radius:14px;background:#f7f4ff;color:var(--deep);font-size:15px;font-weight:600}
+.worked-example-steps{margin:0;padding-left:22px;display:grid;gap:8px;color:var(--muted);font-size:14px}
+.worked-example-steps li{padding-left:4px}
+.worked-example-answer{margin:16px 0 0;color:var(--deep);font-size:15px;font-weight:700}
+.worked-example-answer span{margin-right:8px;padding:4px 10px;border-radius:999px;color:#0f766e;background:#f0fdfa;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.worked-example-start{margin-top:18px;min-height:46px;padding:0 22px;border:0;border-radius:999px;color:#fff;background:linear-gradient(110deg,#4b218e,#873fe0);font-size:14px;font-weight:700;cursor:pointer}
+.worked-example-start:hover{transform:translateY(-1px)}

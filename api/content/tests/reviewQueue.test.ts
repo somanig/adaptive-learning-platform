@@ -11,6 +11,7 @@ import {
   listObjectiveReleaseGatesForActor,
 } from '../reviewQueue';
 import { decideItemReview, submitItemForReview } from '../reviewSignoff';
+import type { CanonicalQuestionBundle } from '../types/questionBank';
 import { fixedOptions, reviewer, seedBankItem, student } from './reviewReleaseFixtures';
 
 test('review queue lists objective questions, answer, dimensions, checks and current sign-off', async () => {
@@ -202,4 +203,74 @@ test('review queue and reporting queries enforce reviewer/admin actor roles', as
   assert.equal((await listObjectiveReleaseGatesForActor(store, reviewer)).status, 200);
   assert.equal((await getObjectiveReleaseAuditForActor(store, 'query-actor-objective', student)).status, 403);
   assert.equal((await getObjectiveReviewEventsForActor(store, 'query-actor-objective', reviewer)).status, 200);
+});
+
+function customize(stem: string, answer: string) {
+  return (bundle: CanonicalQuestionBundle): void => {
+    bundle.publicRecord.stem = stem;
+    bundle.confidentialRecord.canonicalAnswer = answer;
+    bundle.confidentialRecord.acceptedEquivalents = [];
+    bundle.confidentialRecord.evaluator = {
+      ...bundle.confidentialRecord.evaluator,
+      evaluatorType: 'deterministic_fraction',
+      canonicalAnswer: answer,
+      acceptedEquivalents: [],
+    };
+    bundle.versionRecord.publicSnapshot = structuredClone(bundle.publicRecord);
+    bundle.versionRecord.confidentialSnapshot = structuredClone(bundle.confidentialRecord);
+  };
+}
+
+async function seedOrderingTopic(store: MemoryContentStore): Promise<void> {
+  await seedBankItem(store, 'order-leak', 'order-objective', 'draft', (bundle) => {
+    customize('Leaky stem L', '41/100')(bundle);
+    bundle.publicRecord.hintsSafe.L1 = `The answer is ${bundle.confidentialRecord.canonicalAnswer}.`;
+  });
+  await seedBankItem(store, 'order-dup-a', 'order-objective', 'draft', customize('Shared wording D', '43/100'));
+  await seedBankItem(store, 'order-dup-b', 'order-objective', 'draft', customize('Shared wording D', '47/100'));
+  await seedBankItem(store, 'order-clean', 'order-objective', 'draft', customize('Clean stem C', '53/100'));
+}
+
+test('review queue puts flagged questions above clean ones and shows the reason', async () => {
+  const store = new MemoryContentStore();
+  await seedOrderingTopic(store);
+  const queue = await getReviewQueue(store, 'order-objective');
+  assert.ok(queue);
+  assert.deepEqual(
+    queue.questions.map((question) => question.id),
+    ['order-leak', 'order-dup-a', 'order-dup-b', 'order-clean'],
+  );
+  assert.deepEqual(queue.questions.map((question) => question.ordinal), [0, 1, 2, 3]);
+  const leak = queue.questions[0];
+  assert.deepEqual(leak?.flags.map((flag) => flag.code), ['hint_leak']);
+  assert.match(leak?.reasons[0] ?? '', /Hint L1/);
+  assert.deepEqual(queue.questions[1]?.flags.map((flag) => flag.code), ['duplicate_stem']);
+  assert.match(queue.questions[1]?.reasons[0] ?? '', /order-dup-b/);
+  assert.deepEqual(queue.questions[3]?.flags, []);
+  assert.deepEqual(queue.questions[3]?.reasons, []);
+  assert.equal(queue.questions[3]?.reported, false);
+});
+
+test('a student-reported question sits above a flagged one', async () => {
+  const store = new MemoryContentStore();
+  await seedOrderingTopic(store);
+  const queue = await getReviewQueue(store, 'order-objective', { reportedItemIds: ['order-clean'] });
+  assert.ok(queue);
+  const first = queue.questions[0];
+  assert.equal(first?.id, 'order-clean');
+  assert.equal(first?.reported, true);
+  assert.equal(first?.ordinal, 0);
+  assert.match(first?.reasons[0] ?? '', /student reported this question/i);
+  assert.equal(queue.questions[1]?.id, 'order-leak');
+});
+
+test('the reviewer wrapper passes reported questions through', async () => {
+  const store = new MemoryContentStore();
+  await seedOrderingTopic(store);
+  const result = await getReviewQueueForActor(store, 'order-objective', reviewer, {
+    reportedItemIds: ['order-dup-b'],
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.value?.questions[0]?.id, 'order-dup-b');
+  assert.equal(result.value?.questions[0]?.reported, true);
 });

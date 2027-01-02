@@ -11,6 +11,7 @@ import {
   type GuardianExportResult,
   type LinkedChild,
 } from '../lib/guardianApi';
+import ChildPickReasons from './ChildPickReasons';
 
 type Props = {
   user: User;
@@ -43,7 +44,7 @@ function weekDays(summary: ChildLearningSummary) {
   });
 }
 
-function LearningSummary({ summary, learnerName }: { summary: ChildLearningSummary; learnerName: string }) {
+function LearningSummary({ summary, learnerName, user, learnerId }: { summary: ChildLearningSummary; learnerName: string; user: User; learnerId: string }) {
   const [activeTab, setActiveTab] = useState<'progress' | 'strengths' | 'revisit' | 'weekly' | 'logins'>('progress');
   const days = weekDays(summary);
   const maxAttempts = Math.max(1, ...days.map((day) => day.attempts));
@@ -177,6 +178,8 @@ function LearningSummary({ summary, learnerName }: { summary: ChildLearningSumma
           ) : <p className="guardian-empty-inline">No sign-in activity has been recorded yet.</p>}
         </section>
       ) : null}
+
+      <ChildPickReasons user={user} learnerId={learnerId} />
 
       <p className="guardian-evidence-note">These are records of practice activity, not a fixed ability score or a complete measure of understanding. Topic signals are based on scored answers from the last 30 days.</p>
     </div>
@@ -346,7 +349,7 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
                 </div>
 
                 {hasAnalyticsConsent(child) ? (
-                  summaries[child.learnerId] ? <LearningSummary summary={summaries[child.learnerId]!} learnerName={child.fullName ?? 'Learner'}/> :
+                  summaries[child.learnerId] ? <LearningSummary summary={summaries[child.learnerId]!} learnerName={child.fullName ?? 'Learner'} user={user} learnerId={child.learnerId}/> :
                     <p className="guardian-empty-inline" role="status">{summaryErrors[child.learnerId] ?? 'Loading saved learning insights…'}</p>
                 ) : (
                   <div className="guardian-consent-prompt"><strong>Progress details are off for this child.</strong><p>Turn on practice and progress details to see topics practised, recent activity and the weekly summary. You can switch this off again at any time.</p></div>

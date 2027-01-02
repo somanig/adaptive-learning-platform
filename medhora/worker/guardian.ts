@@ -1,4 +1,5 @@
 import type { Client } from '@libsql/client/web';
+import { handleChildPicks } from './guardianPicks';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -153,7 +154,7 @@ async function handleListChildren(db: Client, guardianUid: string): Promise<Resp
 
 const VALID_SCOPES = new Set(['practice', 'analytics', 'all']);
 
-async function verifyActiveLink(db: Client, guardianUid: string, learnerId: string): Promise<boolean> {
+export async function verifyActiveLink(db: Client, guardianUid: string, learnerId: string): Promise<boolean> {
   const res = await db.execute({
     sql: `SELECT 1 FROM guardian_links
           WHERE guardian_user_id = ? AND learner_id = ? AND status = 'active' LIMIT 1`,
@@ -443,6 +444,18 @@ export async function handleGuardianRoute(
     if (!learnerId || learnerId.length > 128) return jsonResponse({ error: 'Invalid child ID.' }, 400);
     return handleChildLearningSummary(db, uid, learnerId);
   }
+  const childPicksMatch = url.pathname.match(/^\/api\/guardian\/children\/([^/]+)\/picks$/);
+  if (childPicksMatch && request.method === 'GET') {
+    let learnerId: string;
+    try {
+      learnerId = decodeURIComponent(childPicksMatch[1]!);
+    } catch {
+      return jsonResponse({ error: 'Invalid child ID.' }, 400);
+    }
+    if (!learnerId || learnerId.length > 128) return jsonResponse({ error: 'Invalid child ID.' }, 400);
+    return handleChildPicks(db, uid, learnerId);
+  }
+
   if (url.pathname === '/api/guardian/consent' && request.method === 'POST') {
     return handleConsentUpdate(db, uid, request);
   }

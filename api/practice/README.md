@@ -20,6 +20,10 @@ Plain TypeScript module owning practice sessions, check sessions, diagnostic ses
 - `attempts.ts` validates learner/session/objective ownership, item identity, response metadata and timestamps; it saves skips distinctly and creates idempotent misconception events for incorrect answers.
 - `pointsStreak.ts` ports the MEDHORA rules: 10 points for correct, 4 for incorrect, 0 for skipped, de-duplicated by attempt ID, with consecutive active days calculated in Singapore time.
 - `summary.ts` returns session-kind counts, outcome counts, activity dates, recent attempts, objective accuracy, points and streak. It supports an injected metrics provider for compatibility and uses the ported points/streak functions by default.
+- `dailyPlan.ts` builds the short daily task: up to three objectives taken from learning engine evidence (a due revisit first, then the lowest strength, then the longest untouched), three questions each, with the first objectives of the learner's level used only when the child has no evidence yet. The task never ranks or labels a child.
+- `dailyStreak.ts` reads daily progress from this learner's own answered attempts in Singapore time. A day counts only when it reached the day's target, so a single tap never keeps a streak. `singaporeToday` and `answeredCountsBySingaporeDate` are the shared helpers.
+- `badges.ts` awards four simple badges from finished days: first daily task, three days running, a full week and ten daily tasks. Badge wording is effort based, never ability based.
+- `pointsStreak.streakEndingOn` is the shared consecutive-day counter. `computeDailyStreak` now calls it, so the points streak and the daily streak use one rule.
 
 ## Running tests
 

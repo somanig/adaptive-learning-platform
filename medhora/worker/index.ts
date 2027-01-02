@@ -2,6 +2,9 @@ import { decodeProtectedHeader, importX509, jwtVerify } from 'jose';
 import type { Client } from '@libsql/client/web';
 import type { Env } from './env';
 import { getDb } from './db';
+import { chooseAdaptiveNext } from './adaptivePractice';
+import type { AdaptivePick } from './adaptiveNext';
+import { savePick } from './practicePicks';
 import { handleGuardianRoute, hasActiveConsent } from './guardian';
 import {
   decideEnrollment, handleEnrollment, listEnrollmentRequests, validId,
@@ -21,6 +24,9 @@ import { computePoints, computeDailyStreak } from './pointsStreak';
 import { getStudentProgress } from './progress';
 import { getStudentNextSteps } from './nextSteps';
 import { handlePracticeResumeRoute } from './resume';
+import { handleStartingCheckRoute } from './startingCheckRoute';
+import { readStartingMethod } from './startingCheck';
+import { readWorkedExample, validTopic } from './workedExamples';
 import { generateQuestion, checkAnswer } from '../shared/questionGenerator';
 import { readQuestionDiagram } from '../shared/questionDiagram';
 import type { Question, CurriculumRow } from '../shared/questionGenerator';
@@ -241,11 +247,16 @@ async function handleProfile(uid: string, request: Request, env: Env): Promise<R
 }
 
 async function handleNext(uid: string, env: Env, url: URL): Promise<Response> {
-  const curriculumId = url.searchParams.get('curriculumId');
-  if (!curriculumId) return jsonResponse({ error: 'curriculumId is required.' }, 400);
-  const requestedMethod = url.searchParams.get('method') ?? 'independent';
+  // adaptive=1 asks the engine to choose the objective from the saved profile, so
+  // the client sends no curriculum id and cannot steer the choice.
+  const adaptive = url.searchParams.get('adaptive') === '1';
+  const requestedCurriculumId = url.searchParams.get('curriculumId');
+  if (!adaptive && !requestedCurriculumId) return jsonResponse({ error: 'curriculumId is required.' }, 400);
+  const requestedMethod = url.searchParams.get('method');
   const allowedMethods = new Set(['visual', 'guided', 'independent', 'error-detective', 'puzzle', 'real-world', 'two-ways', 'mastery']);
-  if (!allowedMethods.has(requestedMethod)) return jsonResponse({ error: 'Unknown practice method.' }, 400);
+  if (requestedMethod !== null && !allowedMethods.has(requestedMethod)) {
+    return jsonResponse({ error: 'Unknown practice method.' }, 400);
+  }
   const db = getDb(env);
   if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
   try {
@@ -260,6 +271,18 @@ async function handleNext(uid: string, env: Env, url: URL): Promise<Response> {
     }
     if (String(profile.persona) === 'student' && !(await hasActiveConsent(db, uid))) {
       return jsonResponse({ error: 'Guardian consent is required before practising.', code: 'CONSENT_REQUIRED' }, 403);
+    }
+    let curriculumId = requestedCurriculumId;
+    let adaptivePick: AdaptivePick | null = null;
+    if (adaptive) {
+      const level = Number(profile.primary_level);
+      const pathway = level >= 5 ? String(profile.maths_pathway ?? 'standard') : 'common';
+      const outcome = await chooseAdaptiveNext(db, uid, level, pathway, new Date().toISOString());
+      if (outcome.kind === 'no-curriculum') {
+        return jsonResponse({ error: 'No curriculum is loaded for your level yet.' }, 404);
+      }
+      adaptivePick = outcome.pick;
+      curriculumId = outcome.pick.curriculumId;
     }
     const rowResult = await db.execute({
       sql: `SELECT id, subject, level, pathway, content_strand, sub_strand, topic, objective_code, objective_text, notes
@@ -287,18 +310,38 @@ async function handleNext(uid: string, env: Env, url: URL): Promise<Response> {
     const generated = generateQuestion(curriculumRow);
     if (!generated) return jsonResponse({ error: 'No question template for this topic yet.' }, 404);
     const question: Question = { ...generated, diagram: readQuestionDiagram(generated.diagram) ?? undefined };
+    // A new student starts at the method their starting check placed (TASK-057);
+    // an explicit choice from the child always wins.
+    const method = requestedMethod ?? await readStartingMethod(db, uid, String(curriculumRow.id)) ?? 'independent';
     const attemptId = crypto.randomUUID();
-    const questionWithMethod = { ...question, practiceMethod: requestedMethod };
+    const questionWithMethod = { ...question, practiceMethod: method };
     await db.execute({
       sql: `INSERT INTO practice_questions (attempt_id, uid, curriculum_id, question_json)
             VALUES (?, ?, ?, ?)`,
       args: [attemptId, uid, String(curriculumRow.id), JSON.stringify(questionWithMethod)],
     });
+    if (adaptivePick) await savePick(db, uid, adaptivePick);
     return jsonResponse({
       attemptId,
       curriculumTitle: curriculumRow.topic,
       curriculumId: curriculumRow.id,
+      practiceMethod: method,
       question,
+      ...(adaptivePick
+        ? {
+            adaptive: {
+              ruleId: adaptivePick.ruleId,
+              reason: adaptivePick.reason,
+              objective: {
+                curriculumId: adaptivePick.curriculumId,
+                code: adaptivePick.code,
+                title: adaptivePick.title,
+                topic: adaptivePick.topic,
+                masteryLabel: adaptivePick.masteryLabel,
+              },
+            },
+          }
+        : {}),
     });
   } finally {
     db.close();
@@ -538,6 +581,36 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         const uid = await authenticatedUid(request, env, verify);
         if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
         return handleProfile(uid, request, env);
+      }
+
+      const isWorkedExample = url.pathname === '/api/me/worked-example' && request.method === 'GET';
+      if (isWorkedExample) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const topic = validTopic(url.searchParams.get('topic'));
+        if (!topic) return jsonResponse({ error: 'Choose a topic to see its worked example.' }, 400);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          const profile = await db.execute({
+            sql: 'SELECT persona, primary_level, maths_pathway FROM medhora_profiles WHERE uid = ?',
+            args: [uid],
+          });
+          const row = profile.rows[0];
+          if (!row || String(row.persona) !== 'student') {
+            return jsonResponse({ error: 'A student profile is required to see a worked example.' }, 403);
+          }
+          // Level and pathway come from the saved profile, never from the client.
+          const level = Number(row.primary_level);
+          const pathway = level >= 5 ? String(row.maths_pathway ?? 'standard') : 'common';
+          const result = await readWorkedExample(db, topic, level, pathway);
+          if (result.kind === 'unknown-topic') return jsonResponse({ error: 'That topic is outside your saved level and pathway.' }, 403);
+          if (result.kind === 'missing') return jsonResponse({ error: 'No worked example for this topic yet.' }, 404);
+          return jsonResponse(result.example);
+        } finally {
+          db.close();
+        }
       }
 
       const isCurriculum = url.pathname === '/api/me/curriculum' && request.method === 'GET';
@@ -994,14 +1067,18 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
 
       const isPracticeResume = url.pathname === '/api/me/practice-resume' &&
         (request.method === 'GET' || request.method === 'PUT' || request.method === 'POST' || request.method === 'DELETE');
-      if (isPracticeResume) {
+      const isStartingCheck = url.pathname === '/api/me/starting-check' &&
+        (request.method === 'GET' || request.method === 'POST');
+      if (isPracticeResume || isStartingCheck) {
         if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
         const uid = await authenticatedUid(request, env, verify);
         if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
         const db = getDb(env);
         if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
         try {
-          const res = await handlePracticeResumeRoute(db, uid, request);
+          const res = isPracticeResume
+            ? await handlePracticeResumeRoute(db, uid, request)
+            : await handleStartingCheckRoute(db, uid, request);
           if (res) return res;
         } finally {
           db.close();
