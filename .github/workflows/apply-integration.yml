@@ -60,10 +60,9 @@ jobs:
             medhora/src/lib/api.ts \
             medhora/src/pages/PracticePage.tsx \
             medhora/src/styles/practice-options.css \
-            medhora/tests/adaptive-practice.test.tsx \
             medhora/tests/reviewer-page.test.tsx \
-            medhora/tests/worked-example.test.tsx \
             medhora/worker/index.ts
+          rm -f medhora/tests/adaptive-practice.test.tsx medhora/tests/worked-example.test.tsx
           git apply --whitespace=nowarn /tmp/resolved.patch
           git checkout origin/main -- docs/tasks/ROADMAP_TASKS.md medhora/README.md docs/tasks/ASSIGNMENTS.md api/content/README.md medhora/tests/practice.test.tsx
           rm -f .github/workflows/apply-integration.yml
