@@ -11,3 +11,4 @@ export * from './reviewDecision';
 export * from './reviewQueue';
 export * from './roles';
 export * from './users';
+export * from './impactReport';

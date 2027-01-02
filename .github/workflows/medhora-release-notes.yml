@@ -1,0 +1,64 @@
+name: Medhora Release Notes
+
+# Follow-on workflow. Runs only after the "Medhora Production Deploy" workflow
+# completes, and the job is skipped unless that run concluded with success.
+# Failed, cancelled and skipped deploys send no notes. The deploy workflow and
+# its production environment approval stay unchanged.
+on:
+  workflow_run:
+    workflows: ["Medhora Production Deploy"]
+    types: [completed]
+
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+
+concurrency:
+  group: medhora-release-notes
+  cancel-in-progress: false
+
+jobs:
+  release-notes:
+    name: Email release notes
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the deployed commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Restore release-notes state
+        uses: actions/cache/restore@v4
+        with:
+          path: .release-notes/state.json
+          key: medhora-release-notes-state-${{ github.run_id }}
+          restore-keys: |
+            medhora-release-notes-state-
+
+      - name: Build and email release notes
+        id: notes
+        env:
+          DEPLOY_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          DEPLOYED_COMMIT: ${{ github.event.workflow_run.head_sha }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RELEASE_NOTES_TO: ${{ secrets.RELEASE_NOTES_TO }}
+          RELEASE_NOTES_FROM: ${{ secrets.RELEASE_NOTES_FROM }}
+        run: node scripts/release-notes.mjs
+
+      - name: Save release-notes state after a successful send
+        if: ${{ steps.notes.outputs.sent == 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: .release-notes/state.json
+          key: medhora-release-notes-state-${{ github.run_id }}

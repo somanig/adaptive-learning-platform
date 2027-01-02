@@ -1,3 +1,12 @@
+## 2027-01-02 - Integrator - PRs #393-#404 status and merges
+
+- Merged on 2 January 2027: TASK-119 streak leaderboard via PR #401 (merge 65c050a), live in deploy run 53312749760. TASK-105 student-chosen study plan via PR #400 (merge ee5e0a6), live in deploy run 53307796415. TASK-076 student doubt box via PR #395 (merge 65ad85a), live in deploy run 53300943645. TASK-082 parent onboarding guide via PR #394 (merge d219f38), live in deploy run 53300943645. TASK-043 retire the pilot Worker and prototype folders via PR #398 (merge 140d45a), removing about 97,700 lines of old pilot code; no product code change. Earlier today on main: TASK-073 (#392, cee0672), TASK-068 (#391, e8cd59e), TASK-083 prerequisite docs, TASK-070 (#388), TASK-071 (#390).
+- New migrations on main: 0020 (practice_answer_tries, tutor_hint_calls), 0021 (student_doubts), 0023 (study_plans), 0024 (leaderboard_nicknames, leaderboard_opt_ins). Migration 0022 (usage_limits) is in open PR #399, not on main.
+- New routes live: GET/POST /api/me/doubts, GET /api/review-doubts, POST /api/review-doubts/{id}, GET/POST /api/study-plan, GET /api/leaderboard, POST /api/leaderboard/nickname, POST /api/guardian/leaderboard.
+- Open PRs, not merged: #393 (TASK-083 help page, ready for review, conflicts), #396 (TASK-074 P5 bank, draft, 9 of 33 topics), #397 (TASK-050 tutor consent, draft), #399 (TASK-084 usage watch, ready for review, conflicts), #402 (TASK-092 friends, draft), #404 (TASK-101 CSV import, draft).
+- Automation: OpenHands is now started manually by the owner only; no automated or scheduled triggers; Jira poller off. Freebuff checks PRs, runs CI, resolves conflicts where it can, merges and deploys.
+- Readiness stays NO-GO until the owner gives a written GO before the first real child. 23 topics x 160 questions, no topics released to real children yet.
+
 ## 2027-01-02 - OpenHands - TASK-094 classes, join codes and student mapping
 
 - What: a teacher creates a class and gets a six-character join code. A learner joins from the new `My class` area in the student shell. The teacher opens the roster from `/teacher` and sees the learner's display name, primary level and join date. A learner can leave, and the roster updates. Another teacher's class answers 404; a student cannot create a class and a teacher cannot join one.

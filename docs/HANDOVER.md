@@ -2,7 +2,7 @@
 
 Architecture: [`docs/ARCHITECTURE.md`](ARCHITECTURE.md). Coding rules: [`docs/CODING_RULES.md`](CODING_RULES.md). One-page agent brief: [`docs/AGENT_CONTEXT.md`](AGENT_CONTEXT.md).
 
-This guide helps a new coder or agent start work on the Adaptive Learning Platform without asking questions. It records the real state of `main` (at `81f392f`) as refreshed on 2 January 2027. The task-by-task status table and the end-to-end integration trace are in [`docs/CANONICAL_INTEGRATION_RECONCILIATION_2026-12-31.md`](CANONICAL_INTEGRATION_RECONCILIATION_2026-12-31.md).
+This guide helps a new coder or agent start work on the Adaptive Learning Platform without asking questions. It records the real state of `main` (at `65c050a`) as refreshed on 2 January 2027. The task-by-task status table and the end-to-end integration trace are in [`docs/CANONICAL_INTEGRATION_RECONCILIATION_2026-12-31.md`](CANONICAL_INTEGRATION_RECONCILIATION_2026-12-31.md).
 
 ## 1. What the platform is
 
@@ -144,7 +144,7 @@ Production deploy is manual only. There is no push trigger. Do not run `wrangler
 
 Workflow: `.github/workflows/medhora-deploy.yml` (`Medhora Production Deploy`). It is dispatch-only.
 
-Last successful deploy: commit `81f392f` (2 January 2027), tag `commit-81f392f`. Live bundle `assets/index-D7h0ONdN.js`; `/api/health` returns 200. The routes `/api/me/starting-check`, `/api/world/wallet` and `/api/world/study-circle/owned` answer 401 when signed out, so they exist live. Integrator and production gate approver is Freebuff (standing approval from the owner).
+Last successful deploy: commit `65c050a` (2 January 2027), tag `commit-65c050a`. Live bundle `assets/index-D7h0ONdN.js` plus the new routes below; `/api/health` returns 200. The routes `/api/me/starting-check`, `/api/world/wallet`, `/api/world/study-circle/owned`, `/api/me/doubts`, `/api/review-doubts`, `/api/study-plan`, `/api/leaderboard` and `/api/leaderboard/nickname` answer 401 when signed out, so they exist live. Integrator and production gate approver is Freebuff (standing approval from the owner).
 
 1. Merge the pull request to `main` only after `CI gate` is green on the exact head commit.
 2. Wait for Cloud CI on the merged `main` commit to pass. Pushes to `main` run the full risky job.
@@ -156,7 +156,7 @@ Last successful deploy: commit `81f392f` (2 January 2027), tag `commit-81f392f`.
 
 ### 8.2 Legacy P6 pilot
 
-Workflow: `.github/workflows/cloudflare-deploy.yml` (`Cloudflare Production Deploy`). Same manual, owner-approved pattern on the `production` environment, checking `CI gate` on the exact commit. It is kept for the legacy pilot and will go away with TASK-043. Do not dispatch it for new module work.
+Retired by TASK-043 (PR #398). The legacy pilot Worker and prototype folders were removed from `main`. The old live pilot site may still be up at `https://adaptive-p6-pilot.gksomani.workers.dev` until the owner decides. The `cloudflare-deploy.yml` workflow is gone; use only `medhora-deploy.yml`.
 
 ### 8.3 Rollback
 
@@ -216,7 +216,7 @@ Open risks and owner decisions (as of 2 January 2027):
 2. **Only production exists.** No staging environment, Workers Free plan. Upgrade triggers are in architecture section 11.
 3. **New modules are not live.** `api/` modules and their migrations are on `main` unrun. The API Worker skeleton fails closed in production. Moving the live routes to the API Worker is still open work.
 4. **Restore guard is on `main`; live proof is still pending.** TASK-041 merged the backup guard into both deploy workflows and TASK-049 merged the rollback runbook. TASK-067 (recorded restore drill) is merged now, but the drill still needs a live run and owner approval, and a named rollback operator is still needed.
-5. **Legacy pilot retirement.** `cloudflare/`, `src/` and `server/` still exist and the old pilot Worker is still deployed. TASK-043 retires them after routes move.
+5. **Legacy pilot retirement.** Done by TASK-043 (PR #398): `cloudflare/`, `src/` and `server/` were removed from `main` (about 97,700 lines). The old live pilot site may still be up at `https://adaptive-p6-pilot.gksomani.workers.dev` until the owner decides.
 6. **Schema overlap.** Two `guardian_links` definitions exist (`api/identity`, `api/guardian`). The merged TASK-022 adapters use the `api/guardian` table. The identity definition is still on `main`.
 7. **Content release.** Most topics still have no reviewed and released check bank. Human review is needed.
 8. **Monitoring and alerts.** Metrics, alert rules and thresholds are on `main` (TASK-047). Wiring an external alert receiver still needs an owner decision.
@@ -268,6 +268,23 @@ Starting check and student world routes (live as of 2 January 2027; all need a F
 | `GET /api/me/starting-check` | Result of the new-student starting check (TASK-057). |
 | `GET /api/world/wallet` | Points wallet balance and recent ledger entries (TASK-115). |
 | `GET /api/world/study-circle/owned` | Study circles owned by the signed-in teacher (TASK-118/121). |
+
+Student doubt box and study plan routes (live as of 2 January 2027; all need a Firebase ID token and return 401 when signed out):
+
+| Method and path | What it does |
+|---|---|
+| `POST`, `GET /api/me/doubts` | Ask a doubt about a practice question, and list the learner's own doubts (TASK-076). |
+| `GET /api/review-doubts` | Reviewer queue of open doubts (TASK-076). |
+| `POST /api/review-doubts/{id}` | Reviewer answers or closes one doubt (TASK-076). |
+| `GET`, `POST /api/study-plan` | Read or build a student-chosen study plan (TASK-105). |
+
+Streak leaderboard routes (live as of 2 January 2027; opt-in gates apply):
+
+| Method and path | What it does |
+|---|---|
+| `GET /api/leaderboard` | Class streak leaderboard (TASK-119). |
+| `POST /api/leaderboard/nickname` | Student sets their leaderboard nickname (TASK-119). |
+| `POST /api/guardian/leaderboard` | Guardian opt-in switch for sharing (TASK-119). |
 
 Admin routes need an enabled `admin` role; other roles get `403`.
 

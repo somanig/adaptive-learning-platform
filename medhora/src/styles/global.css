@@ -696,6 +696,12 @@ body { background:#FAF9FF; }
 .guardian-recent-list small { color:var(--muted-quiet); font-size:9px; }
 .guardian-recent-list em { color:#776b85; font-size:10px; font-style:normal; font-weight:700; }
 .guardian-evidence-note { margin:14px 0 0; color:var(--muted-quiet); font-size:10px; line-height:1.55; }
+.guardian-board { margin-top:17px; padding:15px; border:1px solid #e5eee9; border-radius:13px; background:#f7fbf9; display:flex; flex-direction:column; gap:10px; }
+.guardian-board-copy strong { display:block; color:var(--ink); font-size:12px; }
+.guardian-board-copy p { margin:4px 0 0; color:var(--muted-quiet); font-size:10px; line-height:1.6; }
+.guardian-board-control { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.guardian-board-control .button-secondary { padding:7px 11px; font-size:10px; }
+.guardian-board-note { margin:0; color:var(--muted-quiet); font-size:10px; }
 .guardian-consent-prompt { margin-top:17px; padding:15px; border:1px solid #f0e4c9; border-radius:13px; color:#72572e; background:#fffaf0; font-size:11px; }
 .guardian-consent-prompt p { margin:4px 0 0; color:var(--muted-quiet); font-size:10px; }
 .guardian-empty-inline,.guardian-empty-state { color:var(--muted-quiet); font-size:11px; }

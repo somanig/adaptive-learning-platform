@@ -107,6 +107,91 @@ describe('guardian worker routes', () => {
     expect(consents.rows).toHaveLength(0);
   });
 
+  it('reads and switches the class streak board for a linked child', async () => {
+    const env = makeEnv(dbUrl);
+    await db.execute({
+      sql: `INSERT INTO guardian_links (id, guardian_user_id, learner_id, status)
+            VALUES ('link-board-1', 'guardian-1', 'child-1', 'active')`,
+      args: [],
+    });
+
+    type BoardList = { children: Array<{ learnerId: string; leaderboard: { sharing: boolean; hasNickname: boolean } }> };
+    const readList = async () => {
+      const res = await worker.fetch(
+        new Request('http://localhost/api/guardian/children', { headers: { Authorization: 'Bearer guardian-token' } }),
+        env,
+      );
+      return (await res.json()) as BoardList;
+    };
+
+    // Sharing needs an active practice consent, so the first attempt is refused.
+    const tooEarly = await worker.fetch(
+      new Request('http://localhost/api/guardian/leaderboard', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer guardian-token', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ learnerId: 'child-1', share: true }),
+      }),
+      env,
+    );
+    expect(tooEarly.status).toBe(403);
+    expect((await readList()).children[0]?.leaderboard).toEqual({ sharing: false, hasNickname: false });
+
+    await worker.fetch(
+      new Request('http://localhost/api/guardian/consent', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer guardian-token', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ learnerId: 'child-1', scope: 'practice', granted: true }),
+      }),
+      env,
+    );
+
+    const share = await worker.fetch(
+      new Request('http://localhost/api/guardian/leaderboard', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer guardian-token', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ learnerId: 'child-1', share: true }),
+      }),
+      env,
+    );
+    expect(share.status).toBe(200);
+
+    // The parent gate is on, but the child has not picked a nickname yet.
+    expect((await readList()).children[0]?.leaderboard).toEqual({ sharing: true, hasNickname: false });
+
+    await db.execute({
+      sql: `INSERT INTO leaderboard_nicknames (uid, nickname, updated_at) VALUES ('child-1', 'Blue Comet', datetime('now'))`,
+      args: [],
+    });
+    expect((await readList()).children[0]?.leaderboard).toEqual({ sharing: true, hasNickname: true });
+
+    const stop = await worker.fetch(
+      new Request('http://localhost/api/guardian/leaderboard', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer guardian-token', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ learnerId: 'child-1', share: false }),
+      }),
+      env,
+    );
+    expect(stop.status).toBe(200);
+    expect((await readList()).children[0]?.leaderboard).toEqual({ sharing: false, hasNickname: true });
+  });
+
+  it('keeps the parent children list readable when the board tables are missing', async () => {
+    await db.batch([
+      `INSERT INTO guardian_links (guardian_user_id, learner_id, status, link_code, created_at)
+       VALUES ('guardian-1', 'child-1', 'active', NULL, datetime('now'))`,
+      `DROP TABLE leaderboard_opt_ins`,
+      `DROP TABLE leaderboard_nicknames`,
+    ], 'write');
+    const res = await worker.fetch(
+      new Request('http://localhost/api/guardian/children', { headers: { Authorization: 'Bearer guardian-token' } }),
+      makeEnv(dbUrl),
+    );
+    expect(res.status).toBe(200);
+    const data = (await res.json()) as { children: Array<{ leaderboard: { sharing: boolean; hasNickname: boolean } }> };
+    expect(data.children[0]?.leaderboard).toEqual({ sharing: false, hasNickname: false });
+  });
+
   it('refuses a link code that is older than the window', async () => {
     await db.execute({
       sql: `INSERT INTO guardian_links (id, guardian_user_id, learner_id, link_code, status, created_at)

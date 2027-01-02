@@ -8,6 +8,11 @@ export type ConsentStatus = {
   scopes: string[];
 };
 
+export type ChildBoardState = {
+  sharing: boolean;
+  hasNickname: boolean;
+};
+
 export type LinkedChild = {
   learnerId: string;
   fullName: string | null;
@@ -15,6 +20,7 @@ export type LinkedChild = {
   mathsPathway: string | null;
   consentActive: boolean;
   scopes: string[];
+  leaderboard?: ChildBoardState;
   linkedAt: string;
 };
 
@@ -45,6 +51,17 @@ export function linkChildByCode(user: User, code: string): Promise<{ linked: boo
 
 export function fetchLinkedChildren(user: User): Promise<{ children: LinkedChild[] }> {
   return medhoraRequest<{ children: LinkedChild[] }>(user, '/api/guardian/children');
+}
+
+export function setLeaderboardSharing(
+  user: User,
+  learnerId: string,
+  share: boolean,
+): Promise<{ ok: boolean }> {
+  return medhoraRequest(user, '/api/guardian/leaderboard', {
+    method: 'POST',
+    body: JSON.stringify({ learnerId, share }),
+  });
 }
 
 export function setChildConsent(

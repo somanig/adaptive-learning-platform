@@ -7,6 +7,7 @@ import {
   fetchLinkedChildren,
   linkChildByCode,
   setChildConsent,
+  setLeaderboardSharing,
   type ChildLearningSummary,
   type GuardianExportResult,
   type LinkedChild,
@@ -23,6 +24,18 @@ type Props = {
 
 function hasAnalyticsConsent(child: LinkedChild): boolean {
   return child.scopes.includes('analytics') || child.scopes.includes('all');
+}
+
+function boardNote(child: LinkedChild): string {
+  const board = child.leaderboard;
+  if (!board?.sharing) {
+    return child.consentActive
+      ? 'Your child is not on the class streak board.'
+      : 'Your child is not on the class streak board, and practice is paused, so sharing cannot be turned on yet.';
+  }
+  if (!child.consentActive) return 'Practice is paused, so your child is hidden from the board until practice is back on.';
+  if (!board.hasNickname) return 'Sharing is on. Your child appears once they pick a nickname on their own screen.';
+  return 'Sharing is on, and your child appears in their class as their nickname.';
 }
 
 function formatActivityDate(value: string): string {
@@ -196,6 +209,7 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
   const [loading, setLoading] = useState(true);
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
+  const [boardBusy, setBoardBusy] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [exportResult, setExportResult] = useState<GuardianExportResult | null>(null);
@@ -283,6 +297,23 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
     }
   }
 
+  async function handleBoardShare(child: LinkedChild, share: boolean) {
+    setBoardBusy(child.learnerId);
+    setError('');
+    setNotice('');
+    try {
+      await setLeaderboardSharing(user, child.learnerId, share);
+      setNotice(share
+        ? 'Sharing is on for the class streak board.'
+        : 'Sharing is off. Your child is no longer on the class streak board.');
+      await loadChildren();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Could not change the class streak board setting.');
+    } finally {
+      setBoardBusy(null);
+    }
+  }
+
   async function handleExport(learnerId: string) {
     setBusy(true);
     setError('');
@@ -325,6 +356,7 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
             <p>See learning activity, celebrate progress and choose helpful next steps.</p>
           </div>
           <div className="guardian-heading-actions">
+            <a className="button-secondary" href="/help?workspace=parent">Help</a>
             <TextSizeControl />
             <button type="button" className="button-secondary" onClick={onSignOut}>Sign out</button>
           </div>
@@ -369,6 +401,32 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
                 ) : (
                   <div className="guardian-consent-prompt"><strong>Progress details are off for this child.</strong><p>Turn on practice and progress details to see topics practised, recent activity and the weekly summary. You can switch this off again at any time.</p><LegalLinks lead="Read what turning this on means:" /></div>
                 )}
+
+                <div className="guardian-board">
+                  <div className="guardian-board-copy">
+                    <strong>Class streak board</strong>
+                    <p>
+                      Shows your child&rsquo;s nickname and their days in a row, and only to their own class. Scores,
+                      marks, answers and anything you enter here never appear on it.
+                    </p>
+                  </div>
+                  <div className="guardian-board-control">
+                    <span className={child.leaderboard?.sharing ? 'guardian-consent is-active' : 'guardian-consent'}>
+                      {child.leaderboard?.sharing ? 'Sharing is on' : 'Sharing is off'}
+                    </span>
+                    <button
+                      type="button"
+                      className="button-secondary"
+                      onClick={() => void handleBoardShare(child, !child.leaderboard?.sharing)}
+                      disabled={busy || boardBusy === child.learnerId || (!child.leaderboard?.sharing && !child.consentActive)}
+                    >
+                      {boardBusy === child.learnerId
+                        ? 'Saving…'
+                        : child.leaderboard?.sharing ? 'Stop sharing on the board' : 'Share on the board'}
+                    </button>
+                  </div>
+                  <p className="guardian-board-note">{boardNote(child)}</p>
+                </div>
 
                 <div className="guardian-child-actions">
                   {hasAnalyticsConsent(child) ? (

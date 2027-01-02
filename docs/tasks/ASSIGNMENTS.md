@@ -56,6 +56,19 @@ Note: TASK-040 rate limits is done, merged (#311).
 - TASK-067 backup and prove a restore (PR #361).
 - TASK-090 student pathways.
 - TASK-093 teacher role and login (#354).
+- TASK-038 accessibility: keyboard, screen reader and focus fixes (#385).
+- TASK-043 retire the pilot Worker and prototype folders (#398).
+- TASK-050 tutor consent and flag wiring (PR #397, draft, in progress).
+- TASK-068 rate-limit ids unique (#391).
+- TASK-070 privacy, security and child-safety review (#388).
+- TASK-071 accessibility review and fixes (#390).
+- TASK-072 read-aloud, text size and keyboard use (#386).
+- TASK-073 review and release the remaining P6 topics (#392).
+- TASK-107 read-aloud scoring for spoken answers (#387).
+- TASK-076 student doubt box (#395).
+- TASK-082 parent onboarding guide (#394).
+- TASK-105 student-chosen study plan (#400).
+- TASK-119 streak leaderboard with parent opt-in (#401).
 - TASK-020 tutor module (PR #361).
 - TASK-115 to 118 student world, points wallet, Chill corner, Stories, Pet shop and Study circle (PR #362).
 - TASK-056 step feedback and one small hint (PR #378).
@@ -69,13 +82,9 @@ Note: TASK-040 rate limits is done, merged (#311).
 
 ### Parallel batch two, still to do
 
-1. TASK-076 student doubt box. Needs TASK-020, TASK-032 and TASK-052, all merged. Own branch from latest main.
-2. TASK-082 parent onboarding guide. Needs TASK-033, merged. Own branch from latest main.
-3. TASK-083 help page, FAQ and support contact. Needs TASK-032, TASK-033 and TASK-035, all merged. Own branch from latest main.
-4. TASK-084 cost and free-tier usage watch. Needs TASK-047, merged. Own branch from latest main.
-5. TASK-105 student-chosen study plan. Needs TASK-058 and TASK-061, both merged. Own branch from latest main.
-6. TASK-119 streak leaderboard with display names and parent opt-in. Needs TASK-060 and TASK-115, both merged. Own branch from latest main.
-7. TASK-078 email service and weekly parent summary. Needs TASK-062, merged. Start now on own branch from latest main.
+1. TASK-083 help page, FAQ and support contact. Needs TASK-032, TASK-033 and TASK-035, all merged. Own branch from latest main. (PR #393, ready for review.)
+2. TASK-084 cost and free-tier usage watch. Needs TASK-047, merged. Own branch from latest main. (PR #399, ready for review.)
+3. TASK-078 email service and weekly parent summary. Needs TASK-062, merged. Start now on own branch from latest main.
 
 ### Parallel batch three, assigned 2 January 2027
 
@@ -126,11 +135,9 @@ All remaining open roadmap tasks are assigned to OpenHands now so no later assig
 
 These tasks were waiting in other lanes. All are now with OpenHands so no open task waits on a person's lane. Freebuff still merges and deploys. Each task has its own branch from latest main and can start now.
 
-1. TASK-038 accessibility: keyboard, screen reader and focus fixes. Prerequisites are merged. Ready to start. This task unlocks TASK-071 and TASK-072.
-2. TASK-039 end-to-end tests across the main user paths. Prerequisites are merged. Ready to start.
-3. TASK-050 tutor consent and flag wiring. Needs TASK-020 and TASK-033, both merged. Ready to start. This task unlocks TASK-121.
-4. TASK-043 retire the pilot Worker and prototype folders. Needs TASK-032, TASK-034 and TASK-035, all merged. Ready to start. This includes checking that every feature on the old pilot site is on MEDHORA before the old Worker is removed.
-5. TASK-068 rate-limit ids unique. Needs TASK-040, merged. Ready to start.
+1. TASK-039 end-to-end tests across the main user paths. Prerequisites are merged. Ready to start.
+2. TASK-050 tutor consent and flag wiring. Needs TASK-020 and TASK-033, both merged. In progress (PR #397, draft). This task unlocks TASK-121.
+3. TASK-038, TASK-043 and TASK-068 are merged.
 
 ## second coder
 

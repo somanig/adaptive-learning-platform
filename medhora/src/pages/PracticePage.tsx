@@ -26,6 +26,7 @@ import {
   type PracticePlace,
 } from '../lib/practiceResume';
 import '../styles/practice-options.css';
+import { TutorHint } from '../components/TutorHint';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? '';
 
@@ -1053,6 +1054,7 @@ export default function PracticePage() {
                     <button type="button" className="mh-button-primary" onClick={tryAgain} disabled={loading}>
                       Try again
                     </button>
+                    {user && attemptId && <TutorHint user={user} attemptId={attemptId} />}
                     <p className="practice-next-note">You can try this question once more. The answer is not shown yet.</p>
                   </div>
                 )}

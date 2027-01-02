@@ -297,6 +297,7 @@ Done when: a restore on a copy works and the result is written in the report.
 Needs: TASK-041 (done), 049.
 
 ### TASK-068 - Rate-limit ids unique (roadmap 22)
+Status: done, merged 2 January 2027 via PR #391.
 Build: list every rate-limit id used in the app and the Cloudflare config, compare them, fix any clash.
 Done when: the Cloudflare account shows no clash.
 Needs: TASK-040.
@@ -307,21 +308,25 @@ Done when: a test alert arrives in the owner's mailbox.
 Needs: TASK-047.
 
 ### TASK-070 - Independent privacy, security and child-safety review (roadmap 24)
+Status: done, merged 2 January 2027 via PR #388.
 Build: a review by someone who did not write the code, covering the policy, data flow, access, and the child-safety rules. Close every action it raises.
 Done when: the review passes and its actions are closed; readiness stays NO-GO until the owner's written GO.
 Needs: TASK-064, 065, 069, 072.
 
 ### TASK-071 - Manual accessibility review and fixes (roadmap 16)
+Status: done, merged 2 January 2027 via PR #390.
 Build: go through the main screens with keyboard, screen reader and zoom; fix what fails.
 Done when: the main screens pass the review.
 Needs: TASK-032, 033, 038.
 
 ### TASK-072 - Read-aloud, text size and keyboard use (roadmap 15)
+Status: done, merged 2 January 2027 via PR #386.
 Build: browser read-aloud on the main screens, a text size control, and full keyboard use.
 Done when: the main screens support all three.
 Needs: TASK-038.
 
 ### TASK-073 - Release the remaining P6 topics (roadmap 25)
+Status: done, merged 2 January 2027 via PR #392.
 Build: run the review and release process topic by topic, with the lighter rule (one reviewer check plus student reports).
 Done when: all 23 topics are released, or a written plan covers the rest.
 Needs: TASK-051, 052, 053, 070.
@@ -337,6 +342,7 @@ Done when: enough P4 topics are live.
 Needs: TASK-074.
 
 ### TASK-076 - Student doubt box (roadmap 29)
+Status: done, merged 2 January 2027 via PR #395.
 Build: a student asks a doubt; the tutor gives a safe hint; the doubt appears in the reviewer or admin list.
 Done when: a doubt gets a safe hint and appears in the list.
 Needs: TASK-020, 032, 052.
@@ -371,6 +377,7 @@ Done when: an admin sees the change history with actor and time.
 Needs: TASK-019, 035.
 
 ### TASK-082 - Parent onboarding guide (roadmap 35)
+Status: done, merged 2 January 2027 via PR #394.
 Build: short guide in the app for linking a child and giving consent.
 Done when: a new parent completes link and consent without help.
 Needs: TASK-033.
@@ -493,6 +500,7 @@ Done when: a student finishes a paper and reviews the mistakes.
 Needs: TASK-073, 077.
 
 ### TASK-105 - Student-chosen study plan (roadmap 57)
+Status: done, merged 2 January 2027 via PR #400.
 Build: a student picks a focus and the app builds a plan from the engine.
 Done when: a student picks a focus and gets a plan.
 Needs: TASK-058, 061.
@@ -503,6 +511,7 @@ Done when: the first topic videos are live for students.
 Needs: TASK-032.
 
 ### TASK-107 - Read-aloud scoring for spoken answers (roadmap 58)
+Status: done, merged 2 January 2027 via PR #387.
 Build: spoken answers scored on device or by the approved service, with a clear fallback.
 Done when: a spoken answer is scored.
 Needs: TASK-072.
@@ -567,6 +576,7 @@ Needs: TASK-115.
 Status: done, merged 2 January 2027 via PR #362. See `docs/tasks/TASK-115-118-STUDENT-WORLD.md`.
 
 ### TASK-119 - Streak leaderboard (roadmap 73)
+Status: done, merged 2 January 2027 via PR #401.
 Build: rank by streak only, display names only, only for children whose parent opted in. No ability scores.
 Done when: a student climbs the board by keeping a streak.
 Needs: TASK-060, 115.

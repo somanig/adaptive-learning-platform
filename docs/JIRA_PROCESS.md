@@ -99,3 +99,51 @@ Live status is in Jira. This map shows where each task started. The claim and au
 | TASK-066 | KAN-48 | owner | owner action |
 
 Count at load: 45 open tasks. 21 ready now (20 OpenHands tasks plus the owner gate), 24 blocked on prerequisites.
+
+## Release notes after a production deploy
+
+Workflow `.github/workflows/medhora-release-notes.yml` (`Medhora Release Notes`) runs on `workflow_run` when `Medhora Production Deploy` (`medhora-deploy.yml`) completes. The job runs only when that deploy concluded with `success`. A failed, cancelled or skipped deploy sends no notes. The deploy workflow and its `production` environment approval are not changed.
+
+The job runs `node scripts/release-notes.mjs`. It takes first-parent commits on `main` from the previous noted deploy commit to the deployed commit. It groups items under **New features**, **Fixes** and **Improvements**, with one plain benefit line per item. A pull request or commit body can give that line with `Benefit: <one line>`. Otherwise the script makes a short line from the title. Docs-only and chore commits are ignored unless nothing else exists. The notes include the deploy date, the short commit and the live URL `https://medhora.gksomani.workers.dev`.
+
+The email goes through the Resend HTTP API (`POST https://api.resend.com/emails`). Add these three GitHub Actions secrets (names only):
+
+- `RESEND_API_KEY`: API key from the mail provider account.
+- `RELEASE_NOTES_TO`: the owner's recipient address. It is never in the repository.
+- `RELEASE_NOTES_FROM`: a sender address verified in the mail provider account.
+
+If a secret is missing, the release-notes job fails with a clear message that names the missing secret. The deploy job is not changed. No secret value or real address is printed.
+
+State: `.github/release-notes-state.json` is the committed seed with the last known deployed commit. Each successful send saves the new state in the GitHub Actions cache `medhora-release-notes-state-*`, and the next run restores it. If a send fails, the state does not move, so the next successful deploy covers the missed commits. Do not print or commit real addresses.
+
+Test locally without sending mail:
+
+```bash
+DRY_RUN=1 DEPLOYED_COMMIT=$(git rev-parse main) node scripts/release-notes.mjs
+```
+
+`DRY_RUN=1` prints the notes and the email payload with sender and recipient redacted, and calls no mail API. To change the recipient later, update the GitHub Actions secret `RELEASE_NOTES_TO`. No code or docs change is needed.
+
+## GitHub issue to Jira bridge
+
+Workflow `.github/workflows/issue-to-jira.yml` runs when a new GitHub issue is opened (`issues`, type `opened`). It runs `node scripts/issue-to-jira.mjs` with built-in `fetch`, no Jira SDK and no third-party package. The job has only `contents: read` and `issues: write`.
+
+The script first reads the GitHub issue comments. If a comment already has a Jira key (for example `KAN-51`), it skips the run, so a replay does not create a second Jira issue. If there is no key, it creates one Jira issue in project `KAN` (project id `10001`, issue type `Task`). The summary is the GitHub issue title. The description is the issue body plus a line with the repository and issue number. GitHub labels become short valid Jira labels, at most six. The script then comments the Jira key and browse URL on the GitHub issue. The comment starts with a clear robot marker so readers know a machine wrote it. The script never closes or edits the GitHub issue. It never posts an `@openhands` comment and never starts an agent.
+
+Add these three GitHub Actions secrets (names only):
+
+- `JIRA_BASE_URL`: the Jira site URL, `https://gksomani.atlassian.net`.
+- `JIRA_USER_EMAIL`: the Atlassian account email for the API user.
+- `JIRA_API_TOKEN`: the Atlassian API token for that account.
+
+If a secret is missing, the job fails with a message that names the missing secret. If Jira returns an error, the job fails with a message that names the HTTP status. The script never prints the email, the token or the basic auth value.
+
+Test locally without sending anything:
+
+```bash
+DRY_RUN=1 node scripts/issue-to-jira.mjs
+```
+
+`DRY_RUN=1` prints the Jira create-issue payload and the GitHub comment payload (with the token redacted) and calls no API. To test with a real issue shape, set `GITHUB_REPOSITORY`, `ISSUE_NUMBER`, `ISSUE_TITLE`, `ISSUE_BODY`, `ISSUE_LABELS` (JSON array) and `ISSUE_HTML_URL` together with `DRY_RUN=1`.
+
+To change the Jira project later, update the constants `JIRA_PROJECT_KEY` and `JIRA_PROJECT_ID` in `scripts/issue-to-jira.mjs` (and the issue type if needed). The key is also used to find existing comments for idempotency. Do not change the secrets for a project change.

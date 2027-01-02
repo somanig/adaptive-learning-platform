@@ -31,6 +31,25 @@ test.describe('phone-sized layouts', () => {
     await expectNoSidewaysScroll(page);
   });
 
+  test('the four student areas fit a phone screen', async ({ page }) => {
+    await installSyntheticSignIn(page, { uid: 'e2e-student', displayName: 'Sample Learner' });
+    await page.goto('/practice');
+    await expect(page.getByRole('heading', { name: /Ready for a little progress/ })).toBeVisible();
+
+    for (const [area, heading] of [
+      ['Chill corner', 'Chill corner'],
+      ['Stories', 'Stories'],
+      ['Pet shop', 'Pet shop'],
+      ['Study circle', 'Study circle'],
+    ]) {
+      await page.getByRole('button', { name: 'Open navigation' }).click();
+      await page.getByRole('navigation', { name: 'Learning areas' })
+        .getByRole('button', { name: area, exact: true }).click();
+      await expect(page.getByRole('heading', { name: heading, level: 1 })).toBeVisible();
+      await expectNoSidewaysScroll(page);
+    }
+  });
+
   test('a guardian can link a learner', async ({ page }) => {
     await installSyntheticSignIn(page, { uid: 'e2e-guardian', displayName: 'Sample Guardian' });
     await page.goto('/');
@@ -44,6 +63,34 @@ test.describe('phone-sized layouts', () => {
   // past a phone screen (recorded in docs/medhora-browser-tests.md). The test
   // keeps the workspace reachable and the queue readable, which is what a
   // reviewer needs, without pretending the layout is finished.
+  test('a grown-up can start a donation and read the transfer details on a phone', async ({ page }) => {
+    await installSyntheticSignIn(page, { uid: 'e2e-guardian', displayName: 'Sample Guardian' });
+    await page.goto('/donate');
+
+    await expect(page.getByRole('heading', { name: 'Support Medhora', level: 1 })).toBeVisible();
+    await expectNoSidewaysScroll(page);
+
+    await page
+      .getByRole('listitem')
+      .filter({ hasText: 'Keep Medhora free' })
+      .getByRole('button', { name: 'Choose' })
+      .first()
+      .click();
+    await page.getByRole('radio', { name: 'S$5', exact: true }).check();
+    await expectNoSidewaysScroll(page);
+
+    await page.getByRole('button', { name: 'Continue to review' }).click();
+    await expect(page.getByRole('heading', { name: 'Review your donation' })).toBeVisible();
+    await expectNoSidewaysScroll(page);
+
+    await page.getByRole('button', { name: 'Confirm donation' }).click();
+    const pending = page.locator('section[aria-labelledby="donation-pending-title"]');
+    await expect(pending).toContainText('NOT PAID YET');
+    await expect(pending).toContainText(/Send S\$5\.00 to \+\d+/);
+    await expect(pending).toContainText('I have sent the transfer');
+    await expectNoSidewaysScroll(page);
+  });
+
   test('a reviewer can read the queue', async ({ page }) => {
     await installSyntheticSignIn(page, { uid: 'e2e-reviewer', displayName: 'Sample Reviewer' });
     await page.goto('/reviewer');

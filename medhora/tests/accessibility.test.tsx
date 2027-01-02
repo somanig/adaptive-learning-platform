@@ -13,6 +13,8 @@ import StudentAppShell from '../src/components/StudentAppShell';
 import { GuardianDashboard } from '../src/components/GuardianDashboard';
 import { StudentConsentGate } from '../src/components/StudentConsentGate';
 import p6 from '../data/curriculum-p6.json';
+import App from '../src/App';
+import { helpPageFor } from '../../api/shared/help';
 
 vi.mock('firebase/auth', () => ({ onAuthStateChanged: vi.fn() }));
 vi.mock('../src/lib/firebase', () => ({
@@ -478,5 +480,22 @@ describe('colour pairs on student and parent screens meet WCAG AA', () => {
     for (const stop of stops) {
       expect(contrast(kicker, stop)).toBeGreaterThanOrEqual(4.5);
     }
+  });
+});
+
+describe('the help page has no automated accessibility violations', () => {
+  it('help, common questions and support', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes('/api/help')) return json(helpPageFor('student'));
+      return json({});
+    }));
+    window.history.pushState({}, '', '/help');
+    render(<App />);
+
+    expect(await screen.findByText('What if an answer is wrong?')).toBeInTheDocument();
+    expect(await axeViolations()).toEqual([]);
+    expectNoSkippedHeading(headingLevels());
+    expect(screen.getByRole('heading', { level: 1, name: /help, questions and support/i })).toBeInTheDocument();
   });
 });

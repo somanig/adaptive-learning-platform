@@ -23,18 +23,22 @@ import {
 import { computeDailyStreak } from './pointsStreak';
 import { ensureWallet } from './points';
 import { handleWorldRoute } from './world';
-import { canTeach } from './access';
+import { canTeach, isStudent } from './access';
 import { handleClassRoute } from './classes';
+import { claimRosterEntry, importClassList, readRoster } from './classImport';
 import { getStudentProgress } from './progress';
 import { getStudentNextSteps } from './nextSteps';
 import { handlePracticeResumeRoute } from './resume';
 import { handleStartingCheckRoute } from './startingCheckRoute';
 import { readDonationConfig, handleDonationAdminRoute, handleDonationRoute, isDonationPath } from './donationRoutes';
 import { handlePracticeAnswer } from './practiceAnswer';
+import { handleHelpRoute } from './helpRoute';
 import { handleReviewDoubtRoute, handleStudentDoubtRequest } from './doubts';
+import { weeklyUsageReport } from './usage';
 import { buildLeaderboard, setGuardianShare, setNickname } from './leaderboard';
 import { cancelFriendRequest, listFriends, respondToFriendRequest, sendFriendRequest } from './friends';
 import { buildStudyPlan, PLAN_LENGTHS, planOffer, savePlan, type FocusKind } from './studyPlan';
+import { handleTutorRoute } from './tutorRoute';
 import { readStartingMethod } from './startingCheck';
 import { readWorkedExample, validTopic } from './workedExamples';
 import { generateQuestion } from '../shared/questionGenerator';
@@ -536,6 +540,9 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
       }
       if (url.pathname === '/api/subjects') return jsonResponse({ subjects: [] });
 
+      const helpResponse = handleHelpRoute(request, url, env);
+      if (helpResponse) return helpResponse;
+
       const isProfile = url.pathname === '/api/me/profile' && (request.method === 'GET' || request.method === 'PUT');
       if (isProfile) {
         if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
@@ -660,6 +667,9 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           if (!(await requireAdmin(db, uid))) return jsonResponse({ error: 'Administrator access required.' }, 403);
           const donationAdmin = await handleDonationAdminRoute(db, uid, url, request, readDonationConfig(env));
           if (donationAdmin) return donationAdmin;
+          if (url.pathname === '/api/admin/usage' && request.method === 'GET') {
+            return jsonResponse(await weeklyUsageReport(db, new Date()));
+          }
           if (url.pathname === '/api/admin/summary' && request.method === 'GET') {
             return jsonResponse(await getAdminSummary(db));
           }
@@ -1141,6 +1151,14 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           if (!row || String(row.persona) !== 'student') {
             return jsonResponse({ error: 'A student profile is required for the class leaderboard.' }, 403);
           }
+          // The board shows other children's nicknames, so it follows the same rule as
+          // practice and doubts: no active consent, no reading it either.
+          if (!(await hasActiveConsent(db, uid))) {
+            return jsonResponse({
+              error: 'Practice is paused, so the class board is hidden until a grown-up turns practice back on.',
+              code: 'CONSENT_REQUIRED',
+            }, 403);
+          }
           if (url.pathname === '/api/leaderboard') {
             if (request.method !== 'GET') return jsonResponse({ error: 'Method not allowed.' }, 405);
             return jsonResponse(await buildLeaderboard(db, uid));
@@ -1250,6 +1268,20 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         return handlePracticeAnswer(uid, request, env);
       }
 
+      const isTutor = url.pathname === '/api/tutor/status' || url.pathname === '/api/tutor/ask';
+      if (isTutor) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          return await handleTutorRoute(db, uid, url, request) ?? jsonResponse({ error: 'Not found.' }, 404);
+        } finally {
+          db.close();
+        }
+      }
+
       if (url.pathname === '/api/classes' || url.pathname.startsWith('/api/classes/')) {
         if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
         const uid = await authenticatedUid(request, env, verify);
@@ -1258,6 +1290,45 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
         try {
           return await handleClassRoute(db, uid, url, request) ?? jsonResponse({ error: 'Not found.' }, 404);
+        } finally {
+          db.close();
+        }
+      }
+
+      const isRoster = url.pathname === '/api/roster' || url.pathname.startsWith('/api/roster/');
+      if (isRoster) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          if (url.pathname === '/api/roster/claim') {
+            if (request.method !== 'POST') return jsonResponse({ error: 'Method not allowed.' }, 405);
+            if (!(await isStudent(db, uid))) return jsonResponse({ error: 'A student profile is required to join a class.' }, 403);
+            let body: Record<string, unknown>;
+            try { body = await request.json() as Record<string, unknown>; } catch { return jsonResponse({ error: 'Invalid JSON body.' }, 400); }
+            const claimed = await claimRosterEntry(db, uid, body.code);
+            return 'error' in claimed ? jsonResponse({ error: claimed.error }, 400) : jsonResponse(claimed);
+          }
+          if (!(await canTeach(db, uid))) return jsonResponse({ error: 'A teacher account is required.' }, 403);
+          if (url.pathname === '/api/roster' && request.method === 'GET') {
+            const classId = url.searchParams.get('classId') ?? '';
+            if (!classId) return jsonResponse({ error: 'Choose a class first.' }, 400);
+            const view = await readRoster(db, uid, classId);
+            return 'error' in view ? jsonResponse({ error: view.error }, 404) : jsonResponse(view);
+          }
+          if (url.pathname === '/api/roster/import') {
+            if (request.method !== 'POST') return jsonResponse({ error: 'Method not allowed.' }, 405);
+            let body: Record<string, unknown>;
+            try { body = await request.json() as Record<string, unknown>; } catch { return jsonResponse({ error: 'Invalid JSON body.' }, 400); }
+            const classId = typeof body.classId === 'string' ? body.classId : '';
+            const imported = await importClassList(db, uid, classId, body.csv);
+            if ('error' in imported) return jsonResponse({ error: imported.error }, 400);
+            const view = await readRoster(db, uid, classId);
+            return jsonResponse({ ...imported, view: 'error' in view ? null : view });
+          }
+          return jsonResponse({ error: 'Not found.' }, 404);
         } finally {
           db.close();
         }

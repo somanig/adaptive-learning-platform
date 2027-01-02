@@ -1,5 +1,6 @@
 import type { Client } from '@libsql/client/web';
 import { handleChildPicks } from './guardianPicks';
+import { grantTutorConsent, withdrawTutorConsent } from './tutorWiring';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -139,6 +140,21 @@ async function handleLinkChild(db: Client, guardianUid: string, request: Request
   return jsonResponse({ linked: true, learnerId });
 }
 
+async function boardState(db: Client, learnerId: string): Promise<{ sharing: boolean; hasNickname: boolean }> {
+  try {
+    const res = await db.execute({
+      sql: `SELECT (SELECT 1 FROM leaderboard_opt_ins lo WHERE lo.uid = ? AND lo.revoked_at IS NULL) AS sharing,
+                   (SELECT 1 FROM leaderboard_nicknames ln WHERE ln.uid = ?) AS named`,
+      args: [learnerId, learnerId],
+    });
+    const row = res.rows[0];
+    return { sharing: Number(row?.sharing ?? 0) === 1, hasNickname: Number(row?.named ?? 0) === 1 };
+  } catch {
+    // A database that has not run 0024 yet must not break the whole parent screen.
+    return { sharing: false, hasNickname: false };
+  }
+}
+
 async function handleListChildren(db: Client, guardianUid: string): Promise<Response> {
   const linksRes = await db.execute({
     sql: `SELECT gl.learner_id, gl.created_at,
@@ -165,13 +181,17 @@ async function handleListChildren(db: Client, guardianUid: string): Promise<Resp
       mathsPathway: row.maths_pathway ? String(row.maths_pathway) : null,
       consentActive: scopes.includes('practice') || scopes.includes('all'),
       scopes,
+      leaderboard: await boardState(db, learnerId),
       linkedAt: String(row.created_at),
     });
   }
   return jsonResponse({ children });
 }
 
-const VALID_SCOPES = new Set(['practice', 'analytics', 'all']);
+// `tutor` is the tutor's own scope (TASK-050). It is granted on its own and is
+// stored in tutor_consents, because the consents table only holds the three scopes
+// the practice and analytics screens read.
+const VALID_SCOPES = new Set(['practice', 'analytics', 'all', 'tutor']);
 
 export async function verifyActiveLink(db: Client, guardianUid: string, learnerId: string): Promise<boolean> {
   const res = await db.execute({
@@ -198,6 +218,13 @@ async function handleConsentUpdate(db: Client, guardianUid: string, request: Req
   if (!(await verifyActiveLink(db, guardianUid, learnerId))) {
     return jsonResponse({ error: 'No active guardian link for this child.' }, 403);
   }
+  if (scope === 'tutor') {
+    // The tutor is off until the flag is on as well. Withdrawing `all` also stops
+    // the tutor, so a parent who stops everything is not left with hints running.
+    if (granted) await grantTutorConsent(db, guardianUid, learnerId);
+    else await withdrawTutorConsent(db, guardianUid, learnerId);
+    return jsonResponse({ ok: true, learnerId, scope, granted });
+  }
   if (granted) {
     const existing = await db.execute({
       sql: `SELECT id FROM consents
@@ -221,6 +248,8 @@ async function handleConsentUpdate(db: Client, guardianUid: string, request: Req
         args: [learnerId, guardianUid, one],
       });
     }
+    // A parent who withdraws everything stops the tutor as well.
+    if (scope === 'all') await withdrawTutorConsent(db, guardianUid, learnerId);
   }
   return jsonResponse({ ok: true, learnerId, scope, granted });
 }

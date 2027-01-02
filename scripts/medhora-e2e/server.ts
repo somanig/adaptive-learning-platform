@@ -22,6 +22,11 @@ const MIGRATIONS = join(ROOT, 'medhora', 'migrations');
 const DATA_DIR = join(ROOT, '.medhora-e2e');
 const PORT = Number(process.env.MEDHORA_E2E_PORT ?? 4300);
 
+// A made-up payee, so the browser tests can walk the donation path end to end.
+// It is not a live PayNow address and must never be replaced with one.
+export const E2E_PAYNOW_NUMBER = process.env.MEDHORA_E2E_PAYNOW_NUMBER ?? '+6590000000';
+export const E2E_PAYNOW_NAME = 'MEDHORA test payee';
+
 const FIREBASE_WEB_CONFIG = {
   apiKey: 'synthetic-api-key',
   authDomain: 'synthetic.firebaseapp.com',
@@ -85,6 +90,9 @@ function startServer(port: number = PORT): { server: Server; close: () => void }
     TURSO_DATABASE_URL: `file:${join(DATA_DIR, 'medhora-e2e.db')}`,
     FIREBASE_PROJECT_ID: FIREBASE_WEB_CONFIG.projectId,
     FIREBASE_WEB_CONFIG: JSON.stringify(FIREBASE_WEB_CONFIG),
+    DONATIONS_LIVE: '1',
+    DONATION_PAYNOW_NUMBER: E2E_PAYNOW_NUMBER,
+    DONATION_PAYNOW_NAME: E2E_PAYNOW_NAME,
   };
 
   const server = createServer(async (request, response) => {

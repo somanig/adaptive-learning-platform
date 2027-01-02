@@ -29,7 +29,10 @@ test.describe('parent job', () => {
 
     await page.getByLabel('Child link code').fill(CHILD_LINK_CODE);
     await page.getByRole('button', { name: 'Link child' }).click();
-    await expect(page.getByRole('status')).toContainText('Child account linked.');
+    // The dashboard has two live regions while a child's insights load, so the notice
+    // is named directly instead of picking between live regions.
+    const notice = page.locator('.guardian-notice');
+    await expect(notice).toContainText('Child account linked.');
     await expect(page.getByText('1 linked child')).toBeVisible();
 
     const child = page.locator('.guardian-child-card');
@@ -39,7 +42,7 @@ test.describe('parent job', () => {
     await expect(child).toContainText('Progress details are off for this child.');
 
     await child.getByRole('button', { name: 'Turn on practice and progress details' }).click();
-    await expect(page.getByRole('status')).toContainText('Practice and progress details are now on for this child.');
+    await expect(notice).toContainText('Practice and progress details are now on for this child.');
     await expect(child).toContainText('Practice is on · Progress details are on');
 
     // The numbers come from the child's saved attempts, through the Worker.

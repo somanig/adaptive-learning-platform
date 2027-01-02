@@ -60,6 +60,7 @@ describe('MEDHORA administrator workspace', () => {
     expect((await screen.findAllByText('Fractions')).length).toBeGreaterThan(0);
     expect(await screen.findByText('75%')).toBeInTheDocument();
     expect(medhoraRequest).toHaveBeenCalledWith(admin, '/api/admin/students/learner-1');
+    expect(screen.getByRole('link', { name: 'Help' })).toHaveAttribute('href', '/help?workspace=admin');
   });
 
   it('shows an access-denied state when the Worker rejects a non-admin account', async () => {

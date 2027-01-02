@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import ClassRosterImport from './ClassRosterImport';
 import type { User } from 'firebase/auth';
 import {
   createClass, fetchClassRoster, fetchOwnedClasses, type RosterStudent, type TeacherClass,
@@ -149,6 +150,7 @@ export default function TeacherClasses({ user }: { user: User }) {
                       ))}
                     </ul>
                   )}
+                  <ClassRosterImport user={user} classId={classroom.id} />
                 </div>
               )}
             </li>

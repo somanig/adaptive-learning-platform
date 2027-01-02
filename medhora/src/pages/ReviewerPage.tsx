@@ -83,7 +83,7 @@ export default function ReviewerPage() {
     <SkipLink target="admin-main" />
     <header className="admin-header">
       <a href="/" className="admin-brand">MEDHORA <span>REVIEW</span></a>
-      <div>{role === 'admin' && <a className="admin-text-button" href="/admin">Admin dashboard</a>}{role === 'admin' && <a className="admin-text-button" href="/?view=parent">Parent view</a>}<span>{accountFirstName(user)}</span><button className="admin-text-button" onClick={signOut}>Sign out</button></div>
+      <div><a className="admin-text-button" href="/help?workspace=reviewer">Help</a>{role === 'admin' && <a className="admin-text-button" href="/admin">Admin dashboard</a>}{role === 'admin' && <a className="admin-text-button" href="/?view=parent">Parent view</a>}<span>{accountFirstName(user)}</span><button className="admin-text-button" onClick={signOut}>Sign out</button></div>
     </header>
     <main id="admin-main" tabIndex={-1}>
     <div className="admin-heading"><div><p className="eyebrow">CONTENT REVIEW</p><h1>Review and release workspace</h1><p>Content sign-off, release gate, reviewer queue and review decisions for the pilot question bank.</p></div></div>
