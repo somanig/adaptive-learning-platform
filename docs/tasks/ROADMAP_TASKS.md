@@ -388,6 +388,7 @@ Needs: TASK-062.
 Build: one browser test per job: student, parent, reviewer, admin.
 Done when: each job has a passing browser test in CI.
 Needs: TASK-032, 033, 034, 035 (extends TASK-039).
+Status: in review on `agent/openhands/task-086-four-role-e2e`. `scripts/medhora-e2e/` runs the real MEDHORA Worker over a throwaway SQLite file and serves the built screens; `tests/medhora-e2e/` has one job per file (student, parent, reviewer, admin) plus a phone-sized pass, with synthetic sign-in only. The `Medhora checks` CI job runs `npm run test:e2e:medhora`, which feeds `CI gate`. See `docs/medhora-browser-tests.md`.
 
 ### TASK-087 - Test on real phones and tablets (roadmap 40)
 Build: run the main flows on real iOS and Android devices, fix what fails.
