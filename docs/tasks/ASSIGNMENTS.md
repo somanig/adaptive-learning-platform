@@ -66,7 +66,7 @@ Note: TASK-040 rate limits is done, merged (#311).
 32. TASK-083 help page, FAQ and support contact: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-032, TASK-033 and TASK-035, all merged. Own branch from latest main.
 33. TASK-084 cost and free-tier usage watch: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-047, merged. Own branch from latest main.
 34. TASK-086 end-to-end browser tests for the four roles: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-032, TASK-033, TASK-034 and TASK-035, all merged. Own branch from latest main.
-35. TASK-094 classes, join codes and student mapping: drafted on branch `agent/openhands/task-094-classes-join-codes`; teacher class creation, join codes, student join/leave and a privacy-limited roster are implemented. Draft PR pending. Needs TASK-093, merged.
+35. TASK-094 classes, join codes and student mapping: drafted on branch `agent/openhands/task-094-classes-join-codes`, draft PR #374; teacher class creation, join codes, student join/leave and a privacy-limited roster are implemented. Needs TASK-093, merged.
 36. TASK-105 student-chosen study plan: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-058 and TASK-061, both merged. Own branch from latest main.
 37. TASK-119 streak leaderboard with display names and parent opt-in: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-060 and TASK-115, both merged. Own branch from latest main.
 38. TASK-078 email service and weekly parent summary: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-062, so start it when TASK-062 is merged. Own branch from latest main.
