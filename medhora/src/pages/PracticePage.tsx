@@ -9,6 +9,7 @@ import TopicVideo from '../components/TopicVideo';
 import { medhoraRequest, type DailyTask, type StudentProgress, type StudentSummary, type WorkedExample as WorkedExampleData } from '../lib/api';
 import QuestionDiagramView from '../components/QuestionDiagram';
 import ReportQuestionButton from '../components/ReportQuestionButton';
+import DoubtBox from '../components/DoubtBox';
 import ReadAloudButton from '../components/ReadAloudButton';
 import SpokenAnswerButton from '../components/SpokenAnswerButton';
 import TextSizeControl from '../components/TextSizeControl';
@@ -965,6 +966,7 @@ export default function PracticePage() {
                 <h2 className="mh-question-text" id="practice-question" ref={questionHeading} tabIndex={-1}>{presentation?.prompt ?? question.text}</h2>
                 <ReadAloudButton text={presentation?.prompt ?? question.text} />
                 {attemptId && <ReportQuestionButton user={user} itemId={attemptId} />}
+                <DoubtBox user={user} attemptId={attemptId ?? undefined} />
                 {presentation?.hint && <p className="practice-method-hint"><strong>Try this:</strong> {presentation.hint}</p>}
                 {!result && mode.id === 'guided' && question.steps.length > 0 && (
                   <div className="practice-guided-steps" aria-live="polite">

@@ -33,6 +33,7 @@ import { readDonationConfig, handleDonationAdminRoute, handleDonationRoute, isDo
 import { handlePracticeAnswer } from './practiceAnswer';
 import { readStartingMethod } from './startingCheck';
 import { readWorkedExample, validTopic } from './workedExamples';
+import { handleDoubtRoute } from './doubts';
 import { generateQuestion } from '../shared/questionGenerator';
 import { readQuestionDiagram } from '../shared/questionDiagram';
 import type { Question, CurriculumRow } from '../shared/questionGenerator';
@@ -1115,6 +1116,20 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
         try {
           return await handleClassRoute(db, uid, url, request) ?? jsonResponse({ error: 'Not found.' }, 404);
+        } finally {
+          db.close();
+        }
+      }
+
+      if (url.pathname === '/api/doubts') {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          const role = await getEnabledRole(db, uid);
+          return await handleDoubtRoute(db, uid, url, request, { role }) ?? jsonResponse({ error: 'Not found.' }, 404);
         } finally {
           db.close();
         }

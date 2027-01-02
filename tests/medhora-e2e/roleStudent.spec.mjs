@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { apiHeaders, installSyntheticSignIn } from './medhoraAuth.mjs';
 
 const LEARNER_UID = 'e2e-student';
+const REVIEWER_UID = 'e2e-reviewer';
 const GUARDIAN_UID = 'e2e-guardian';
 const NEWCOMER_UID = 'e2e-newcomer';
 const NEWCOMER_LINK_CODE = 'XYZ789';
@@ -103,6 +104,32 @@ test.describe('student job', () => {
 
     // The attempt itself is saved, so the learner's progress moved by one.
     expect(await attemptsFor(request, FRACTIONS_ID)).toBe(attemptsBefore + 1);
+  });
+
+  test('a learner asks a doubt, gets a safe hint and a reviewer can see it', async ({ page, request }) => {
+    await installSyntheticSignIn(page, { uid: LEARNER_UID, displayName: 'Sample Learner' });
+    await openPracticeSession(page);
+
+    await page.getByRole('button', { name: /stuck\? ask a question/i }).click();
+    await page.getByLabel('What is confusing you?').fill('I do not know which operation to use here');
+    await page.getByRole('button', { name: 'Ask for a hint' }).click();
+
+    // The hint never contains the answer, and the child is told a person can see it.
+    const answer = page.locator('.doubt-answer');
+    await expect(answer).toBeVisible();
+    await expect(answer).toContainText('A hint for you');
+    await expect(answer).toContainText('Your teacher or reviewer can see this question');
+    const hintText = await answer.locator('p').nth(1).innerText();
+    expect(hintText.toLowerCase()).not.toContain('answer is');
+
+    const asReviewer = await request.get('/api/doubts', { headers: apiHeaders(REVIEWER_UID) });
+    expect(asReviewer.status()).toBe(200);
+    const { doubts } = await asReviewer.json();
+    expect(doubts.some((doubt) => doubt.message.includes('which operation to use here'))).toBe(true);
+
+    // A learner is not allowed to read the reviewer list.
+    const asLearner = await request.get('/api/doubts', { headers: apiHeaders(LEARNER_UID) });
+    expect(asLearner.status()).toBe(403);
   });
 
   test('the same answer submitted twice is only paid once', async ({ request }) => {
