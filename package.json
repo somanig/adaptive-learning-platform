@@ -15,6 +15,7 @@
     "test:tutor": "tsx --test api/tutor/tests/*.test.ts",
     "verify:fast": "bun run lint && bun run typecheck && bun run test:unit",
     "question-bank:draft-p5": "tsx scripts/draft-p5-topics.ts",
+    "question-bank:validate-drafts": "tsx scripts/validate-question-bank-drafts.ts",
     "cf:build": "vite build --config cloudflare/vite.config.ts",
     "test:practice": "tsx --test api/practice/tests/*.test.ts",
     "test:identity": "tsx --test api/identity/tests/*.test.ts",
