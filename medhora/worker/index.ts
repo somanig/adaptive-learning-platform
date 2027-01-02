@@ -1140,6 +1140,14 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           if (!row || String(row.persona) !== 'student') {
             return jsonResponse({ error: 'A student profile is required for the class leaderboard.' }, 403);
           }
+          // The board shows other children's nicknames, so it follows the same rule as
+          // practice and doubts: no active consent, no reading it either.
+          if (!(await hasActiveConsent(db, uid))) {
+            return jsonResponse({
+              error: 'Practice is paused, so the class board is hidden until a grown-up turns practice back on.',
+              code: 'CONSENT_REQUIRED',
+            }, 403);
+          }
           if (url.pathname === '/api/leaderboard') {
             if (request.method !== 'GET') return jsonResponse({ error: 'Method not allowed.' }, 405);
             return jsonResponse(await buildLeaderboard(db, uid));
