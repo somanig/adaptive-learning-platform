@@ -24,7 +24,10 @@ export function requireAdminActor(actor: AdminActor | null | undefined): AdminAc
 }
 
 /** Ported from medhora getEnabledRole: disabled or missing users have no role. */
-export async function getEnabledRole(store: AdminStore, uid: string): Promise<string | null> {
+export async function getEnabledRole(
+  store: Pick<AdminStore, 'getUser'>,
+  uid: string,
+): Promise<string | null> {
   if (typeof uid !== 'string' || !uid.trim()) return null;
   const user = await store.getUser(uid);
   if (!user || !user.enabled) return null;
@@ -32,7 +35,7 @@ export async function getEnabledRole(store: AdminStore, uid: string): Promise<st
 }
 
 export async function requireEnabledAdmin(
-  store: AdminStore,
+  store: Pick<AdminStore, 'getUser'>,
   actor: AdminActor | null | undefined,
 ): Promise<AdminAccess> {
   const guard = requireAdminActor(actor);
@@ -40,5 +43,14 @@ export async function requireEnabledAdmin(
   if (!actor) return { ok: false, error: 'Administrator access required.' };
   const role = await getEnabledRole(store, actor.id);
   if (role !== 'admin') return { ok: false, error: 'Administrator access required.' };
+  return { ok: true };
+}
+
+/** A member is any signed-in user with a known role: student, guardian, reviewer or admin. */
+export function requireMemberActor(actor: AdminActor | null | undefined): AdminAccess {
+  if (!actor || typeof actor.id !== 'string' || !actor.id.trim()) {
+    return { ok: false, error: 'Sign in to continue.' };
+  }
+  if (!isKnownRole(actor.role)) return { ok: false, error: 'Sign in to continue.' };
   return { ok: true };
 }

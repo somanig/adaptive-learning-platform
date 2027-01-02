@@ -90,3 +90,14 @@
 .practice-adaptive-reason span{margin-right:8px;color:#6d3fc0;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 
 .practice-points-note{margin:7px 0;color:#a16207;font-size:11px;font-weight:800}
+
+/* TASK-056: the step to check and one small hint after a wrong answer. */
+.practice-step-line { color: #4c3a91; font-size: 12px; font-weight: 800; }
+.practice-step-text { padding: 10px 12px; border: 1px solid #ddd6fe; border-radius: 12px; background: #f7f4ff; color: #33245f; font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+.practice-step-hint { color: #24543e; font-size: 12px; line-height: 1.6; }
+.mh-feedback.is-review .practice-step-hint { padding: 9px 11px; border: 1px solid #cce8dc; border-radius: 12px; background: #f0fbf5; }
+.mh-feedback.is-review .mh-button-primary { margin-top: 6px; }
+@media (max-width: 480px) {
+  .practice-step-text { font-size: 12px; }
+  .mh-feedback.is-review .mh-button-primary { width: 100%; }
+}

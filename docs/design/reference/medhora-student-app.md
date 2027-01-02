@@ -88,6 +88,7 @@ One white card max width 2xl. Header row: serif "Study circle" and a small toggl
 - Video modal: see Videos.
 - Story reader modal: see Stories.
 - Donate modal: title "Support Medhora", honest text that donations are voluntary and all learning stays free, a canvas box that says public PayNow donations are disabled pending verification, and a "Return to Medhora" button.
+  - 2 January 2027: this modal now carries the same honest text and leads to a working `/donate` support page for grown-up accounts. See `docs/DONATIONS.md`. Real money stays off until the owner approves it.
 - AI Tutor drawer: slides in from the right, max width md, full height, white, left border. Header "AI Tutor" with level sub line and close button. Scrollable canvas-coloured message area with white bordered bubbles. Bottom input row with text field "Ask for a hint or example..." and violet Send button.
 - Toast: bottom centre, dark ink pill with white text, fades after 3 seconds.
 

@@ -11,6 +11,8 @@ import NextStepsPage from './pages/NextStepsPage';
 import StartingCheckPage from './pages/StartingCheckPage';
 import LegalPage from './pages/LegalPage';
 import { LEGAL_DOCUMENTS } from './content/legal.generated';
+import DonatePage from './pages/DonatePage';
+import AdminDonationsPage from './pages/AdminDonationsPage';
 import { shouldSendAdminHome, useAdminRedirect } from './lib/useAdminRedirect';
 
 export default function App() {
@@ -28,8 +30,10 @@ export default function App() {
   if (path === '/terms') return <LegalPage document={LEGAL_DOCUMENTS.terms} />;
   if (path === '/practice') return <PracticePage />;
   if (path === '/progress') return <ProgressPage />;
+  if (path === '/donate') return <DonatePage />;
   if (path === '/admin/accounts') return <AccountsPage />;
   if (path === '/admin/audit') return <AuditPage />;
+  if (path === '/admin/donations') return <AdminDonationsPage />;
   if (path === '/admin' || path.startsWith('/admin/')) return <AdminPage />;
   if (path === '/reviewer' || path.startsWith('/reviewer/')) return <ReviewerPage />;
   if (path === '/teacher' || path.startsWith('/teacher/')) return <TeacherPage />;

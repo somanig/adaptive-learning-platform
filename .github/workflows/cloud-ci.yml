@@ -280,7 +280,7 @@ jobs:
   medhora:
     name: Medhora checks
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -290,6 +290,14 @@ jobs:
         with:
           node-version: 24
 
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install locked dependencies (browser test tooling)
+        run: bun install --frozen-lockfile
+
       - name: Install Medhora dependencies
         working-directory: medhora
         run: npm install --no-audit --no-fund
@@ -297,6 +305,23 @@ jobs:
       - name: Lint, typecheck, test and build Medhora
         working-directory: medhora
         run: npm run verify
+
+      - name: Install Chromium
+        run: bunx playwright install --with-deps chromium
+
+      - name: Run the four-role Medhora browser tests
+        run: bun run test:e2e:medhora
+
+      - name: Upload Medhora browser test diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: medhora-browser-diagnostics
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14
 
   # One stable check for branch protection. It passes only when the required
   # job for the selected tier passed.

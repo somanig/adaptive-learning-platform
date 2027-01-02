@@ -9,3 +9,10 @@ run_worker_first = ["/api/*"]
 
 [vars]
 ENVIRONMENT = "production"
+
+# Donations stay switched off unless both are set. See docs/DONATIONS.md.
+# Set the number and name with wrangler secret put; never commit them:
+# DONATION_PAYNOW_NUMBER
+# DONATION_PAYNOW_NAME
+# Then set DONATIONS_LIVE to "1" to open donations for grown-up accounts.
+# DONATIONS_LIVE = "0"

@@ -22,6 +22,12 @@ No business logic lives in this folder.
 | `deps.ts` | `WorkerDeps` interface, rate limit rules, read clock, production store wiring |
 | `scheduled.ts` | Scheduled retention tick: mode, job call, monitor event, failure rethrow |
 | `retentionJob.ts` | Builds the Turso retention job from the environment, or null when unconfigured |
+| `scheduledHealth.ts` | Daily health-email tick: skip, send, monitor event, failure rethrow |
+| `healthEmail.ts` | Reads counts, evaluates the 24-hour rules and sends one email |
+| `healthEmailJob.ts` | Builds the health job from Cloudflare, Turso and email secrets, or null |
+| `cloudflareMetrics.ts` | Reads 24-hour Worker request and 5xx totals from Cloudflare Analytics |
+| `answerMetrics.ts` | Counts correct MEDHORA practice attempts in the 24-hour window |
+| `email.ts` | HTTP email transport behind the shared `EmailSender` port |
 | `reads/` | MEDHORA read adapters over module public functions and the admin read port |
 | `routes/` | One route table per module |
 
@@ -49,12 +55,13 @@ For every request the Worker does these steps in order:
    `GuardianError` keeps its safe status and code, and any other error becomes
    a generic 500 reply with no stack trace or database text.
 
-## Scheduled retention job
+## Scheduled retention and health jobs
 
 `index.ts` also exports `scheduled`. The cron trigger in `wrangler.jsonc` runs it once a day at 17:10 UTC
 (01:10 Singapore). It runs no route and no request, and it never answers a browser.
+The same tick runs the daily health email independently of retention.
 
-What the tick does, in order:
+Retention does this, in order:
 
 1. Read `RETENTION_MODE`. `off` stops here; an empty value means `dry-run`; an unknown value means `off`.
 2. Build the job from `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`. Missing values mean the tick skips and
@@ -65,7 +72,19 @@ What the tick does, in order:
 5. Record one monitor event: `retention.dry_run`, `retention.applied` or `retention.failed`. A failed tick
    rethrows, so the platform marks the invocation failed.
 
-The schedule itself, the safety checks and how to switch the job on are in `docs/RETENTION_POLICY.md`.
+The health email does this, in order:
+
+1. Build the job from the sender, receiver, email provider, Cloudflare Analytics and Turso secrets.
+   Missing values record `health_email.skipped` with `not_configured` and do not fail the cron.
+2. Read the last 24 hours of requests and 5xx totals from Cloudflare Workers Analytics, and count correct
+   `practice_attempts` rows in the same window.
+3. Alert when 5xx errors are at least 5% of requests, or when there are zero successful answers.
+4. Send one plain-text email with aggregate counts only, then record `health_email.sent` or
+   `health_email.failed`. A failed send rethrows so the platform marks the run failed.
+
+The owner can send a synthetic alert through the same transport with
+`npm run health:test-email` after setting the secrets. The retention schedule and safety checks are in
+`docs/RETENTION_POLICY.md`; the health conditions and secrets are in `docs/MONITORING.md`.
 
 ## Route tables
 

@@ -12,4 +12,13 @@ export interface WorkerEnv {
   RETENTION_MODE?: string;
   // Row cap for one retention run per data type.
   RETENTION_MAX_ROWS?: string;
+  // Daily health email. Sender, receiver and provider values are secrets.
+  HEALTH_EMAIL_FROM?: string;
+  HEALTH_EMAIL_TO?: string;
+  EMAIL_PROVIDER_URL?: string;
+  EMAIL_PROVIDER_API_KEY?: string;
+  // Cloudflare Workers Analytics read for the 24-hour request and 5xx totals.
+  CLOUDFLARE_ACCOUNT_ID?: string;
+  CLOUDFLARE_API_TOKEN?: string;
+  CLOUDFLARE_WORKER_NAME?: string;
 }

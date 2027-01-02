@@ -3,6 +3,11 @@
 - What: a teacher creates a class and gets a six-character join code. A learner joins from the new `My class` area in the student shell. The teacher opens the roster from `/teacher` and sees the learner's display name, primary level and join date. A learner can leave, and the roster updates. Another teacher's class answers 404; a student cannot create a class and a teacher cannot join one.
 - Add-only storage: `medhora/migrations/0019_classes.sql` creates `classes` and `class_members`. No existing table or column is dropped or changed. The migration is on the branch and has not been run against Turso.
 - Privacy: the roster query joins only the display name and primary level. It never selects email, age, answers, scores or progress. A class membership is not guardian consent.
+## 2027-01-02 - OpenHands - TASK-069 alert thresholds and daily health email
+
+- What: the daily Worker cron now sends one plain-text health email to the owner. It covers the last 24 hours and alerts when server errors are 5% or more of requests, or when no correct practice answer was recorded. The message carries aggregate counts and fixed reasons only; no learner id, name, answer, score or progress is included.
+- Data: request and 5xx totals come from Cloudflare Workers Analytics for `CLOUDFLARE_WORKER_NAME` (default `medhora`); successful answers are counted from the live `practice_attempts` table. Sender, receiver, email relay and analytics values are secrets. Missing values skip the health tick and never stop retention.
+- Test path: `npm run health:test-email` sends a synthetic alert through the same transport after the four email secrets are set. No live send, deployment or production-data write was made from this room.
 - Files:
 
 | File | Change | Purpose | Lines now | Tests covering it |
@@ -33,6 +38,37 @@
 - Checks: MEDHORA `npm run lint` pass with the two existing `TopicVideo` warnings, `npm run typecheck` pass, `npm run test` 450 pass, `npm run build` pass. Root `npm run lint` pass, `npm run question-bank:validate-drafts` pass (230 files, 8,800 questions), `npm run build` pass, `npm run test` 64 checks pass, `npx tsx --test tests/*.test.ts` 176 pass. GitHub `CI gate` passed for PR #374, with the Medhora checks job successful.
 - Rule exceptions: F4, `medhora/worker/index.ts` was already over 500 lines and grew by 8 lines for the class route block and the shared teacher-check call. No new package (D3 not used). `docs/ARCHITECTURE.md` was not changed because the handover marks it owner-only.
 - Branch: `agent/openhands/task-094-classes-join-codes`, PR #374 (draft). No live Firestore or Turso write, migration run, rules deploy or hosting deploy was performed.
+| `api/shared/health.ts` | added | 24-hour health rule | 68 | `api/shared/tests/health.test.ts` |
+| `api/shared/email.ts` | added | email port | 18 | typecheck |
+| `api/shared/healthEmail.ts` | added | plain-text email builder | 55 | `api/shared/tests/healthEmail.test.ts` |
+| `api/shared/index.ts` | changed | export health and email helpers | 13 | typecheck |
+| `api/worker/healthEmail.ts` | added | daily job over metrics and sender | 34 | `api/worker/tests/healthEmail.test.ts` |
+| `api/worker/scheduledHealth.ts` | added | skip/send/fail scheduled runner | 46 | `api/worker/tests/scheduledHealth.test.ts` |
+| `api/worker/healthEmailJob.ts` | added | production job from secrets | 51 | `api/worker/tests/healthEmailJob.test.ts` |
+| `api/worker/cloudflareMetrics.ts` | added | Workers Analytics reader | 92 | `api/worker/tests/cloudflareMetrics.test.ts` |
+| `api/worker/answerMetrics.ts` | added | successful answer counter | 22 | `api/worker/tests/answerMetrics.test.ts` |
+| `api/worker/email.ts` | added | HTTP email transport | 50 | `api/worker/tests/email.test.ts` |
+| `api/worker/env.ts` | changed | health and analytics secrets | 24 | typecheck |
+| `api/worker/index.ts` | changed | run health email on the daily cron | 49 | worker tests |
+| `api/worker/wrangler.jsonc` | changed | cron and secret notes | — | `npm run build:worker` |
+| `scripts/sendHealthTestEmail.ts` | added | synthetic alert sender | 30 | `npm run health:test-email` (owner, with secrets) |
+| `package.json` | changed | add test-email script | — | script run |
+| `api/worker/tests/healthEmail.test.ts` | added | job reads, evaluates and sends | 66 | this file |
+| `api/worker/tests/scheduledHealth.test.ts` | added | skip, sent and failed ticks | 61 | this file |
+| `api/worker/tests/healthEmailJob.test.ts` | added | factory fails closed on missing secrets | 26 | this file |
+| `api/worker/tests/cloudflareMetrics.test.ts` | added | parse, window, provider errors | 82 | this file |
+| `api/worker/tests/answerMetrics.test.ts` | added | live table query, datetime window and invalid counts | 81 | this file |
+| `api/worker/tests/email.test.ts` | added | message shape, HTTPS guard and provider failure | 55 | this file |
+| `api/shared/tests/health.test.ts` | added | thresholds and invalid counts | 47 | this file |
+| `api/shared/tests/healthEmail.test.ts` | added | subject, body and address guards | 35 | this file |
+| `docs/MONITORING.md` | changed | conditions, secrets and test command | 110 | documentation review |
+| `api/shared/README.md`, `api/worker/README.md`, `api/worker/REPORT.md` | changed | health and email notes | — | documentation review |
+| `docs/AGENT_STATE.md` | changed | records the active TASK-069 branch | 45 | documentation review |
+| `docs/tasks/ASSIGNMENTS.md` | changed | records the active TASK-069 branch | 103 | documentation review |
+| `.env.example` | changed | empty placeholders for the owner test email | 63 | documentation review |
+
+- Checks: `npm run test:shared` 57 pass, `npm run test:worker` 159 pass, `npx tsc --noEmit` exit 0. Full verification and CI gate follow on the pull request.
+- Rule exceptions: none. All new files are under 500 lines. No new package (D3 not used), no migration, no live send, no deployment.
 
 
 ## 2027-01-02 - Integrator - PR #361 and PR #362
@@ -88,6 +124,14 @@
 - Open: the route has no HTTP endpoint yet; `api/worker/routes/learning.ts` answers 501 until TASK-030. The migration is add-only and unrun.
 
 ## 2026-12-31 - OpenHands - TASK-055 bar models and pictures inside questions
+## 2027-01-02 04:55 SGT - OpenHands - TASK-079 feedback, API side
+
+- What: a signed-in member sends feedback, reads only their own, and an enabled admin answers it from the inbox. The sender comes from the signed-in actor, never the request body, and one reply per entry is kept so a sender never loses what they read. The reply is saved with its audit line in one call, and the audit line holds no message or reply words.
+- Files: `api/admin/feedback.ts`, `api/admin/ports.ts`, `api/admin/roles.ts`, `api/admin/memory.ts`, `api/admin/index.ts`, `api/admin/migrations/0001_feedback.sql`, `api/admin/tests/feedback.test.ts`, `api/admin/README.md`.
+- Checks: feedback suite 12 tests pass, `npm run test:admin` pass, `npm run test:unit` pass, typecheck, lint, build, drafts, docs links clean.
+- Open: the screens wait for TASK-032 and TASK-033. No route is added to `api/worker` in this task.
+
+## 2027-01-01 - OpenHands - TASK-055 bar models and pictures inside questions
 
 - What: a generated question can now carry an optional `diagram` field that is drawn from the numbers the question already uses, so the student sees a bar model or a simple picture inside the question, with no image files. Six generator templates attach one: addition (part-whole bar), subtraction (one part known), multiplication (equal groups), division (whole shared into groups), fraction addition (two bars of equal parts) and ratio (comparison bars). The Worker reads the stored diagram back as untrusted data and drops anything outside the drawing limits before it reaches the browser, and the student app draws the result as SVG with a screen-reader description.
 - Add-only: the diagram rides inside the existing `practice_questions.question_json`, so no migration was needed and no existing field changed. A question without a diagram behaves exactly as before.

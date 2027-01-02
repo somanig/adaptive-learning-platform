@@ -8,6 +8,8 @@ Rule for every coder: take the next task in your list. If its prerequisite is no
 
 Claim rule, added 2 January 2027: a room claims a task before it starts. It posts a comment on issue #302 or opens a draft PR that names the task and its branch, then checks open PRs, recent branches and claims first. A task already claimed or in progress by another room is skipped and the next task in the list is taken instead. Two rooms never work the same task. A Freebuff room uses the branch names listed for that task below, and never pushes to a branch it did not create.
 
+Direct owner request, 2 January 2027: **Support Medhora donations**. Claimed by OpenHands on branch `agent/openhands/donations-support-medhora` from `main` @ `f240b15`, announced in issue #302. Scope is the donation feature only (`medhora/src/pages/DonatePage.tsx`, `medhora/src/pages/AdminDonationsPage.tsx`, `medhora/src/components/DonationSupport.tsx`, `medhora/src/components/DonationHistory.tsx`, `medhora/worker/donations.ts`, `medhora/worker/donationAdmin.ts`, `medhora/worker/donationRoutes.ts`, `medhora/migrations/0019_donations.sql`, `docs/DONATIONS.md`). It touches the "Support Medhora" modal in `StudentAppShell.tsx` (one block) and adds one header link in `AdminPage.tsx`. It does not touch the points wallet, the learning engine, guardian consent or any task branch. Live payments stay off until the owner approves them (see `docs/DONATIONS.md` section 9).
+
 Roles: Freebuff, pilot lead, second coder, OpenHands. gpt1 is out of the project. No task goes to gpt1.
 
 ## Room 1 (closed)
@@ -59,6 +61,8 @@ Note: TASK-040 rate limits is done, merged (#311).
 25. TASK-056 step feedback and one small hint: assigned 2 January 2027. Needs TASK-020 and TASK-032, both merged. Start on a new branch from latest main.
 26. TASK-062 parent monthly progress summary: assigned 2 January 2027. Needs TASK-030 and TASK-033, both merged. Taken 2 January 2027 on branch `agent/openhands/task-062-parent-monthly-summary` from `main` at `aa1b725`; builds the summary in `api/guardian/` and its route in `api/worker/`, and does not touch `medhora/`. PR #368 open for Freebuff review; no merge and no deploy by the agent.
 27. TASK-069 alert thresholds and daily health email: assigned 2 January 2027. Needs TASK-047, merged.
+26. TASK-062 parent monthly progress summary: assigned 2 January 2027. Needs TASK-030 and TASK-033, both merged.
+27. TASK-069 alert thresholds and daily health email: running now on branch `agent/openhands/task-069-health-email`, draft PR #367. Needs TASK-047, merged. The test alert waits for owner email and analytics secrets.
 28. TASK-063 privacy notice and terms of use: assigned 2 January 2027. Needs TASK-033, merged. Update the pages to the retention periods in `docs/RETENTION_POLICY.md`.
 29. TASK-076 student doubt box: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-020, TASK-032 and TASK-052, all merged. Own branch from latest main.
 30. TASK-079 feedback pages: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-032 and TASK-033, both merged. Own branch from latest main.
@@ -67,6 +71,8 @@ Note: TASK-040 rate limits is done, merged (#311).
 33. TASK-084 cost and free-tier usage watch: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-047, merged. Own branch from latest main.
 34. TASK-086 end-to-end browser tests for the four roles: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-032, TASK-033, TASK-034 and TASK-035, all merged. Own branch from latest main.
 35. TASK-094 classes, join codes and student mapping: drafted on branch `agent/openhands/task-094-classes-join-codes`, draft PR #374 with `CI gate` passed; teacher class creation, join codes, student join/leave and a privacy-limited roster are implemented. Needs TASK-093, merged.
+34. TASK-086 end-to-end browser tests for the four roles: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-032, TASK-033, TASK-034 and TASK-035, all merged. In review on `agent/openhands/task-086-four-role-e2e`: one browser test per job (student, parent, reviewer, admin) plus a phone pass, run against the real Worker over a throwaway SQLite file. See `docs/medhora-browser-tests.md`.
+35. TASK-094 classes, join codes and student mapping: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-093, merged. Own branch from latest main.
 36. TASK-105 student-chosen study plan: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-058 and TASK-061, both merged. Own branch from latest main.
 37. TASK-119 streak leaderboard with display names and parent opt-in: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-060 and TASK-115, both merged. Own branch from latest main.
 38. TASK-078 email service and weekly parent summary: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-062, so start it when TASK-062 is merged. Own branch from latest main.

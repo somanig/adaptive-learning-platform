@@ -3,3 +3,4 @@
 - Never hand-write large JSON question files token-by-token. Always write and run a deterministic TypeScript script (`npx tsx ...` or `bun run ...`) to generate, convert, validate, and publish batches.
 - Do not run live Firestore writes (`--execute`), rules deployment, or hosting deployment unless explicitly requested.
 - Before finishing, run and fix all failures in: `npm run lint`, `npm run question-bank:validate-drafts`, `npm run build`, `npm run test`, and all `tests/*.test.ts` files.
+- For MEDHORA screen changes, also run `npm --prefix medhora run build` then `npm run test:e2e:medhora` (four-role Playwright suite, see `docs/medhora-browser-tests.md`). It uses a throwaway SQLite file under `.medhora-e2e/`, never the live database.
