@@ -579,6 +579,10 @@ body { background:#FAF9FF; }
 .admin-stats span,.admin-detail-stats span { color:#5f6470; font-size:10px; font-weight:700; }
 .admin-stats strong,.admin-detail-stats strong { color:#4b3170; font-size:23px; }
 .admin-layout { max-width:1240px; margin:0 auto; display:grid; grid-template-columns:minmax(280px,.72fr) minmax(0,1.5fr); align-items:start; gap:16px; }
+.admin-topic-field { display: block; min-width: 0; }
+/* A native select is as wide as its longest option, and a topic title is long, so
+   the reviewer workspace used to push a phone screen sideways. */
+.admin-topic-field select { display: block; width: 100%; max-width: 100%; min-width: 0; min-height: 40px; margin-top: 6px; padding: 8px 11px; border: 1px solid #e4dbea; border-radius: 10px; background: #fff; color: #453454; font: inherit; }
 .admin-panel { min-width:0; padding:22px; border:1px solid #ebe5f2; border-radius:19px; background:#fff; box-shadow:0 8px 26px rgba(68,42,100,.04); }
 .admin-panel-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; }
 .admin-panel-heading h2 { margin:2px 0 0; font-size:20px; }

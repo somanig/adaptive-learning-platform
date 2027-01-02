@@ -94,10 +94,10 @@ request.
 
 ## Known gaps
 
-- The staff review console is a desktop tool. Its topic picker is 505 px wide, so
-  the `/reviewer` page scrolls sideways on a 390 px screen. The phone test keeps
-  the workspace and queue readable and does not claim the layout is finished.
-  Fixing it belongs with the reviewer workspace styling, not with these tests.
+- The staff review console is a desktop tool whose topic picker is a native
+  `<select>`, which is as wide as its longest option. It used to be 505 px wide and
+  push a 390 px phone sideways; the select now fits its column, and the phone test
+  asserts there is no sideways scroll on `/reviewer`.
 - Points lending and borrowing (TASK-115) is not exercised: it is a separate
   feature with its own permissions and limits, and it is not part of this task.
 - Only Chromium runs in CI. Real phones and tablets are TASK-087.
