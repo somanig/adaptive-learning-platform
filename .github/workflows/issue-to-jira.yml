@@ -1,0 +1,46 @@
+name: GitHub Issue to Jira
+
+# Runs when a new GitHub issue is opened. Creates one Jira issue in project KAN
+# and comments the Jira key back on the GitHub issue. It never posts an
+# @openhands comment and never starts an agent.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: issue-to-jira-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  issue-to-jira:
+    name: Create Jira issue and comment the key
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out the default branch script
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Create Jira issue and comment on the GitHub issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_LABELS: ${{ toJSON(github.event.issue.labels.*.name) }}
+          ISSUE_HTML_URL: ${{ github.event.issue.html_url }}
+          JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+          JIRA_USER_EMAIL: ${{ secrets.JIRA_USER_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+        run: node scripts/issue-to-jira.mjs
