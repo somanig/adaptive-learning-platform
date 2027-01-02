@@ -6,7 +6,10 @@ vi.mock('../worker/db', () => ({ getDb: vi.fn() }));
 
 const execute = vi.fn(async (_query: { sql: string; args?: unknown[] }) => ({ rows: [] as Record<string, unknown>[] }));
 const close = vi.fn();
-const mockDb = { execute, close };
+const batch = vi.fn(async () => [
+  { rowsAffected: 1 }, { rowsAffected: 1 }, { rowsAffected: 1 },
+]);
+const mockDb = { execute, batch, close };
 const env = {
   ENVIRONMENT: 'test',
   FIREBASE_PROJECT_ID: 'medhora-test-project',
@@ -66,7 +69,7 @@ describe('MEDHORA learning summaries and administrator access', () => {
       recentAttempts: [{ attemptId: 'attempt-1', topic: 'Fractions', outcome: 'correct' }],
       accuracyByTopic: [{ topic: 'Fractions', correct: 2, incorrect: 1, accuracy: 67 }],
     });
-    expect(execute).toHaveBeenCalledTimes(7);
+    expect(execute).toHaveBeenCalledTimes(8);
     expect(execute.mock.calls[0]?.[0].args).toEqual(['firebase-student-1']);
     for (const call of execute.mock.calls.slice(1)) {
       expect(call[0].args).toEqual(['firebase-student-1']);

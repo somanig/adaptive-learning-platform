@@ -381,3 +381,15 @@
 @media (prefers-reduced-motion: reduce) {
   .teacher-hero-art { transform: none; }
 }
+
+.teacher-section-copy{margin:0 0 14px;color:#6b7280;font-size:12px;line-height:1.6}
+.teacher-circle-form{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.teacher-circle-form label{display:grid;gap:5px;min-width:240px}
+.teacher-circle-form span{color:#6b7280;font-size:10px;font-weight:800}
+.teacher-circle-form input{min-height:42px;padding:9px 11px;border:1px solid #e5e7eb;border-radius:11px;font-size:12px}
+.teacher-circle-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.teacher-circle-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #e5e7eb;border-radius:13px;background:#fff}
+.teacher-circle-list li>div{display:grid;gap:3px}
+.teacher-circle-list strong{font-size:12px}
+.teacher-circle-list small{color:#9ca3af;font-size:10px}
+.teacher-circle-list code{padding:5px 10px;border-radius:9px;color:#4c1d95;background:#ede9fe;font-size:13px;font-weight:800;letter-spacing:.12em}

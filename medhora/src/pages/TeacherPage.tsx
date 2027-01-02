@@ -3,6 +3,7 @@ import { onAuthStateChanged, type User } from 'firebase/auth';
 import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/firebase';
 import { medhoraRequest } from '../lib/api';
 import { accountFirstName } from '../lib/useAdminRedirect';
+import TeacherStudyCircles from '../components/TeacherStudyCircles';
 import '../styles/teacher-workspace.css';
 
 type Identity = { uid: string; role: string };
@@ -205,6 +206,8 @@ export default function TeacherPage() {
           ))}
         </div>
       </section>
+
+      <TeacherStudyCircles user={user} />
 
       <section className="teacher-section teacher-next" aria-labelledby="teacher-next-title">
         <div>

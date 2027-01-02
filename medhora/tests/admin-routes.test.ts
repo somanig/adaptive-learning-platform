@@ -6,7 +6,10 @@ vi.mock('../worker/db', () => ({ getDb: vi.fn() }));
 
 const execute = vi.fn();
 const close = vi.fn();
-const mockDb = { execute, close };
+const batch = vi.fn(async () => [
+  { rowsAffected: 1 }, { rowsAffected: 1 }, { rowsAffected: 1 },
+]);
+const mockDb = { execute, batch, close };
 const env = {
   ENVIRONMENT: 'test',
   FIREBASE_PROJECT_ID: 'medhora-test-project',

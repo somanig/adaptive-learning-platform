@@ -539,21 +539,25 @@ Needs: TASK-085.
 Build: points earned by real practice and daily tasks, saved on completion, visible to the child and the parent.
 Done when: points are saved after a completed practice and the parent can see them.
 Needs: TASK-030, 032, 062.
+Status: implemented on branch `agent/openhands/task-115-118-student-world`, PR open for review. See `docs/tasks/TASK-115-118-STUDENT-WORLD.md`.
 
 ### TASK-116 - Games centre (roadmap 70)
 Build: short maths games bought with points; parent sets play limits.
 Done when: a student plays a game with earned points and the limit holds.
 Needs: TASK-115.
+Status: implemented on branch `agent/openhands/task-115-118-student-world`, PR open for review. See `docs/tasks/TASK-115-118-STUDENT-WORLD.md`.
 
 ### TASK-117 - Story unlocks (roadmap 71)
 Build: short maths stories unlocked with points.
 Done when: a student unlocks a story with points.
 Needs: TASK-115.
+Status: implemented on branch `agent/openhands/task-115-118-student-world`, PR open for review. See `docs/tasks/TASK-115-118-STUDENT-WORLD.md`.
 
 ### TASK-118 - Virtual pets and rewards shop (roadmap 72)
 Build: spend points on pets and items.
 Done when: earned points can be spent.
 Needs: TASK-115.
+Status: implemented on branch `agent/openhands/task-115-118-student-world`, PR open for review. See `docs/tasks/TASK-115-118-STUDENT-WORLD.md`.
 
 ### TASK-119 - Streak leaderboard (roadmap 73)
 Build: rank by streak only, display names only, only for children whose parent opted in. No ability scores.
@@ -564,6 +568,14 @@ Needs: TASK-060, 115.
 Build: admin sees the monthly top 5 on the streak board and arranges the gift with each parent. No child contact details shown.
 Done when: the first monthly top 5 is chosen and the gifts are arranged.
 Needs: TASK-119.
+
+### TASK-121 - Study circle (proposed, needs owner approval)
+Build: a class study circle where learners join with a teacher's code, run saved focus blocks and
+send ready-made cheers. Weekly minutes are shared as a circle total only.
+Done when: a learner joins a circle, finishes a focus block and the minutes and points are saved.
+Needs: TASK-115.
+Status: implemented with TASK-115 to 118 on branch `agent/openhands/task-115-118-student-world`.
+This number is a proposal from the coding room, not an owner decision.
 
 ## 4. Order validation and iteration rounds
 
