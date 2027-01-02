@@ -23,7 +23,7 @@ jobs:
           fetch-depth: 0
       - name: Overlay the task branches
         run: |
-          set -e
+          set -euo pipefail
           git config user.name "Freebuff"
           git config user.email "freebuff@users.noreply.github.com"
           for b in \
@@ -34,15 +34,21 @@ jobs:
             origin/agent/openhands/task-060-daily-practice \
             origin/agent/openhands/task-058-adaptive-next \
             origin/agent/openhands/task-054-worked-examples; do
-            git fetch --depth=1 origin "$b" || true
-            git checkout "$b" -- $(git diff --name-only origin/main "$b" | grep -v -E '^(docs/tasks/ROADMAP_TASKS.md|medhora/README.md|docs/tasks/ASSIGNMENTS.md|api/content/README.md|medhora/tests/practice.test.tsx)$') || true
+            git diff --name-only --diff-filter=ACMR "origin/main...$b" | while IFS= read -r f; do
+              case "$f" in
+                docs/tasks/ROADMAP_TASKS.md|medhora/README.md|docs/tasks/ASSIGNMENTS.md|api/content/README.md|medhora/tests/practice.test.tsx|.github/workflows/apply-integration.yml) continue ;;
+              esac
+              git checkout "$b" -- "$f" || echo "skip $f"
+            done
           done
       - name: Apply the resolved patch
         env:
           PATCH_URL: ${{ inputs.patch_url }}
         run: |
-          set -e
-          curl -fsSL "$PATCH_URL" -o /tmp/patch.b64
+          set -euo pipefail
+          code=$(curl -sSL --retry 3 -o /tmp/patch.b64 -w '%{http_code}' "$PATCH_URL")
+          echo "patch download status: $code"
+          test "$code" = "200"
           base64 -d /tmp/patch.b64 | xz -d > /tmp/resolved.patch
           git checkout origin/main -- \
             api/worker/deps.ts \
@@ -65,7 +71,7 @@ jobs:
         env:
           TARGET: ${{ inputs.target_ref }}
         run: |
-          set -e
+          set -euo pipefail
           git checkout -B "$TARGET"
           git add -A
           git commit -m "Integration: bring the open task branches together on main" || echo "nothing to commit"
