@@ -12,6 +12,7 @@ import {
   type LinkedChild,
 } from '../lib/guardianApi';
 import ChildPickReasons from './ChildPickReasons';
+import { ParentOnboardingGuide } from './ParentOnboardingGuide';
 import TextSizeControl from './TextSizeControl';
 import LegalLinks from './LegalLinks';
 
@@ -331,6 +332,12 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
 
         {error ? <p className="admin-error" role="alert">{error}</p> : null}
         {notice ? <p className="guardian-notice" role="status">{notice}</p> : null}
+
+        <ParentOnboardingGuide
+          linkedCount={children.length}
+          consentedCount={children.filter(hasAnalyticsConsent).length}
+          loading={loading}
+        />
 
         <section className="guardian-link-panel">
           <div><p className="eyebrow">LINK A LEARNER</p><h2>Connect your child’s learning space</h2><p>Enter the one-time code shown in the child’s MEDHORA account.</p></div>
