@@ -31,6 +31,25 @@ test.describe('phone-sized layouts', () => {
     await expectNoSidewaysScroll(page);
   });
 
+  test('the four student areas fit a phone screen', async ({ page }) => {
+    await installSyntheticSignIn(page, { uid: 'e2e-student', displayName: 'Sample Learner' });
+    await page.goto('/practice');
+    await expect(page.getByRole('heading', { name: /Ready for a little progress/ })).toBeVisible();
+
+    for (const [area, heading] of [
+      ['Chill corner', 'Chill corner'],
+      ['Stories', 'Stories'],
+      ['Pet shop', 'Pet shop'],
+      ['Study circle', 'Study circle'],
+    ]) {
+      await page.getByRole('button', { name: 'Open navigation' }).click();
+      await page.getByRole('navigation', { name: 'Learning areas' })
+        .getByRole('button', { name: area, exact: true }).click();
+      await expect(page.getByRole('heading', { name: heading, level: 1 })).toBeVisible();
+      await expectNoSidewaysScroll(page);
+    }
+  });
+
   test('a guardian can link a learner', async ({ page }) => {
     await installSyntheticSignIn(page, { uid: 'e2e-guardian', displayName: 'Sample Guardian' });
     await page.goto('/');

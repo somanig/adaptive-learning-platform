@@ -159,11 +159,17 @@ function fakeServer(startingBalance = 100) {
       return json({ adopted: true, charged: 0, balance: state.balance });
     }
     if (url.endsWith('/api/world/pets/shop/purchase')) {
-      state.balance -= 40;
+      const price = PET_ITEMS.find((item) => item.id === String(body.itemId))?.price ?? 0;
+      state.balance -= price;
       const existing = state.inventory.find((item) => item.itemId === String(body.itemId));
       if (existing) existing.quantity += 1;
       else state.inventory.push({ itemId: String(body.itemId), quantity: 1, equipped: false });
-      return json({ itemId: String(body.itemId), balance: state.balance, charged: 40, duplicate: false });
+      return json({ itemId: String(body.itemId), balance: state.balance, charged: price, duplicate: false });
+    }
+    if (url.endsWith('/api/world/pets/equip')) {
+      const worn = state.inventory.find((item) => item.itemId === String(body.itemId));
+      if (worn) worn.equipped = true;
+      return json({ itemId: String(body.itemId), equipped: true });
     }
     if (url.endsWith('/api/world/pets/care')) {
       state.balance += 5;
@@ -301,6 +307,37 @@ describe('student areas read and write the one wallet', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Finish chapter' }));
     expect((await screen.findAllByText(/chapter finished/i)).length).toBeGreaterThan(0);
     expect(await screen.findByRole('button', { name: /90 pts/i })).toBeInTheDocument();
+  });
+
+  it('shows a reward note on a chapter nobody has opened, not a saved position', async () => {
+    const server = fakeServer(100);
+    vi.stubGlobal('fetch', server.handler);
+    renderShell();
+    await openArea('Stories');
+
+    const card = (await screen.findByRole('heading', { name: 'Mangoes at sunrise' })).closest('article')!;
+    expect(card).toHaveTextContent('4 short parts · +15 points when finished');
+    expect(card).not.toHaveTextContent(/saved at part/i);
+    expect(within(card).getByRole('button', { name: 'Read chapter' })).toBeInTheDocument();
+  });
+
+  it('buys a wearable from the wallet and puts it on the pet', async () => {
+    const server = fakeServer(200);
+    vi.stubGlobal('fetch', server.handler);
+    renderShell();
+    await openArea('Pet shop');
+    fireEvent.click(await screen.findByRole('button', { name: /adopt for free/i }));
+    expect(await screen.findByRole('heading', { name: /lumie the fox/i })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: '◉ 200 pts' })).toBeInTheDocument();
+
+    fireEvent.click(await screen.findByRole('button', { name: '120 pts' }));
+    await waitFor(() => expect(server.state.balance).toBe(80));
+    expect(await screen.findByRole('button', { name: '◉ 80 pts' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '120 pts' })).not.toBeInTheDocument();
+
+    fireEvent.click(await screen.findByRole('button', { name: /wear it/i }));
+    expect(await screen.findByText(/equipped ✓/i)).toBeInTheDocument();
+    expect(server.state.inventory.find((item) => item.itemId === 'violet-scarf')?.equipped).toBe(true);
   });
 
   it('adopts a pet, buys a snack and cares for the pet', async () => {

@@ -9,14 +9,15 @@ and the single points wallet are the product's own, not stand-ins.
 | Part | What it is |
 | --- | --- |
 | `scripts/medhora-e2e/server.ts` | Local HTTP server that answers `/api/*` by calling `createWorker()` from `medhora/worker`, backed by an in-process `node:sqlite` database file under `.medhora-e2e/`, and serves the built screens from `medhora/dist`. It deletes and rebuilds the database on every start. |
-| `scripts/medhora-e2e/seed.ts` | The made-up rows: sample accounts, two curriculum objectives, practice history, guardian links and one-time codes, one released topic, one unreleased topic and one served generated question. |
+| `scripts/medhora-e2e/seed.ts` | The made-up rows: sample accounts, two curriculum objectives, practice history, guardian links and one-time codes, one released topic, one unreleased topic, one served generated question, one class study circle and one focus block that started twenty minutes ago. |
 | `tests/medhora-e2e/medhoraAuth.mjs` | Writes the Firebase sign-in record the SDK would have written, and answers the two Google token endpoints. The server accepts any token whose payload names the account, so no Firebase project is contacted. |
 | `playwright.medhora.config.mjs` | Playwright project for these files only. It starts the server, waits for `/api/health`, and runs one worker. |
 | `tests/medhora-e2e/roleStudent.spec.mjs` | Student job. |
 | `tests/medhora-e2e/roleParent.spec.mjs` | Parent job. |
 | `tests/medhora-e2e/roleReviewer.spec.mjs` | Reviewer job. |
 | `tests/medhora-e2e/roleAdmin.spec.mjs` | Administrator job. |
-| `tests/medhora-e2e/mobile.spec.mjs` | The same four screens on a 390 × 844 phone viewport. |
+| `tests/medhora-e2e/world.spec.mjs` | The four student areas: Chill corner, Stories, Pet shop and Study circle. |
+| `tests/medhora-e2e/mobile.spec.mjs` | The same four screens, and the four student areas, on a 390 × 844 phone viewport. |
 
 Nothing here touches the live Turso database, Firebase or production hosting. The
 database is a throwaway file, the accounts are sample ids, and the only network
@@ -31,7 +32,9 @@ Each test owns its own accounts so the suite gives the same result in any order.
 | `e2e-student` | Student | Linked to `e2e-guardian`, consent on, seven saved practice attempts |
 | `e2e-child` | Student | Waiting for a guardian, one-time code `PAR234`, seven saved attempts |
 | `e2e-newcomer` | Student | Never linked, consent off, one-time code `XYZ789` |
-| `e2e-guardian` | Guardian | Linked to `e2e-student` |
+| `e2e-quiet` | Student | Linked and consented, never practised, so the wallet is empty |
+| `e2e-shopper` | Student | Linked and consented, twelve correct answers, so the wallet holds 120 |
+| `e2e-guardian` | Guardian | Linked to `e2e-student`, `e2e-quiet` and `e2e-shopper` |
 | `e2e-guardian-two` | Guardian | No children, so the empty state is real |
 | `e2e-reviewer` | Reviewer | One unreleased topic to review |
 | `e2e-admin` | Administrator | Four accounts to administer |
@@ -56,6 +59,18 @@ reviewer is not offered the administrator release button.
 
 Administrator: the account list, a role change, disabling and enabling an account,
 each surviving a reload, plus a learner being refused the account list.
+
+Student world: a calm activity pays five points once and a refresh does not pay
+again; a calm game charges thirty points on start and pays ten only after five
+stars are caught; a story chapter is read part by part, pays fifteen once, leaves a
+treat in the pet bag and pays nothing when read again; a learner adopts a pet, is
+paid for the first care action, buys a wearable for 120 points and wears it; an
+empty wallet is refused a purchase by the server with `INSUFFICIENT_POINTS` and the
+screens do not offer what it cannot pay for; a seeded focus block finishes for ten
+points once, the same session completed twice pays nothing, and a class circle is
+joined with the teacher's code and cheered with a ready-made message; the points
+pill, the wallet panel and all four areas show the same balance, and every area
+that earned or spent appears in the one ledger under its own source name.
 
 ## Running it
 
@@ -82,6 +97,11 @@ request.
 - Points lending and borrowing (TASK-115) is not exercised: it is a separate
   feature with its own permissions and limits, and it is not part of this task.
 - Only Chromium runs in CI. Real phones and tablets are TASK-087.
-- The tests cover what a job does end to end, not every screen. Areas outside the
-  four jobs (Chill corner, Stories, Pet shop, Study circle) are covered by their
-  own unit and Worker tests, not here.
+- The four student areas are covered for their main paths, not every branch. Still
+  unit-tested only: the three-game daily reward cap, the story keeper bonus for
+  finishing every chapter, the eight-care-action daily limit, the six-focus-block
+  daily limit, and the study circle's weekly group target.
+- `world.spec.mjs` runs its tests in file order against one seeded database, so
+  the later tests see the points the earlier ones earned. Playwright runs a file in
+  order with one worker, and the server rebuilds the database on every start, so
+  the suite is repeatable; a single test run on its own is not.

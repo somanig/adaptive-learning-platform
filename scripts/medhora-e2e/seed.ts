@@ -7,6 +7,8 @@
 // Each browser test owns its own accounts, so the suite gives the same result in
 // any order:
 //   e2e-student   linked to e2e-guardian with consent on, and has practice history
+//   e2e-quiet     linked and consented, but has never practised, so the wallet is empty
+//   e2e-shopper   linked and consented, with enough points to fill a shopping bag
 //   e2e-child     waiting for a guardian to link it with code PAR234
 //   e2e-newcomer  never linked, consent off, code XYZ789
 import type { DatabaseSync } from 'node:sqlite';
@@ -19,6 +21,8 @@ export const CHILD_UID = 'e2e-child';
 export const CHILD_LINK_CODE = 'PAR234';
 export const GUARDIAN_TWO_UID = 'e2e-guardian-two';
 export const NEWCOMER_UID = 'e2e-newcomer';
+export const QUIET_UID = 'e2e-quiet';
+export const SHOPPER_UID = 'e2e-shopper';
 export const NEWCOMER_LINK_CODE = 'XYZ789';
 export const FRACTIONS_ID = 'mathematics-6-standard-P6-FR-01';
 export const PLACE_VALUE_ID = 'mathematics-6-standard-P6-PV-01';
@@ -32,6 +36,8 @@ const ACCOUNTS = [
   { uid: LEARNER_UID, role: 'student', name: 'Sample Learner', persona: 'student' },
   { uid: CHILD_UID, role: 'student', name: 'Sample Child', persona: 'student' },
   { uid: NEWCOMER_UID, role: 'student', name: 'Sample Newcomer', persona: 'student' },
+  { uid: QUIET_UID, role: 'student', name: 'Sample Quiet', persona: 'student' },
+  { uid: SHOPPER_UID, role: 'student', name: 'Sample Shopper', persona: 'student' },
   { uid: GUARDIAN_UID, role: 'guardian', name: 'Sample Guardian', persona: 'parent' },
   { uid: GUARDIAN_TWO_UID, role: 'guardian', name: 'Sample Second Guardian', persona: 'parent' },
   { uid: REVIEWER_UID, role: 'reviewer', name: 'Sample Reviewer', persona: null },
@@ -116,6 +122,26 @@ function seedPracticeHistory(db: DatabaseSync, uid: string): void {
     .run(`${uid}-login-1`, uid, daysAgo(1));
 }
 
+// Saved answers are the only thing the wallet rebuilds from, so a learner who
+// needs a full wallet gets one by having answered correctly.
+function seedCorrectAnswers(db: DatabaseSync, uid: string, count: number): void {
+  const question = JSON.stringify({
+    id: 'e2e-question-fractions',
+    text: 'What is 1/2 + 1/4?',
+    format: 'numeric',
+    answer: '3/4',
+    difficulty: 'easy',
+    steps: ['Make the denominators the same.'],
+    misconceptionTag: 'fraction_add_denominator',
+  });
+  for (let index = 1; index <= count; index += 1) {
+    db.prepare(`INSERT INTO practice_attempts(id, uid, curriculum_id, question_json, difficulty, answer_text, outcome, created_at)
+      VALUES(?, ?, ?, ?, 'easy', '3/4', 'correct', ?)`).run(
+      `${uid}-answer-${index}`, uid, FRACTIONS_ID, question, daysAgo(1),
+    );
+  }
+}
+
 function seedGuardianLinks(db: DatabaseSync): void {
   // The learner the practice tests use is already linked and consented.
   db.prepare(`INSERT INTO guardian_links(id, guardian_user_id, learner_id, link_code, status, created_at, updated_at)
@@ -124,6 +150,16 @@ function seedGuardianLinks(db: DatabaseSync): void {
   db.prepare(`INSERT INTO consents(id, learner_id, guardian_user_id, scope, version, granted_at)
     VALUES('e2e-consent', ?, ?, 'all', 'v1', ?)`)
     .run(LEARNER_UID, GUARDIAN_UID, daysAgo(20));
+  // Two more learners share the same consented guardian, so the world tests can
+  // start from an empty wallet and from a full one without touching each other.
+  for (const learner of [QUIET_UID, SHOPPER_UID]) {
+    db.prepare(`INSERT INTO guardian_links(id, guardian_user_id, learner_id, link_code, status, created_at, updated_at)
+      VALUES(?, ?, ?, NULL, 'active', ?, ?)`)
+      .run(`${learner}-link`, GUARDIAN_UID, learner, daysAgo(20), daysAgo(20));
+    db.prepare(`INSERT INTO consents(id, learner_id, guardian_user_id, scope, version, granted_at)
+      VALUES(?, ?, ?, 'all', 'v1', ?)`)
+      .run(`${learner}-consent`, learner, GUARDIAN_UID, daysAgo(20));
+  }
   // Two learners still waiting for a guardian, each with its own one-time code.
   for (const link of [
     { id: 'e2e-child-link', learner: CHILD_UID, code: CHILD_LINK_CODE },
@@ -228,11 +264,22 @@ function seedReviewTopic(db: DatabaseSync): void {
   );
 }
 
+function seedStudyWorld(db: DatabaseSync): void {
+  db.prepare(`INSERT INTO study_circles(id, name, join_code, created_by, created_at)
+    VALUES('e2e-circle', 'Sample class circle', 'E2E123', ?, ?)`)
+    .run(ADMIN_UID, daysAgo(3));
+  db.prepare(`INSERT INTO study_sessions(id, uid, topic, goal_minutes, status, started_at)
+    VALUES('e2e-open-study', ?, 'Fractions', 5, 'active', datetime('now', '-20 minutes'))`)
+    .run(LEARNER_UID);
+}
+
 export function seedDatabase(db: DatabaseSync): void {
   seedAccounts(db);
   seedCurriculum(db);
   for (const uid of LEARNERS_WITH_HISTORY) seedPracticeHistory(db, uid);
+  seedCorrectAnswers(db, SHOPPER_UID, 12);
   seedGuardianLinks(db);
   seedReleasedTopic(db);
   seedReviewTopic(db);
+  seedStudyWorld(db);
 }

@@ -113,6 +113,33 @@ practice answer earns points.
 
 Lint, `tsc -b`, `npm run build` and the whole Vitest suite pass on this branch.
 
+## Browser coverage and the defects it found (2 January 2027)
+
+`tests/medhora-e2e/world.spec.mjs` drives the four areas in a real browser against the
+real Worker and a throwaway SQLite database, and `mobile.spec.mjs` checks the same four
+screens at 390 px. Seven world tests plus one phone test, thirty in the suite.
+
+Three defects surfaced that the unit tests had missed, all now fixed:
+
+1. **A chapter nobody had opened claimed a saved position.** The card note was chosen by
+   "unlocked" rather than "has a saved part", so every free chapter read
+   "Saved at part 1 of 4" before it was ever opened. The note is now one function,
+   `noteFor`, and only mentions a saved part when there is one.
+2. **The reader kept offering "Finish chapter" after the chapter was finished.** The
+   reader holds a snapshot of the chapter taken when it opened, and finishing did not
+   update it, so the "A story treat is waiting in your pet bag" note was unreachable and
+   the button invited a second press. The snapshot is now marked finished on success;
+   the server already refused the second award, and the screen now matches it.
+3. **A wearable could not be bought at all.** The shop drew a purchase button for snacks
+   and comfort items but not for cosmetics, so the violet scarf showed "Wear it" only
+   after you already owned it. Every priced item now offers its purchase button until it
+   is owned.
+
+The seed gained `e2e-quiet` (consented, empty wallet), `e2e-shopper` (120 points from
+saved answers), one class circle with join code `E2E123`, and one focus block that
+started twenty minutes ago so a five-minute block can be finished without the test
+waiting five real minutes.
+
 ## Blocked and deferred
 
 - Points lending and borrowing: not implemented. It stays a separate feature and needs its own
