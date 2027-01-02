@@ -257,7 +257,7 @@ export default function PetShop({ user, wallet, onWalletChange, onToast, onNavig
                       {item.price === 0 && (
                         <span className="w-owned">{ownedCount} from stories</span>
                       )}
-                      {item.price > 0 && item.kind !== 'cosmetic' && !alreadyOwned && (
+                      {item.price > 0 && !alreadyOwned && (
                         <button
                           className="w-button-soft"
                           disabled={busy === `buy-${item.id}` || balance < item.price}

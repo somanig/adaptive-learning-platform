@@ -82,6 +82,9 @@ export default function StoryLibrary({ user, wallet, onWalletChange, onToast, on
       setFinishMessage(result.duplicate
         ? 'You already finished this chapter.'
         : `${result.message}${result.keeperBonus ? ` Story keeper bonus: ${result.keeperBonus} points.` : ''}`);
+      // The reader was opened with a snapshot of the chapter, so it has to learn
+      // that the chapter is finished; otherwise it keeps offering "Finish chapter".
+      setOpenChapter((current) => (current ? { ...current, completed: true } : current));
       onToast(result.message);
       await load();
     } catch (cause) {
@@ -93,6 +96,13 @@ export default function StoryLibrary({ user, wallet, onWalletChange, onToast, on
 
   const balance = wallet?.balance ?? data?.wallet.balance ?? 0;
   const atLastPart = openChapter ? part >= openChapter.paragraphs.length - 1 : false;
+  const noteFor = (chapter: StoryChapterState) => {
+    if (chapter.completed) return 'Finished · reward already added';
+    if (chapter.unlocked && chapter.furthestParagraph > 0) {
+      return `Saved at part ${Math.min(chapter.furthestParagraph + 1, chapter.paragraphs.length)} of ${chapter.paragraphs.length}`;
+    }
+    return `${chapter.paragraphs.length} short parts · +${chapter.reward} points when finished`;
+  };
 
   return (
     <div className="w-page">
@@ -123,13 +133,7 @@ export default function StoryLibrary({ user, wallet, onWalletChange, onToast, on
                 <p className="mh-eyebrow">CHAPTER {chapter.chapter}</p>
                 <h2>{chapter.title}</h2>
                 <p>{chapter.preview}</p>
-                <small>
-                  {chapter.completed
-                    ? 'Finished · reward already added'
-                    : chapter.unlocked
-                      ? `Saved at part ${Math.min(chapter.furthestParagraph + 1, chapter.paragraphs.length)} of ${chapter.paragraphs.length}`
-                      : `${chapter.paragraphs.length} short parts · +${chapter.reward} points when finished`}
-                </small>
+                <small>{noteFor(chapter)}</small>
                 {chapter.unlocked ? (
                   <button className="w-button-soft" onClick={() => void openReader(chapter)}>
                     {chapter.completed ? 'Read again' : chapter.furthestParagraph > 0 ? 'Continue chapter' : 'Read chapter'}
