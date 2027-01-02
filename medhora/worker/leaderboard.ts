@@ -53,6 +53,18 @@ export async function nicknameOf(db: Db, uid: string): Promise<string | null> {
   return row ? String(row.nickname) : null;
 }
 
+// Withdrawing consent only stamps consents.withdrawn_at; it does not touch the
+// opt-in row. Every board read therefore has to check consent as well, or a child
+// whose grown-up changed their mind stays visible to their class.
+export async function hasPracticeConsent(db: Db, uid: string): Promise<boolean> {
+  const result = await db.execute({
+    sql: `SELECT 1 FROM consents
+          WHERE learner_id = ? AND withdrawn_at IS NULL AND scope IN ('practice', 'all') LIMIT 1`,
+    args: [uid],
+  });
+  return result.rows.length > 0;
+}
+
 export async function hasActiveOptIn(db: Db, uid: string): Promise<boolean> {
   const result = await db.execute({
     sql: 'SELECT uid FROM leaderboard_opt_ins WHERE uid = ? AND revoked_at IS NULL',
@@ -130,10 +142,11 @@ async function streaksFor(db: Db, uids: readonly string[], now: Date): Promise<M
 }
 
 export async function buildLeaderboard(db: Db, uid: string, now: Date = new Date()): Promise<LeaderboardView> {
-  const [classId, nickname, optedIn] = await Promise.all([
+  const [classId, nickname, optedIn, consentActive] = await Promise.all([
     activeClassId(db, uid),
     nicknameOf(db, uid),
     hasActiveOptIn(db, uid),
+    hasPracticeConsent(db, uid),
   ]);
   const base = { nickname, optedIn };
   if (!classId) {
@@ -145,7 +158,10 @@ export async function buildLeaderboard(db: Db, uid: string, now: Date = new Date
           FROM class_members cm
           JOIN leaderboard_nicknames n ON n.uid = cm.uid
           JOIN leaderboard_opt_ins o ON o.uid = cm.uid AND o.revoked_at IS NULL
-          WHERE cm.class_id = ? AND cm.left_at IS NULL`,
+          WHERE cm.class_id = ? AND cm.left_at IS NULL
+            AND EXISTS (SELECT 1 FROM consents c
+                        WHERE c.learner_id = cm.uid AND c.withdrawn_at IS NULL
+                          AND c.scope IN ('practice', 'all'))`,
     args: [classId],
   });
   const entries = members.rows.map((row) => ({ uid: String(row.uid), nickname: String(row.nickname) }));
@@ -161,6 +177,9 @@ export async function buildLeaderboard(db: Db, uid: string, now: Date = new Date
   }
   if (!optedIn) {
     return { ...base, scope: 'class', rows, message: 'Your grown-up has to switch class sharing on before your streak shows.' };
+  }
+  if (!consentActive) {
+    return { ...base, scope: 'class', rows, message: 'Practice is paused, so your streak stays off the board until a grown-up turns practice back on.' };
   }
   return { ...base, scope: 'class', rows, message: rows.length === 0 ? 'Nobody in your class is sharing a streak yet.' : 'Streaks in your class. A streak grows on each day you practise.' };
 }

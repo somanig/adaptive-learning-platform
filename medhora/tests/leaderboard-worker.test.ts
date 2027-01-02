@@ -97,6 +97,42 @@ describe('nickname safety', () => {
   });
 });
 
+describe('a withdrawn consent takes the child off the board', () => {
+  it('hides a classmate whose grown-up withdrew practice consent', async () => {
+    await setNickname(db, ME, 'Comet');
+    await setNickname(db, PEER, 'Meteor');
+    await setGuardianShare(db, GUARDIAN, ME, true);
+    await db.batch([
+      `INSERT INTO guardian_links (guardian_user_id, learner_id, status) VALUES ('${GUARDIAN}', '${PEER}', 'active')`,
+      `INSERT INTO consents VALUES ('${GUARDIAN}', '${PEER}', 'practice', NULL)`,
+    ], 'write');
+    expect(await setGuardianShare(db, GUARDIAN, PEER, true)).toEqual({ ok: true });
+    expect((await buildLeaderboard(db, ME, NOW)).rows.map((row) => row.nickname).sort()).toEqual(['Comet', 'Meteor']);
+
+    // Withdrawing consent only stamps the consents row. The child must still leave the board.
+    await db.execute({
+      sql: `UPDATE consents SET withdrawn_at = datetime('now') WHERE learner_id = ?`,
+      args: [PEER],
+    });
+    const after = await buildLeaderboard(db, ME, NOW);
+    expect(after.rows.map((row) => row.nickname)).toEqual(['Comet']);
+  });
+
+  it('hides the child own row and says practice is paused', async () => {
+    await setNickname(db, ME, 'Comet');
+    await setGuardianShare(db, GUARDIAN, ME, true);
+    expect((await buildLeaderboard(db, ME, NOW)).rows).toHaveLength(1);
+
+    await db.execute({
+      sql: `UPDATE consents SET withdrawn_at = datetime('now') WHERE learner_id = ?`,
+      args: [ME],
+    });
+    const view = await buildLeaderboard(db, ME, NOW);
+    expect(view.rows).toEqual([]);
+    expect(view.message).toMatch(/practice/i);
+  });
+});
+
 describe('the two gates', () => {
   it('hides a student who has a nickname but no grown-up opt-in', async () => {
     await setNickname(db, ME, 'Comet');
