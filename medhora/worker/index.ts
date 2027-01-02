@@ -32,6 +32,7 @@ import { handleStartingCheckRoute } from './startingCheckRoute';
 import { readDonationConfig, handleDonationAdminRoute, handleDonationRoute, isDonationPath } from './donationRoutes';
 import { handlePracticeAnswer } from './practiceAnswer';
 import { handleReviewDoubtRoute, handleStudentDoubtRequest } from './doubts';
+import { buildStudyPlan, PLAN_LENGTHS, planOffer, savePlan, type FocusKind } from './studyPlan';
 import { readStartingMethod } from './startingCheck';
 import { readWorkedExample, validTopic } from './workedExamples';
 import { generateQuestion } from '../shared/questionGenerator';
@@ -1079,6 +1080,47 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           const level = Number(row.primary_level);
           const pathway = level >= 5 ? String(row.maths_pathway ?? 'standard') : 'common';
           return jsonResponse(await getStudentNextSteps(db, uid, level, pathway));
+        } finally {
+          db.close();
+        }
+      }
+
+      const isStudyPlan = url.pathname === '/api/study-plan';
+      if (isStudyPlan) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          const profile = await db.execute({ sql: 'SELECT persona FROM medhora_profiles WHERE uid = ?', args: [uid] });
+          const row = profile.rows[0];
+          if (!row || String(row.persona) !== 'student') {
+            return jsonResponse({ error: 'A student profile is required to build a study plan.' }, 403);
+          }
+          if (request.method === 'GET') {
+            const offer = await planOffer(db, uid);
+            return 'error' in offer ? jsonResponse({ error: offer.error }, 400) : jsonResponse(offer);
+          }
+          if (request.method !== 'POST') return jsonResponse({ error: 'Method not allowed.' }, 405);
+          let body: Record<string, unknown>;
+          try { body = await request.json() as Record<string, unknown>; } catch { return jsonResponse({ error: 'Invalid JSON body.' }, 400); }
+          const kind = body.kind;
+          if (kind !== 'subject' && kind !== 'topic') return jsonResponse({ error: 'Pick a subject or a topic.' }, 400);
+          const focusId = typeof body.id === 'string' ? body.id.trim() : '';
+          if (!focusId) return jsonResponse({ error: 'Pick a subject or a topic.' }, 400);
+          const offer = await planOffer(db, uid);
+          if ('error' in offer) return jsonResponse({ error: offer.error }, 400);
+          const known = offer.focuses.some((entry) => entry.kind === kind && entry.id === focusId);
+          if (!known) return jsonResponse({ error: 'That focus is not available at this level.' }, 400);
+          const requested = body.length === undefined ? undefined : Number(body.length);
+          if (requested !== undefined && !PLAN_LENGTHS.includes(requested as 3 | 5)) {
+            return jsonResponse({ error: 'A plan is 3 or 5 steps.' }, 400);
+          }
+          const built = await buildStudyPlan(db, uid, { kind: kind as FocusKind, id: focusId }, new Date(), requested);
+          if ('error' in built) return jsonResponse({ error: built.error }, 400);
+          await savePlan(db, uid, built);
+          return jsonResponse({ plan: built });
         } finally {
           db.close();
         }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/firebase';
+import StudyPlanBuilder from '../components/StudyPlanBuilder';
 import { medhoraRequest, type NextSteps } from '../lib/api';
 import ReadAloudButton from '../components/ReadAloudButton';
 import '../styles/next-steps.css';
@@ -113,6 +114,8 @@ export default function NextStepsPage() {
             <a className="next-steps-button" href="/practice">Go to practice</a>
           </section>
         )}
+
+        {user && authReady && !error && <StudyPlanBuilder user={user} />}
 
         {user && !loading && !error && steps.length > 0 && (
           <>
