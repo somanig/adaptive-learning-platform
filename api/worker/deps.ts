@@ -1,5 +1,6 @@
 import type { AdminStore } from '../admin';
 import type { ContentStore } from '../content';
+import type { HomeworkStore } from '../guardian';
 import type { GuardianStore, LearnerRecords } from '../guardian';
 import type { IdentityStore, TokenVerifier } from '../identity';
 import type { MasteryStore } from '../learning';
@@ -16,6 +17,7 @@ export interface WorkerDeps {
   contentStore: ContentStore;
   answerChecker: AnswerChecker;
   guardianStore: GuardianStore;
+  homeworkStore: HomeworkStore;
   learnerRecords: LearnerRecords;
   // Mastery is read only through the learning module's store interface.
   learningStore: MasteryStore;
