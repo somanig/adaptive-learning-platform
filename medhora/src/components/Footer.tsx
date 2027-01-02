@@ -23,7 +23,8 @@ export default function Footer() {
         </div>
         <div className="footer-column">
           <h3>Information</h3>
-          <a href="/#data-and-privacy">Data and privacy</a>
+          <a href="/privacy">Privacy notice</a>
+          <a href="/terms">Terms of use</a>
           <a href="/#faq">Pilot information</a>
         </div>
         <div className="footer-column">

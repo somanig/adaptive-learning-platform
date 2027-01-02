@@ -12,6 +12,7 @@ import {
   type LinkedChild,
 } from '../lib/guardianApi';
 import ChildPickReasons from './ChildPickReasons';
+import LegalLinks from './LegalLinks';
 
 type Props = {
   user: User;
@@ -352,7 +353,7 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
                   summaries[child.learnerId] ? <LearningSummary summary={summaries[child.learnerId]!} learnerName={child.fullName ?? 'Learner'} user={user} learnerId={child.learnerId}/> :
                     <p className="guardian-empty-inline" role="status">{summaryErrors[child.learnerId] ?? 'Loading saved learning insights…'}</p>
                 ) : (
-                  <div className="guardian-consent-prompt"><strong>Progress details are off for this child.</strong><p>Turn on practice and progress details to see topics practised, recent activity and the weekly summary. You can switch this off again at any time.</p></div>
+                  <div className="guardian-consent-prompt"><strong>Progress details are off for this child.</strong><p>Turn on practice and progress details to see topics practised, recent activity and the weekly summary. You can switch this off again at any time.</p><LegalLinks lead="Read what turning this on means:" /></div>
                 )}
 
                 <div className="guardian-child-actions">
@@ -387,6 +388,8 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
             ))}
           </div>
         </section>
+
+        <LegalLinks lead="Read the" />
 
         {exportResult ? (
           <section className="guardian-export" aria-label="Exported child data">
