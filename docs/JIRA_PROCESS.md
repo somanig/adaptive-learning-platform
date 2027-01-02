@@ -99,3 +99,27 @@ Live status is in Jira. This map shows where each task started. The claim and au
 | TASK-066 | KAN-48 | owner | owner action |
 
 Count at load: 45 open tasks. 21 ready now (20 OpenHands tasks plus the owner gate), 24 blocked on prerequisites.
+
+## Release notes after a production deploy
+
+Workflow `.github/workflows/medhora-release-notes.yml` (`Medhora Release Notes`) runs on `workflow_run` when `Medhora Production Deploy` (`medhora-deploy.yml`) completes. The job runs only when that deploy concluded with `success`. A failed, cancelled or skipped deploy sends no notes. The deploy workflow and its `production` environment approval are not changed.
+
+The job runs `node scripts/release-notes.mjs`. It takes first-parent commits on `main` from the previous noted deploy commit to the deployed commit. It groups items under **New features**, **Fixes** and **Improvements**, with one plain benefit line per item. A pull request or commit body can give that line with `Benefit: <one line>`. Otherwise the script makes a short line from the title. Docs-only and chore commits are ignored unless nothing else exists. The notes include the deploy date, the short commit and the live URL `https://medhora.gksomani.workers.dev`.
+
+The email goes through the Resend HTTP API (`POST https://api.resend.com/emails`). Add these three GitHub Actions secrets (names only):
+
+- `RESEND_API_KEY`: API key from the mail provider account.
+- `RELEASE_NOTES_TO`: the owner's recipient address. It is never in the repository.
+- `RELEASE_NOTES_FROM`: a sender address verified in the mail provider account.
+
+If a secret is missing, the release-notes job fails with a clear message that names the missing secret. The deploy job is not changed. No secret value or real address is printed.
+
+State: `.github/release-notes-state.json` is the committed seed with the last known deployed commit. Each successful send saves the new state in the GitHub Actions cache `medhora-release-notes-state-*`, and the next run restores it. If a send fails, the state does not move, so the next successful deploy covers the missed commits. Do not print or commit real addresses.
+
+Test locally without sending mail:
+
+```bash
+DRY_RUN=1 DEPLOYED_COMMIT=$(git rev-parse main) node scripts/release-notes.mjs
+```
+
+`DRY_RUN=1` prints the notes and the email payload with sender and recipient redacted, and calls no mail API. To change the recipient later, update the GitHub Actions secret `RELEASE_NOTES_TO`. No code or docs change is needed.
