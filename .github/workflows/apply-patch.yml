@@ -1,0 +1,44 @@
+name: Apply rebased patch
+
+on:
+  workflow_dispatch:
+    inputs:
+      patch_url:
+        description: URL of the base64 xz patch
+        required: true
+      target_ref:
+        description: Branch to push the result to
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Apply the patch
+        env:
+          PATCH_URL: ${{ inputs.patch_url }}
+        run: |
+          set -euo pipefail
+          git config user.name "Freebuff"
+          git config user.email "freebuff@users.noreply.github.com"
+          code=$(curl -sSL --retry 3 -o /tmp/patch.b64 -w '%{http_code}' "$PATCH_URL")
+          echo "patch download status: $code"
+          test "$code" = "200"
+          base64 -d /tmp/patch.b64 | xz -d > /tmp/rebase.patch
+          git apply --whitespace=nowarn /tmp/rebase.patch
+      - name: Commit and push
+        env:
+          TARGET: ${{ inputs.target_ref }}
+        run: |
+          set -euo pipefail
+          git checkout -B "$TARGET"
+          git add -A
+          git commit -m "Rebase onto current main" || echo "nothing to commit"
+          git push --force origin "HEAD:refs/heads/$TARGET"
