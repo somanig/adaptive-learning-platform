@@ -29,14 +29,16 @@ const draftsByTopic = new Map(Object.keys(P5_TOPIC_AUTHORS).map((topicId) => [to
 const allDrafts = [...draftsByTopic.values()].flat();
 
 describe('P5 question drafts match the authoring pipeline', () => {
-  it('authors three P5 Standard topics, 800 drafts each', () => {
-    assert.deepEqual(Object.keys(P5_TOPIC_AUTHORS).sort(), [
-      'sg-math-p5-ops-order', 'sg-math-p5-percentage', 'sg-math-p5-triangle-area',
-    ]);
-    for (const [topicId, drafts] of draftsByTopic) {
-      assert.equal(drafts.length, 800, topicId + ' should hold 800 drafts');
+  it('authors 800 drafts for every registered P5 Standard topic', () => {
+    const catalog = new Map(SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.map((topic) => [topic.id, topic]));
+    for (const topicId of Object.keys(P5_TOPIC_AUTHORS)) {
+      const topic = catalog.get(topicId);
+      assert.ok(topic, 'registered topic ' + topicId + ' is not in the catalog');
+      assert.equal(topic.grade, 'P5', topicId);
+      assert.equal(topic.pathway, 'Standard', topicId);
+      assert.equal((draftsByTopic.get(topicId) as DraftQuestion[]).length, 800, topicId + ' should hold 800 drafts');
     }
-    assert.equal(allDrafts.length, 2400);
+    assert.equal(allDrafts.length, 800 * Object.keys(P5_TOPIC_AUTHORS).length);
   });
 
   it('keeps the files on disk identical to a fresh generator run', () => {
@@ -123,7 +125,7 @@ type FamilyCheck = { pattern: RegExp; answer: (numbers: number[], percent?: numb
 function checkFamily(draft: DraftQuestion, checks: readonly FamilyCheck[]) {
   const matched = checks.filter((check) => check.pattern.test(draft.prompt));
   assert.equal(matched.length, 1, draft.questionId + ' matched ' + matched.length + ' families: ' + draft.prompt);
-  const numbers = (draft.prompt.replace(/(\d+)%/g, '').match(/\d+/g) ?? []).map(Number);
+  const numbers = (draft.prompt.replace(/(\d+)%/g, '').match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
   const percent = draft.prompt.match(/(\d+)%/);
   const expected = matched[0].answer(numbers, percent ? Number(percent[1]) : undefined);
   assert.ok(Number.isFinite(expected), draft.questionId + ' produced a non-finite expectation');
@@ -199,11 +201,107 @@ const TRIANGLE_AREA_CHECKS: readonly FamilyCheck[] = [
   { pattern: /^Recall the area unit: a triangle with perpendicular height (\d+) cm and base 2 cm/, answer: (n) => n[0] },
 ];
 
+const DECIMAL_SHIFT_CHECKS: readonly FamilyCheck[] = [
+  { pattern: /^Work out ([\d.]+) × 10\.$/, answer: (n) => n[0] * 10 },
+  { pattern: /^Work out ([\d.]+) × 100\.$/, answer: (n) => n[0] * 100 },
+  { pattern: /^Work out ([\d.]+) ÷ 10\.$/, answer: (n) => n[0] / 10 },
+  { pattern: /^Work out ([\d.]+) ÷ 100\.$/, answer: (n) => n[0] / 100 },
+  { pattern: /^Work out (\d+) × 1000\.$/, answer: (n) => n[0] * 1000 },
+  { pattern: /^Find ([\d.]+) ÷ 1000\.$/, answer: (n) => n[0] / 1000 },
+  { pattern: /^Convert (\d+) cm to metres/, answer: (n) => n[0] / 100 },
+  { pattern: /^Convert (\d+) m to centimetres/, answer: (n) => n[0] * 100 },
+  { pattern: /^Find ([\d.]+) × 1000\.$/, answer: (n) => n[0] * 1000 },
+  { pattern: /^Convert (\d+) g to kilograms/, answer: (n) => n[0] / 1000 },
+  { pattern: /^A ribbon is ([\d.]+) m long and is cut into 10 equal pieces/, answer: (n) => n[0] / 10 },
+  { pattern: /^A bottle holds ([\d.]+) litres of juice\. How many litres do 100/, answer: (n) => n[0] * 100 },
+  { pattern: /^A packet of rice has a mass of (\d+) g\./, answer: (n) => n[0] * 10 },
+  { pattern: /^A sack has a mass of ([\d.]+) kg\./, answer: (n) => n[0] * 1000 },
+  { pattern: /^([\d.]+) litres of water is poured equally into 100 cups/, answer: (n) => n[0] / 100 },
+  { pattern: /^Recall the place-value rule, then work out ([\d.]+) × 10\.$/, answer: (n) => n[0] * 10 },
+  { pattern: /^Recall the place-value rule, then work out ([\d.]+) ÷ 10\.$/, answer: (n) => n[0] / 10 },
+  { pattern: /^Recall the place-value rule, then work out ([\d.]+) × 100\.$/, answer: (n) => n[0] * 100 },
+  { pattern: /^Recall the place-value rule, then work out ([\d.]+) ÷ 100\.$/, answer: (n) => n[0] / 100 },
+  { pattern: /^Recall the place-value rule, then work out (\d+) × 1000\.$/, answer: (n) => n[0] * 1000 },
+];
+
+const ANGLE_RELATIONS_CHECKS: readonly FamilyCheck[] = [
+  { pattern: /^Two angles lie on a straight line\. One angle is (\d+)°/, answer: (n) => 180 - n[0] },
+  { pattern: /^Two angles fit together to make a right angle\. One angle is (\d+)°/, answer: (n) => 90 - n[0] },
+  { pattern: /^Two angles meet at a point\. One angle is (\d+)°/, answer: (n) => 360 - n[0] },
+  { pattern: /^Three angles lie on a straight line\. Two of them are (\d+)° and (\d+)°/, answer: (n) => 180 - n[0] - n[1] },
+  { pattern: /^Two straight lines cross\. One angle at the crossing is (\d+)°/, answer: (n) => n[0] },
+  { pattern: /^Three angles meet at a point\. Two of them are (\d+)° and (\d+)°/, answer: (n) => 360 - n[0] - n[1] },
+  { pattern: /^Work out the angle that makes a straight line with an angle of (\d+)°/, answer: (n) => 180 - n[0] },
+  { pattern: /^Work out the angle that completes a right angle with an angle of (\d+)°/, answer: (n) => 90 - n[0] },
+  { pattern: /^Two adjacent angles on a straight line are (\d+)° and (\d+)°/, answer: (n) => 180 - n[0] - n[1] },
+  { pattern: /^Work out the angle that completes a full turn with an angle of (\d+)°/, answer: (n) => 360 - n[0] },
+  { pattern: /^A ramp leans against a flat floor/, answer: (n) => 180 - n[0] },
+  { pattern: /^A fan turns through (\d+)°/, answer: (n) => 360 - n[0] },
+  { pattern: /^A plank rests along a straight edge/, answer: (n) => 180 - n[0] - n[1] },
+  { pattern: /^A corner of a page is a right angle\. One part of it is (\d+)°/, answer: (n) => 90 - n[0] },
+  { pattern: /^Two straight lines cross at a point\. One pair of vertically opposite angles is (\d+)° each and another pair is (\d+)°/, answer: () => 360 },
+  { pattern: /^Recall the straight-line fact: one angle on a line is (\d+)°/, answer: (n) => 180 - n[0] },
+  { pattern: /^Recall the full-turn fact: one angle at a point is (\d+)°/, answer: (n) => 360 - n[0] },
+  { pattern: /^Recall the right-angle fact: one part of a right angle is (\d+)°/, answer: (n) => 90 - n[0] },
+  { pattern: /^Recall the vertical-angle fact: two lines cross and one angle is (\d+)°/, answer: (n) => n[0] },
+  { pattern: /^Recall the straight-line total: an angle of (\d+)° sits on a line/, answer: () => 180 },
+];
+
+const RATE_CHECKS: readonly FamilyCheck[] = [
+  { pattern: /^A shop sells pencils at \$(\d+) each\. What is the cost in dollars of (\d+) pencils\?$/, answer: (n) => n[0] * n[1] },
+  { pattern: /^(\d+) identical books cost \$(\d+)\. What is the cost of one book in dollars\?$/, answer: (n) => n[1] / n[0] },
+  { pattern: /^A tap flows at (\d+) litres a minute\. How many litres flow in (\d+) minutes\?$/, answer: (n) => n[0] * n[1] },
+  { pattern: /^A car travels (\d+) km on one litre of petrol\. How far does it travel in km on (\d+) litres\?$/, answer: (n) => n[0] * n[1] },
+  { pattern: /^(\d+) kg of rice is shared equally into (\d+) bags\. How many kg are in each bag\?$/, answer: (n) => n[0] / n[1] },
+  { pattern: /^A train travels (\d+) km in (\d+) hours at a steady speed\. Work out its speed/, answer: (n) => n[0] / n[1] },
+  { pattern: /^Work out the cost of one item in dollars when (\d+) items cost \$(\d+) altogether\.$/, answer: (n) => n[1] / n[0] },
+  { pattern: /^A printer prints (\d+) pages a minute\. Work out how many pages it prints in (\d+) minutes\.$/, answer: (n) => n[0] * n[1] },
+  { pattern: /^A tank receives (\d+) litres in (\d+) hours at a steady rate\. Work out how many litres arrive each hour\.$/, answer: (n) => n[0] / n[1] },
+  { pattern: /^A worker packs (\d+) boxes an hour\. Work out how many boxes are packed in (\d+) hours\.$/, answer: (n) => n[0] * n[1] },
+  { pattern: /^A 5 kg bag of rice costs \$(\d+)\. What is the cost of one kilogram/, answer: (n) => n[1] / n[0] },
+  { pattern: /^A recipe uses (\d+) g of flour for each cake\. How many grams of flour are needed for (\d+) cakes\?$/, answer: (n) => n[0] * n[1] },
+  { pattern: /^A bus travels at (\d+) km per hour for (\d+) hours\. How many kilometres/, answer: (n) => n[0] * n[1] },
+  { pattern: /^A tap fills (\d+) litres in (\d+) minutes at a steady rate\. How many minutes would it take to fill a tank of (\d+) litres\?$/, answer: (n) => (n[2] / n[0]) * n[1] },
+  { pattern: /^A shop sells 3 pens for \$(\d+)\. How much would 9 of the same pens cost/, answer: (n) => (n[1] * n[2]) / n[0] },
+  { pattern: /^Recall the unit-rate rule: (\d+) items cost \$(\d+)\. Give the cost of one item/, answer: (n) => n[1] / n[0] },
+  { pattern: /^Recall the unit-rate rule: a cyclist rides at (\d+) km per hour for (\d+) hours\. Give the distance/, answer: (n) => n[0] * n[1] },
+  { pattern: /^Recall the unit-rate rule: a pump moves (\d+) litres in (\d+) hours\. Give the litres each hour\.$/, answer: (n) => n[0] / n[1] },
+  { pattern: /^Recall the unit-rate rule: (\d+) bags hold (\d+) kg altogether\. Give the kilograms in each bag\.$/, answer: (n) => n[1] / n[0] },
+  { pattern: /^Recall the unit-rate rule: one item costs \$(\d+)\. Give the cost in dollars of (\d+) items\.$/, answer: (n) => n[0] * n[1] },
+];
+
+const FRACTION_MULTIPLY_CHECKS: readonly FamilyCheck[] = [
+  { pattern: /^What is (\d+)\/3 of (\d+)\?$/, answer: (n) => (n[0] * n[2]) / n[1] },
+  { pattern: /^Multiply (\d+)\/4 by (\d+)\.$/, answer: (n) => (n[0] * n[2]) / n[1] },
+  { pattern: /^A recipe needs (\d+)\/4 kg of flour for one cake\. How many kg of flour are needed for (\d+) cakes\?$/, answer: (n) => (n[0] * n[2]) / n[1] },
+  { pattern: /^Find (\d+)\/5 of (\d+) pupils\.$/, answer: (n) => (n[0] * n[2]) / n[1] },
+  { pattern: /^What is (\d+)\/6 of (\d+) minutes\?$/, answer: (n) => (n[0] * n[2]) / n[1] },
+  { pattern: /^Work out (\d+)\/8 × (\d+)\.$/, answer: (n) => (n[0] * n[2]) / n[1] },
+  { pattern: /^Work out (\d+)\/7 of (\d+)\.$/, answer: (n) => (n[0] * n[2]) / n[1] },
+  { pattern: /^Work out (\d+)\/9 × (\d+)\.$/, answer: (n) => (n[0] * n[2]) / n[1] },
+  { pattern: /^Work out (\d+)\/5 of (\d+) kg\.$/, answer: (n) => (n[0] * n[2]) / n[1] },
+  { pattern: /^Find (\d+)\/6 × (\d+)\.$/, answer: (n) => (n[0] * n[2]) / n[1] },
+  { pattern: /^A tank is (\d+)\/4 full\. When full the tank holds (\d+) litres\./, answer: (n) => (n[0] * n[2]) / n[1] },
+  { pattern: /^A class has (\d+) pupils and (\d+)\/5 of them walk/, answer: (n) => (n[1] * n[0]) / n[2] },
+  { pattern: /^Each packet holds (\d+)\/8 kg of rice\. How many kg do (\d+) packets hold\?$/, answer: (n) => (n[0] * n[2]) / n[1] },
+  { pattern: /^A farmer sells (\d+)\/6 of (\d+) eggs/, answer: (n) => (n[0] * n[2]) / n[1] },
+  { pattern: /^A pupil reads (\d+)\/3 of a (\d+)-page book/, answer: (n) => (n[0] * n[2]) / n[1] },
+  { pattern: /^Recall the half rule: what is 1\/2 of (\d+)\?$/, answer: (n) => n[2] / n[1] },
+  { pattern: /^Recall the third rule: what is 1\/3 of (\d+)\?$/, answer: (n) => n[2] / n[1] },
+  { pattern: /^Recall the quarter rule: what is 1\/4 of (\d+)\?$/, answer: (n) => n[2] / n[1] },
+  { pattern: /^Recall the fifth rule: what is (\d+)\/5 of (\d+)\?$/, answer: (n) => (n[0] * n[2]) / n[1] },
+  { pattern: /^Recall the whole rule: what is 8\/8 of (\d+)\?$/, answer: (n) => n[2] },
+];
+
 describe('the P5 draft mathematics holds up under an independent check', () => {
   const topics: Array<[string, readonly FamilyCheck[]]> = [
     ['sg-math-p5-ops-order', ORDER_OF_OPERATIONS_CHECKS],
     ['sg-math-p5-percentage', PERCENTAGE_CHECKS],
     ['sg-math-p5-triangle-area', TRIANGLE_AREA_CHECKS],
+    ['sg-math-p5-decimal-shift', DECIMAL_SHIFT_CHECKS],
+    ['sg-math-p5-angle-relations', ANGLE_RELATIONS_CHECKS],
+    ['sg-math-p5-rate', RATE_CHECKS],
+    ['sg-math-p5-fraction-multiply', FRACTION_MULTIPLY_CHECKS],
   ];
 
   it('uses one recognisable prompt family per archetype, forty questions each', () => {

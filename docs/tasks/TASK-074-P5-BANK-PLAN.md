@@ -6,13 +6,19 @@ Roadmap task 26. Build: author P5 questions where needed, then review and releas
 
 P5 had no question-bank drafts at all. `docs/QUESTION_BANK_COVERAGE_AND_EXPANSION_PLAN.md` and `docs/PRIVATE_BETA_RELEASE_READINESS.md` both record that gap, with 33 official P5 micro topics and a per-topic target of 800 drafts.
 
-This branch adds the authoring pipeline for P5 and runs it on the first three P5 Standard topics.
+This branch adds the authoring pipeline for P5 and runs it on the first seven P5 Standard topics.
 
-| Topic | Pathway | MOE topic | Drafts |
-| --- | --- | --- | --- |
-| `sg-math-p5-ops-order` | Standard | P5 Standard Whole Numbers 2.1-2.3 | 800 |
-| `sg-math-p5-percentage` | Standard | P5 Standard Percentage 1.1-1.2 | 800 |
-| `sg-math-p5-triangle-area` | Standard | P5 Standard Area of Triangle 1.1-1.3 | 800 |
+| Topic | Strand | Drafts |
+| --- | --- | --- |
+| `sg-math-p5-ops-order` | Number and Algebra | 800 |
+| `sg-math-p5-percentage` | Number and Algebra | 800 |
+| `sg-math-p5-decimal-shift` | Number and Algebra | 800 |
+| `sg-math-p5-rate` | Number and Algebra | 800 |
+| `sg-math-p5-fraction-multiply` | Number and Algebra | 800 |
+| `sg-math-p5-triangle-area` | Measurement and Geometry | 800 |
+| `sg-math-p5-angle-relations` | Measurement and Geometry | 800 |
+
+Five thousand six hundred drafts, covering both P5 strands.
 
 Each topic ships ten level files of 80 drafts: twenty per purpose (guided practice, independent check, transfer, retention recall) at each of ten internal difficulty levels. That is the volume `scripts/validate-question-bank-drafts.ts` requires for a non-P6 grade, so every batch passes or fails on the same rule as P6.
 
@@ -22,27 +28,23 @@ Each topic ships ten level files of 80 drafts: twenty per purpose (guided practi
 
 ## What is still open
 
-Thirty-one P5 topics remain: thirteen Standard, seventeen Foundation, and one textbook-supported extension.
+Twenty-six official P5 topics remain: eleven Standard and seventeen Foundation, plus one textbook-supported extension.
 
 Standard, in authoring order after this tranche:
 
 1. `sg-math-p5-10m` - multiplying and dividing by tens, hundreds and thousands
 2. `sg-math-p5-fraction-division` - division written as a fraction, fraction-decimal conversion
 3. `sg-math-p5-fraction-addsub-mixed` - addition and subtraction with mixed numbers
-4. `sg-math-p5-fraction-multiply` - multiplying proper and improper fractions
-5. `sg-math-p5-decimal-shift` - decimals multiplied and divided by powers of ten
-6. `sg-math-p5-decimal-units` - decimal metric conversions
-7. `sg-math-p5-percent-quantity` - percentage of a quantity, reverse percentage
-8. `sg-math-p5-rate` - rate, total amount and number of units
-9. `sg-math-p5-volume` - unit cubes and cubic units
-10. `sg-math-p5-volume-formula` - volume of cube and cuboid by formula
-11. `sg-math-p5-angle-relations` - angles on lines and at a point
-12. `sg-math-p5-triangle-properties` - angle sum and properties of triangles
-13. `sg-math-p5-quad-properties` - properties of quadrilaterals
+4. `sg-math-p5-percent-quantity` - percentage of a quantity, reverse percentage
+5. `sg-math-p5-decimal-units` - decimal metric conversions
+6. `sg-math-p5-volume` - unit cubes and cubic units
+7. `sg-math-p5-volume-formula` - volume of cube and cuboid by formula
+8. `sg-math-p5-triangle-properties` - angle sum and properties of triangles
+9. `sg-math-p5-quad-properties` - properties of quadrilaterals
 
-Foundation keeps its own bank, as the repository rule requires: seventeen `sg-math-p5f-*` topics, authored after the Standard set.
+That completes the sixteen P5 Standard topics. Foundation keeps its own bank of seventeen `sg-math-p5f-*` topics with simpler language, authored after the Standard set, because the repository rule keeps the two pathways separate.
 
-The extension topic `sg-math-p5s-fraction-remainder-unitary` needs an owner decision first, because it is not MOE-official scope.
+Two blockers worth naming. Fraction answers in `sg-math-p5-fraction-division` and `sg-math-p5-fraction-addsub-mixed` need a decision on the learner answer format, because those answers are fractions rather than decimals. The extension topic `sg-math-p5s-fraction-remainder-unitary` needs an owner decision first, because it is not MOE-official scope.
 
 ## Definition of "enough", which only the owner can settle
 

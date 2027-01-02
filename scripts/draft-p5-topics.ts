@@ -171,10 +171,200 @@ const TRIANGLE_AREA: TopicAuthor = {
   },
 };
 
+const fmt = (value: number) => String(Number(value.toFixed(10)));
+
+/** One decimal place values built from an integer, so shifts stay exact. */
+function decimal(k: number, offset: number) {
+  const { a } = parameters(k, offset);
+  return Number((a + ((k % 9) + 1) / 10).toFixed(1));
+}
+
+const DECIMAL_SHIFT: TopicAuthor = {
+  hints: {
+    identify: 'Look at the power of ten in the question and decide whether the number is being made larger or smaller.',
+    method: 'Multiplying by ten moves every digit one place to the left, a hundred moves two places, and a thousand moves three.',
+    apply: 'Dividing works the same way to the right, so keep the digits in order and fill any empty places with zeros.',
+    check: 'Undo the step by multiplying or dividing by the same power of ten and confirm you recover the starting number.',
+  },
+  archetypes: {
+    guided_practice: [
+      (k) => { const x = decimal(k, OFFSET(0, 0)); return task(`Work out ${fmt(x)} × 10.`, x * 10, `Each digit moves one place to the left, so ${fmt(x)} × 10 = ${fmt(x * 10)}.`); },
+      (k) => { const x = decimal(k, OFFSET(0, 1)); return task(`Work out ${fmt(x)} × 100.`, x * 100, `Each digit moves two places to the left, so ${fmt(x)} × 100 = ${fmt(x * 100)}.`); },
+      (k) => { const x = decimal(k, OFFSET(0, 2)); return task(`Work out ${fmt(x)} ÷ 10.`, x / 10, `Each digit moves one place to the right, so ${fmt(x)} ÷ 10 = ${fmt(x / 10)}.`); },
+      (k) => { const x = decimal(k, OFFSET(0, 3)); return task(`Work out ${fmt(x)} ÷ 100.`, x / 100, `Each digit moves two places to the right, so ${fmt(x)} ÷ 100 = ${fmt(x / 100)}.`); },
+      (k) => { const { a } = parameters(k, OFFSET(0, 4)); return task(`Work out ${a} × 1000.`, a * 1000, `Each digit moves three places to the left, so ${a} × 1000 = ${a * 1000}.`); },
+    ],
+    independent_check: [
+      (k) => { const x = decimal(k, OFFSET(1, 0)); return task(`Find ${fmt(x)} ÷ 1000.`, x / 1000, `Each digit moves three places to the right, so ${fmt(x)} ÷ 1000 = ${fmt(x / 1000)}.`); },
+      (k) => { const { c } = parameters(k, OFFSET(1, 1)); const cm = (10 * k + c) * 10; return task(`Convert ${cm} cm to metres. Give the answer in metres.`, cm / 100, `${cm} cm is ${cm} ÷ 100 = ${fmt(cm / 100)} m.`); },
+      (k) => { const { b } = parameters(k, OFFSET(1, 2)); const metres = 10 * k + b; return task(`Convert ${metres} m to centimetres. Give the answer in centimetres.`, metres * 100, `One metre is a hundred centimetres, so ${metres} m = ${metres * 100} cm.`); },
+      (k) => { const x = decimal(k, OFFSET(1, 3)); return task(`Find ${fmt(x)} × 1000.`, x * 1000, `Each digit moves three places to the left, so ${fmt(x)} × 1000 = ${fmt(x * 1000)}.`); },
+      (k) => { const { a } = parameters(k, OFFSET(1, 4)); const grams = a * 100; return task(`Convert ${grams} g to kilograms. Give the answer in kilograms.`, grams / 1000, `${grams} g is ${grams} ÷ 1000 = ${fmt(grams / 1000)} kg.`); },
+    ],
+    transfer: [
+      (k) => { const x = decimal(k, OFFSET(2, 0)); return task(`A ribbon is ${fmt(x)} m long and is cut into 10 equal pieces. How long is each piece in metres?`, x / 10, `Each piece is ${fmt(x)} ÷ 10 = ${fmt(x / 10)} m.`); },
+      (k) => { const x = decimal(k, OFFSET(2, 1)); return task(`A bottle holds ${fmt(x)} litres of juice. How many litres do 100 such bottles hold?`, x * 100, `Each digit moves two places to the left, so ${fmt(x)} × 100 = ${fmt(x * 100)} litres.`); },
+      (k) => { const { b } = parameters(k, OFFSET(2, 2)); const mass = (10 * k + b) * 10; return task(`A packet of rice has a mass of ${mass} g. What is the total mass in grams of 10 such packets?`, mass * 10, `Each digit moves one place to the left, so ${mass} × 10 = ${mass * 10} g.`); },
+      (k) => { const x = decimal(k, OFFSET(2, 3)); return task(`A sack has a mass of ${fmt(x)} kg. What is its mass in grams?`, x * 1000, `One kilogram is a thousand grams, so ${fmt(x)} × 1000 = ${fmt(x * 1000)} g.`); },
+      (k) => { const x = decimal(k, OFFSET(2, 4)); return task(`${fmt(x)} litres of water is poured equally into 100 cups. How many litres are in each cup?`, x / 100, `Each cup holds ${fmt(x)} ÷ 100 = ${fmt(x / 100)} litres.`); },
+    ],
+    retention_check: [
+      (k) => { const x = decimal(k, OFFSET(3, 0)); return task(`Recall the place-value rule, then work out ${fmt(x)} × 10.`, x * 10, `Each digit moves one place to the left, so the answer is ${fmt(x * 10)}.`); },
+      (k) => { const x = decimal(k, OFFSET(3, 1)); return task(`Recall the place-value rule, then work out ${fmt(x)} ÷ 10.`, x / 10, `Each digit moves one place to the right, so the answer is ${fmt(x / 10)}.`); },
+      (k) => { const x = decimal(k, OFFSET(3, 2)); return task(`Recall the place-value rule, then work out ${fmt(x)} × 100.`, x * 100, `Each digit moves two places to the left, so the answer is ${fmt(x * 100)}.`); },
+      (k) => { const x = decimal(k, OFFSET(3, 3)); return task(`Recall the place-value rule, then work out ${fmt(x)} ÷ 100.`, x / 100, `Each digit moves two places to the right, so the answer is ${fmt(x / 100)}.`); },
+      (k) => { const { a } = parameters(k, OFFSET(3, 4)); return task(`Recall the place-value rule, then work out ${a + 10} × 1000.`, (a + 10) * 1000, `Each digit moves three places to the left, so the answer is ${(a + 10) * 1000}.`); },
+    ],
+  },
+};
+
+/**
+ * Whole-number angles in degrees. The step is coprime with the range, so the
+ * forty internal variants of one archetype never repeat the same angle.
+ */
+function angle(k: number, offset: number, span: number) {
+  const table = span === 90 ? { low: 15, range: 50, step: 7 }
+    : span === 180 ? { low: 15, range: 140, step: 9 }
+      : { low: 20, range: 300, step: 13 };
+  return {
+    first: table.low + ((table.step * (k - 1) + offset) % table.range),
+    second: 10 + ((7 * (k - 1) + offset * 3) % 15),
+  };
+}
+
+const ANGLE_RELATIONS: TopicAuthor = {
+  hints: {
+    identify: 'Decide which angle fact the figure shows: a straight line, a full turn, a right angle, or two intersecting lines.',
+    method: 'Angles on a straight line add to half a turn, angles at a point add to a full turn, and two parts of a right angle add to a right angle.',
+    apply: 'Write the total for the fact you identified, then subtract the angles you already know.',
+    check: 'Add your answer to the given angles and confirm the sum matches the total for that angle fact.',
+  },
+  archetypes: {
+    guided_practice: [
+      (k) => { const { first } = angle(k, OFFSET(0, 0), 180); return task(`Two angles lie on a straight line. One angle is ${first}°. Find the other angle in degrees.`, 180 - first, `Angles on a straight line add to 180°: 180° − ${first}° = ${180 - first}°.`); },
+      (k) => { const { first } = angle(k, OFFSET(0, 1), 90); return task(`Two angles fit together to make a right angle. One angle is ${first}°. Find the other angle in degrees.`, 90 - first, `A right angle is 90°: 90° − ${first}° = ${90 - first}°.`); },
+      (k) => { const { first } = angle(k, OFFSET(0, 2), 360); return task(`Two angles meet at a point. One angle is ${first}°. The other angle completes the full turn. Find it in degrees.`, 360 - first, `A full turn is 360°: 360° − ${first}° = ${360 - first}°.`); },
+      (k) => { const { first, second } = angle(k, OFFSET(0, 3), 180); const small = Math.min(first, second), large = Math.max(first, second); return task(`Three angles lie on a straight line. Two of them are ${small}° and ${large}°. Find the third angle in degrees.`, 180 - small - large, `Angles on a straight line add to 180°: 180° − ${small}° − ${large}° = ${180 - small - large}°.`); },
+      (k) => { const { first } = angle(k, OFFSET(0, 4), 180); return task(`Two straight lines cross. One angle at the crossing is ${first}°. Find the angle vertically opposite it, in degrees.`, first, `Vertically opposite angles are equal, so the angle is ${first}°.`); },
+    ],
+    independent_check: [
+      (k) => { const { first, second } = angle(k, OFFSET(1, 0), 360); return task(`Three angles meet at a point. Two of them are ${first}° and ${second}°. Find the third angle in degrees.`, 360 - first - second, `Angles at a point add to 360°: 360° − ${first}° − ${second}° = ${360 - first - second}°.`); },
+      (k) => { const { first } = angle(k, OFFSET(1, 1), 180); return task(`Work out the angle that makes a straight line with an angle of ${first}°. Give the answer in degrees.`, 180 - first, `180° − ${first}° = ${180 - first}°.`); },
+      (k) => { const { first } = angle(k, OFFSET(1, 2), 90); return task(`Work out the angle that completes a right angle with an angle of ${first}°. Give the answer in degrees.`, 90 - first, `90° − ${first}° = ${90 - first}°.`); },
+      (k) => { const { first, second } = angle(k, OFFSET(1, 3), 180); const small = Math.min(first, second), large = Math.max(first, second); return task(`Two adjacent angles on a straight line are ${small}° and ${large}°. Work out the third angle on the same line, in degrees.`, 180 - small - large, `180° − ${small}° − ${large}° = ${180 - small - large}°.`); },
+      (k) => { const { first } = angle(k, OFFSET(1, 4), 360); return task(`Work out the angle that completes a full turn with an angle of ${first}°. Give the answer in degrees.`, 360 - first, `360° − ${first}° = ${360 - first}°.`); },
+    ],
+    transfer: [
+      (k) => { const { first } = angle(k, OFFSET(2, 0), 180); return task(`A ramp leans against a flat floor so that the angle between the ramp and the floor is ${first}°. The angle between the ramp and the wall above the floor is on the same straight line. How many degrees is that angle?`, 180 - first, `The floor line is straight, so the two angles add to 180°: 180° − ${first}° = ${180 - first}°.`); },
+      (k) => { const { first } = angle(k, OFFSET(2, 1), 360); return task(`A fan turns through ${first}° and then keeps turning to complete one full turn. How many more degrees does it turn?`, 360 - first, `One full turn is 360°, so ${360}° − ${first}° = ${360 - first}°.`); },
+      (k) => { const { first, second } = angle(k, OFFSET(2, 2), 180); const small = Math.min(first, second), large = Math.max(first, second); return task(`A plank rests along a straight edge and two angles are marked on one side: ${small}° and ${large}°. What is the remaining angle in degrees?`, 180 - small - large, `The straight edge holds 180°, so 180° − ${small}° − ${large}° = ${180 - small - large}°.`); },
+      (k) => { const { first } = angle(k, OFFSET(2, 3), 90); return task(`A corner of a page is a right angle. One part of it is ${first}°. How many degrees is the other part?`, 90 - first, `A right angle is 90°, so 90° − ${first}° = ${90 - first}°.`); },
+      (k) => { const { first, second } = angle(k, OFFSET(2, 4), 360); return task(`Two straight lines cross at a point. One pair of vertically opposite angles is ${first}° each and another pair is ${second}° each. What is the sum of all four angles at the crossing, in degrees?`, 360, `The four angles at a point add to one full turn, ${360}°.`); },
+    ],
+    retention_check: [
+      (k) => { const { first } = angle(k, OFFSET(3, 0), 180); return task(`Recall the straight-line fact: one angle on a line is ${first}°. Give the other angle in degrees.`, 180 - first, `Angles on a straight line add to 180°, so the answer is ${180 - first}°.`); },
+      (k) => { const { first } = angle(k, OFFSET(3, 1), 360); return task(`Recall the full-turn fact: one angle at a point is ${first}°. Give the angle that completes the turn, in degrees.`, 360 - first, `Angles at a point add to 360°, so the answer is ${360 - first}°.`); },
+      (k) => { const { first } = angle(k, OFFSET(3, 2), 90); return task(`Recall the right-angle fact: one part of a right angle is ${first}°. Give the other part in degrees.`, 90 - first, `A right angle is 90°, so the answer is ${90 - first}°.`); },
+      (k) => { const { first } = angle(k, OFFSET(3, 3), 180); return task(`Recall the vertical-angle fact: two lines cross and one angle is ${first}°. Give the angle vertically opposite it, in degrees.`, first, `Vertically opposite angles are equal, so the answer is ${first}°.`); },
+      (k) => { const { first } = angle(k, OFFSET(3, 4), 180); return task(`Recall the straight-line total: an angle of ${first}° sits on a line with one other angle. Give the straight-line total in degrees.`, 180, `Angles on a straight line always add to 180°.`); },
+    ],
+  },
+};
+
+const RATE: TopicAuthor = {
+  hints: {
+    identify: 'Find the two quantities in the question and work out which one describes a single unit.',
+    method: 'A rate compares a quantity with one unit, so one quantity is multiplied or shared to reach the other.',
+    apply: 'Write the rate for a single unit first, then multiply by the number of units the question asks about.',
+    check: 'Divide your answer back by the number of units and confirm you recover the single-unit rate.',
+  },
+  archetypes: {
+    guided_practice: [
+      (k) => { const { a } = parameters(k, OFFSET(0, 0)); const count = 10 * k + a; return task(`A shop sells pencils at $${a} each. What is the cost in dollars of ${count} pencils?`, a * count, `One pencil costs $${a}, so ${count} pencils cost ${count} × $${a} = $${a * count}.`); },
+      (k) => { const { a } = parameters(k, OFFSET(0, 1)); const pack = [2, 3, 4, 5, 6, 8][k % 6]; const total = pack * a; return task(`${pack} identical books cost $${total}. What is the cost of one book in dollars?`, a, `$${total} shared among ${pack} books is ${total} ÷ ${pack} = $${a} each.`); },
+      (k) => { const { a } = parameters(k, OFFSET(0, 2)); const minutes = 10 * k + a; return task(`A tap flows at ${a} litres a minute. How many litres flow in ${minutes} minutes?`, a * minutes, `${a} litres each minute for ${minutes} minutes is ${a} × ${minutes} = ${a * minutes} litres.`); },
+      (k) => { const { a, d } = parameters(k, OFFSET(0, 3)); const litres = 10 * k + d; const perLitre = a + 5; return task(`A car travels ${perLitre} km on one litre of petrol. How far does it travel in km on ${litres} litres?`, perLitre * litres, `${perLitre} km for each litre, so ${litres} litres give ${perLitre} × ${litres} = ${perLitre * litres} km.`); },
+      (k) => { const { a } = parameters(k, OFFSET(0, 4)); const bags = [2, 3, 4, 5, 6, 8][k % 6]; const total = bags * a; return task(`${total} kg of rice is shared equally into ${bags} bags. How many kg are in each bag?`, a, `${total} kg shared into ${bags} bags is ${total} ÷ ${bags} = ${a} kg each.`); },
+    ],
+    independent_check: [
+      (k) => { const { a } = parameters(k, OFFSET(1, 0)); const hours = [2, 3, 4, 5, 6][k % 5]; const perHour = a + 6; return task(`A train travels ${hours * perHour} km in ${hours} hours at a steady speed. Work out its speed in km per hour.`, perHour, `${hours * perHour} km in ${hours} hours is ${hours * perHour} ÷ ${hours} = ${perHour} km per hour.`); },
+      (k) => { const { a } = parameters(k, OFFSET(1, 1)); const items = [4, 5, 6, 8, 10][k % 5]; const total = items * a; return task(`Work out the cost of one item in dollars when ${items} items cost $${total} altogether.`, a, `$${total} ÷ ${items} = $${a} for one item.`); },
+      (k) => { const { a, b } = parameters(k, OFFSET(1, 2)); const perMinute = a + 2; return task(`A printer prints ${perMinute} pages a minute. Work out how many pages it prints in ${b * 10} minutes.`, perMinute * b * 10, `${perMinute} × ${b * 10} = ${perMinute * b * 10} pages.`); },
+      (k) => { const { a } = parameters(k, OFFSET(1, 3)); const hours = [2, 3, 4, 5][k % 4]; const perHour = a + 3; return task(`A tank receives ${hours * perHour} litres in ${hours} hours at a steady rate. Work out how many litres arrive each hour.`, perHour, `${hours * perHour} ÷ ${hours} = ${perHour} litres each hour.`); },
+      (k) => { const { a, b } = parameters(k, OFFSET(1, 4)); const boxes = a + 1; return task(`A worker packs ${boxes} boxes an hour. Work out how many boxes are packed in ${b * 5} hours.`, boxes * b * 5, `${boxes} × ${b * 5} = ${boxes * b * 5} boxes.`); },
+    ],
+    transfer: [
+      (k) => { const { a } = parameters(k, OFFSET(2, 0)); const total = 5 * (a + 6); return task(`A 5 kg bag of rice costs $${total}. What is the cost of one kilogram in dollars?`, a + 6, `$${total} ÷ 5 = $${a + 6} for each kilogram.`); },
+      (k) => { const { a, b } = parameters(k, OFFSET(2, 1)); const grams = a + 9; return task(`A recipe uses ${grams} g of flour for each cake. How many grams of flour are needed for ${b * 4} cakes?`, grams * b * 4, `${grams} × ${b * 4} = ${grams * b * 4} g.`); },
+      (k) => { const { a, b } = parameters(k, OFFSET(2, 2)); const speed = a + 11; return task(`A bus travels at ${speed} km per hour for ${b * 3} hours. How many kilometres does it travel?`, speed * b * 3, `${speed} × ${b * 3} = ${speed * b * 3} km.`); },
+      (k) => { const { a } = parameters(k, OFFSET(2, 3)); const perMinute = [2, 3, 4, 5, 6][k % 5]; const litres = perMinute * (a + 4); return task(`A tap fills ${litres} litres in ${a + 4} minutes at a steady rate. How many minutes would it take to fill a tank of ${litres * 2} litres?`, (a + 4) * 2, `${litres} litres take ${a + 4} minutes, so ${litres * 2} litres take ${(a + 4) * 2} minutes.`); },
+      (k) => { const { a } = parameters(k, OFFSET(2, 4)); const price = a + 2; const packTotal = 3 * price; return task(`A shop sells 3 pens for $${packTotal}. How much would 9 of the same pens cost in dollars?`, 3 * packTotal, `3 pens cost $${packTotal}, so 9 pens cost 3 × $${packTotal} = $${3 * packTotal}.`); },
+    ],
+    retention_check: [
+      (k) => { const { a } = parameters(k, OFFSET(3, 0)); const items = [3, 4, 5, 6][k % 4]; const total = items * a; return task(`Recall the unit-rate rule: ${items} items cost $${total}. Give the cost of one item in dollars.`, a, `${total} ÷ ${items} = $${a}.`); },
+      (k) => { const { a, b } = parameters(k, OFFSET(3, 1)); const speed = a + 4; return task(`Recall the unit-rate rule: a cyclist rides at ${speed} km per hour for ${b * 2} hours. Give the distance in km.`, speed * b * 2, `${speed} × ${b * 2} = ${speed * b * 2} km.`); },
+      (k) => { const { a } = parameters(k, OFFSET(3, 2)); const hours = [2, 3, 4][k % 3]; const perHour = a + 8; return task(`Recall the unit-rate rule: a pump moves ${hours * perHour} litres in ${hours} hours. Give the litres each hour.`, perHour, `${hours * perHour} ÷ ${hours} = ${perHour} litres each hour.`); },
+      (k) => { const { a } = parameters(k, OFFSET(3, 3)); const bags = [4, 5, 6][k % 3]; const total = bags * (a + 1); return task(`Recall the unit-rate rule: ${bags} bags hold ${total} kg altogether. Give the kilograms in each bag.`, a + 1, `${total} ÷ ${bags} = ${a + 1} kg in each bag.`); },
+      (k) => { const { a, b } = parameters(k, OFFSET(3, 4)); const price = a + 7; return task(`Recall the unit-rate rule: one item costs $${price}. Give the cost in dollars of ${b * 6} items.`, price * b * 6, `${price} × ${b * 6} = $${price * b * 6}.`); },
+    ],
+  },
+};
+
+/** Fraction of a quantity where the quantity is a multiple of the denominator. */
+function fractionOf(k: number, denominator: number) {
+  const numerator = 1 + (k % (denominator - 1));
+  const groups = 3 + k;
+  const quantity = denominator * groups;
+  return { numerator, denominator, groups, quantity, answer: numerator * groups };
+}
+
+const FRACTION_MULTIPLY: TopicAuthor = {
+  hints: {
+    identify: 'Read the denominator to see how many equal parts the whole is split into, and the numerator to see how many parts are taken.',
+    method: 'To take a fraction of a quantity, divide the quantity by the denominator and multiply by the numerator.',
+    apply: 'Share the quantity into equal parts first, then take the number of parts the numerator names.',
+    check: 'Your answer must be smaller than the whole quantity, and the parts you took plus the parts left must make the whole.',
+  },
+  archetypes: {
+    guided_practice: [
+      (k) => { const f = fractionOf(k, 3); return task(`What is ${f.numerator}/3 of ${f.quantity}?`, f.answer, `${f.quantity} ÷ 3 = ${f.groups}, then ${f.groups} × ${f.numerator} = ${f.answer}.`); },
+      (k) => { const f = fractionOf(k, 4); return task(`Multiply ${f.numerator}/4 by ${f.quantity}.`, f.answer, `${f.quantity} ÷ 4 = ${f.groups}, then ${f.groups} × ${f.numerator} = ${f.answer}.`); },
+      (k) => { const f = fractionOf(k, 4); return task(`A recipe needs ${f.numerator}/4 kg of flour for one cake. How many kg of flour are needed for ${f.quantity} cakes?`, (f.numerator * f.quantity) / 4, `${f.quantity} cakes need ${f.quantity} × ${f.numerator}/4 = ${(f.numerator * f.quantity) / 4} kg.`); },
+      (k) => { const f = fractionOf(k, 5); return task(`Find ${f.numerator}/5 of ${f.quantity} pupils.`, f.answer, `${f.quantity} ÷ 5 = ${f.groups}, then ${f.groups} × ${f.numerator} = ${f.answer} pupils.`); },
+      (k) => { const f = fractionOf(k, 6); return task(`What is ${f.numerator}/6 of ${f.quantity} minutes?`, f.answer, `${f.quantity} ÷ 6 = ${f.groups}, then ${f.groups} × ${f.numerator} = ${f.answer} minutes.`); },
+    ],
+    independent_check: [
+      (k) => { const f = fractionOf(k, 8); return task(`Work out ${f.numerator}/8 × ${f.quantity}.`, f.answer, `${f.quantity} ÷ 8 = ${f.groups}, then ${f.groups} × ${f.numerator} = ${f.answer}.`); },
+      (k) => { const f = fractionOf(k, 7); return task(`Work out ${f.numerator}/7 of ${f.quantity}.`, f.answer, `${f.quantity} ÷ 7 = ${f.groups}, then ${f.groups} × ${f.numerator} = ${f.answer}.`); },
+      (k) => { const f = fractionOf(k, 9); return task(`Work out ${f.numerator}/9 × ${f.quantity}.`, f.answer, `${f.quantity} ÷ 9 = ${f.groups}, then ${f.groups} × ${f.numerator} = ${f.answer}.`); },
+      (k) => { const f = fractionOf(k, 5); return task(`Work out ${f.numerator}/5 of ${f.quantity} kg.`, f.answer, `${f.quantity} ÷ 5 = ${f.groups}, then ${f.groups} × ${f.numerator} = ${f.answer} kg.`); },
+      (k) => { const f = fractionOf(k, 6); return task(`Find ${f.numerator}/6 × ${f.quantity}.`, f.answer, `${f.quantity} ÷ 6 = ${f.groups}, then ${f.groups} × ${f.numerator} = ${f.answer}.`); },
+    ],
+    transfer: [
+      (k) => { const f = fractionOf(k, 4); return task(`A tank is ${f.numerator}/4 full. When full the tank holds ${f.quantity} litres. How many litres are in the tank?`, f.answer, `${f.quantity} ÷ 4 = ${f.groups}, then ${f.groups} × ${f.numerator} = ${f.answer} litres.`); },
+      (k) => { const f = fractionOf(k, 5); return task(`A class has ${f.quantity} pupils and ${f.numerator}/5 of them walk to school. How many pupils walk to school?`, f.answer, `${f.quantity} ÷ 5 = ${f.groups}, then ${f.groups} × ${f.numerator} = ${f.answer} pupils.`); },
+      (k) => { const f = fractionOf(k, 8); return task(`Each packet holds ${f.numerator}/8 kg of rice. How many kg do ${f.quantity} packets hold?`, (f.numerator * f.quantity) / 8, `${f.quantity} × ${f.numerator}/8 = ${(f.numerator * f.quantity) / 8} kg.`); },
+      (k) => { const f = fractionOf(k, 6); return task(`A farmer sells ${f.numerator}/6 of ${f.quantity} eggs at a market. How many eggs are sold?`, f.answer, `${f.quantity} ÷ 6 = ${f.groups}, then ${f.groups} × ${f.numerator} = ${f.answer} eggs.`); },
+      (k) => { const f = fractionOf(k, 3); return task(`A pupil reads ${f.numerator}/3 of a ${f.quantity}-page book. How many pages are read?`, f.answer, `${f.quantity} ÷ 3 = ${f.groups}, then ${f.groups} × ${f.numerator} = ${f.answer} pages.`); },
+    ],
+    retention_check: [
+      (k) => { const f = fractionOf(k, 2); return task(`Recall the half rule: what is 1/2 of ${f.quantity}?`, f.quantity / 2, `Half of ${f.quantity} is ${f.quantity / 2}.`); },
+      (k) => { const f = fractionOf(k, 3); return task(`Recall the third rule: what is 1/3 of ${f.quantity}?`, f.groups, `${f.quantity} ÷ 3 = ${f.groups}.`); },
+      (k) => { const f = fractionOf(k, 4); return task(`Recall the quarter rule: what is 1/4 of ${f.quantity}?`, f.groups, `${f.quantity} ÷ 4 = ${f.groups}.`); },
+      (k) => { const f = fractionOf(k, 5); return task(`Recall the fifth rule: what is ${f.numerator}/5 of ${f.quantity}?`, f.answer, `${f.quantity} ÷ 5 = ${f.groups}, then ${f.groups} × ${f.numerator} = ${f.answer}.`); },
+      (k) => { const f = fractionOf(k, 8); return task(`Recall the whole rule: what is 8/8 of ${f.quantity}?`, f.quantity, `Eight eighths is the whole, so the answer is ${f.quantity}.`); },
+    ],
+  },
+};
+
 export const P5_TOPIC_AUTHORS: Record<string, TopicAuthor> = {
   'sg-math-p5-ops-order': ORDER_OF_OPERATIONS,
   'sg-math-p5-percentage': PERCENTAGE,
   'sg-math-p5-triangle-area': TRIANGLE_AREA,
+  'sg-math-p5-decimal-shift': DECIMAL_SHIFT,
+  'sg-math-p5-angle-relations': ANGLE_RELATIONS,
+  'sg-math-p5-rate': RATE,
+  'sg-math-p5-fraction-multiply': FRACTION_MULTIPLY,
 };
 
 function hintLadder(hints: TopicAuthor['hints'], purpose: P5Purpose): Record<string, string> {
