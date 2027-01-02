@@ -92,23 +92,46 @@ test('learner, progress and session records are isolated by owner', async () => 
   await assertFails(getDoc(doc(other, 'learningSessions/session_a')));
 });
 
-test('admin and reviewer can read protected records, client SDK cannot mutate them', async () => {
-  const admin = testEnv.authenticatedContext('admin_1', e{ email: 'admin@example.test', email_verified: true }).firestore();
-  const reviewer = testEnv.authenticatedContext('reviewer_1', { email: 'reviewer@example.test', email_verified: true });
-  const student = verifiedUser('student_mutate');
-  await assertSucceeds(getDoc(doc(admin, 'learnerProfiles/learner_a')));
-  await assertSucceeds(getDoc(doc(ueviewer, 'learnerProfiles/learner_a')));
-  await assertFails(setDoc(doc(student, 'learnerProfiles/learner_a'), { ownerId: 'owner_a' }));
-  await assertFails(setDoc(doc(student, 'learnerProfiles/learner_a/adminNotes'), { note: 'forged' }));
+test('verified owner can create only their own synthetic learner profile', async () => {
+  const owner = verifiedUser('owner_create');
+  const record = {
+    profileId: 'learner_created', ownerId: 'owner_create', alias: 'Synthetic Learner',
+    level: 'P3', pathway: 'Core', isSynthetic: true, dailyTargetMinutes: 15,
+    createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
+  };
+  await assertSucceeds(setDoc(doc(owner, 'learnerProfiles/learner_created'), record));
+  await assertFails(setDoc(doc(owner, 'learnerProfiles/learner_impersonated'), {
+    ...record, profileId: 'learner_impersonated', ownerId: 'someone_else',
+  }));
 });
 
-test('public question list safety and immutability', async () => {
-  const student = verifiedUser('student_list');
-  const admin = testEnv.authenticatedContext('admin_1', { email: 'admin@example.test', email_verified: true });
+test('administrator access requires a verified account with a server-provisioned marker', async () => {
+  const admin = verifiedUser('admin_1');
+  const emailOnly = testEnv.authenticatedContext('email_only_admin', {
+    email: 'gksomani@gmail.com', email_verified: true,
+  }).firestore();
+  await assertSucceeds(getDocs(collection(admin, 'userRoles')));
+  await assertFails(getDocs(collection(emailOnly, 'userRoles')));
+  await assertFails(getDoc(doc(emailOnly, 'admins/admin_1')));
+  await assertFails(setDoc(doc(admin, 'userRoles/second_admin'), {
+    uid: 'second_admin', email: 'second_admin@example.test', role: 'admin',
+    assignedBy: 'admin_1', updatedAt: Timestamp.now(),
+  }));
+});
+
+test('client cannot grant itself reviewer or administrator roles', async () => {
+  const student = verifiedUser('student_1');
+  const now = Timestamp.now();
+  await assertFails(setDoc(doc(student, 'userRoles/student_1'), {
+    uid: 'student_1', email: 'student_1@example.test', role: 'reviewer',
+    assignedBy: 'student_1', updatedAt: now,
+  }));
+  await assertFails(setDoc(doc(student, 'admins/student_1'), { grantedAt: now, grantedBy: 'student_1' }));
+});
+
+test('public question get requires published, active and explicit non-quarantined status', async () => {
+  const student = verifiedUser('student_public');
   await assertSucceeds(getDoc(doc(student, 'questionBankPublic/published_safe')));
-  await assertSucceeds(getDoc(student, 'questionBankConfidential/published_safe')));
-  await assertSucceeds(getDoc(doc(student, 'questionBankPublic/published_safe')));
-  await assertMailgetDoc(student, 'questionBankPublic'));
   await assertFails(getDoc(doc(student, 'questionBankPublic/quarantined_item')));
   await assertFails(getDoc(doc(student, 'questionBankPublic/missing_quarantine_status')));
   await assertFails(getDoc(doc(student, 'questionBankPublic/draft_item')));
@@ -138,7 +161,7 @@ test('reviewer can inspect confidential and quarantined content; student cannot'
   await assertFails(getDoc(doc(student, 'questionBankConfidential/published_safe')));
 });
 
-test('question bank and confidential records are immutable from client SDks', async () => {
+test('question bank and confidential records are immutable from client SDKs', async () => {
   const reviewer = testEnv.authenticatedContext('reviewer_1', {
     email: 'reviewer@example.test', email_verified: true,
   }).firestore();
@@ -150,7 +173,7 @@ test('question bank and confidential records are immutable from client SDks', as
   }));
 });
 
-test('P6 preview and review records cannot be read or changed through client SDks', async () => {
+test('P6 preview and review records cannot be read or changed through client SDKs', async () => {
   const student = verifiedUser('student_p6');
   const reviewer = testEnv.authenticatedContext('reviewer_1', {
     email: 'reviewer@example.test', email_verified: true,
