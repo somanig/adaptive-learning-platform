@@ -13,6 +13,7 @@ import StoryLibrary from './StoryLibrary';
 import PetShop from './PetShop';
 import StudyCircle from './StudyCircle';
 import StudentClassPage from './StudentClassPage';
+import StreakBoard from './StreakBoard';
 import './StudentAppShell.css';
 import '../styles/world.css';
 
@@ -55,7 +56,7 @@ type Props = {
 
 const navigation = [
   ['Home', '⌂'], ['My class', '▣'], ['Levels & topics', '▦'], ['Practice', '✎'], ['Videos', '▶'],
-  ['Chill corner', '☼'], ['Stories', '▤'], ['Pet shop', '♡'], ['Study circle', '◎'],
+  ['Chill corner', '☼'], ['Stories', '▤'], ['Pet shop', '♡'], ['Study circle', '◎'], ['Streaks', '◆'],
 ] as const;
 
 function initials(name: string) {
@@ -360,6 +361,7 @@ export default function StudentAppShell(props: Props) {
           {view === 'Stories' && <StoryLibrary {...worldProps} />}
           {view === 'Pet shop' && <PetShop {...worldProps} />}
           {view === 'Study circle' && <StudyCircle {...worldProps} />}
+          {view === 'Streaks' && <StreakBoard user={user} onNavigate={navigate} />}
         </main>
       </div>
 

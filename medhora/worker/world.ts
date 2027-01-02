@@ -11,6 +11,7 @@ import {
   completeStudySession, createCircle, joinCircle, leaveCircle, listOwnedCircles,
   readStudyCircle, sendCheer, startStudySession,
 } from './studyCircle';
+import { readStreakBoard } from './streakBoard';
 
 export type WorldContext = {
   canCreateCircle: boolean;
@@ -33,6 +34,14 @@ export async function walletPayload(db: WorldRouteDb, uid: string) {
   const wallet = await ensureWallet(db, uid);
   const history = await listLedger(db, uid, 25);
   return { ...wallet, history };
+}
+
+async function streakBoardResponse(db: WorldRouteDb, uid: string): Promise<Response> {
+  try {
+    return jsonResponse(await readStreakBoard(db, uid));
+  } catch {
+    return jsonResponse({ error: 'The streak board is not switched on yet.' }, 503);
+  }
 }
 
 /**
@@ -80,6 +89,8 @@ export async function handleWorldRoute(
   const body = readOnly ? null : await readJsonObject(request);
   if (!readOnly && !body) return jsonResponse({ error: 'Invalid JSON body.' }, 400);
   const payload = body ?? {};
+
+  if (path === 'leaderboard' && readOnly) return streakBoardResponse(db, uid);
 
   if (path === 'chill' && readOnly) return jsonResponse(await readChill(db, uid));
   if (path === 'chill/sessions' && method === 'POST') return startChillGame(db, uid, payload);

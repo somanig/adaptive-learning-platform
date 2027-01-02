@@ -1,5 +1,7 @@
 import type { Client } from '@libsql/client/web';
+import { displayNameProblem, normalizeDisplayName } from '../shared/streakBoard';
 import { handleChildPicks } from './guardianPicks';
+import { leaderboardState, revokeOptIn, saveOptIn } from './streakBoard';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -165,6 +167,7 @@ async function handleListChildren(db: Client, guardianUid: string): Promise<Resp
       mathsPathway: row.maths_pathway ? String(row.maths_pathway) : null,
       consentActive: scopes.includes('practice') || scopes.includes('all'),
       scopes,
+      leaderboard: await leaderboardState(db, learnerId),
       linkedAt: String(row.created_at),
     });
   }
@@ -223,6 +226,47 @@ async function handleConsentUpdate(db: Client, guardianUid: string, request: Req
     }
   }
   return jsonResponse({ ok: true, learnerId, scope, granted });
+}
+
+/**
+ * Only a parent can put a child on the streak board, and only with a display
+ * name they typed. The board shows that name and a number of days, so the
+ * child's full name is never published, and there is nothing to opt into
+ * before practice consent is on.
+ */
+async function handleLeaderboardOptIn(db: Client, guardianUid: string, request: Request): Promise<Response> {
+  let body: Record<string, unknown>;
+  try {
+    body = (await request.json()) as Record<string, unknown>;
+  } catch {
+    return jsonResponse({ error: 'Invalid JSON body.' }, 400);
+  }
+  const learnerId = typeof body.learnerId === 'string' ? body.learnerId.trim() : '';
+  const optedIn = body.optedIn;
+  if (!learnerId || typeof optedIn !== 'boolean') {
+    return jsonResponse({ error: 'learnerId and a boolean optedIn are required.' }, 400);
+  }
+  if (!(await verifyActiveLink(db, guardianUid, learnerId))) {
+    return jsonResponse({ error: 'No active guardian link for this child.' }, 403);
+  }
+
+  if (!optedIn) {
+    await revokeOptIn(db, learnerId);
+    return jsonResponse({ ok: true, learnerId, optedIn: false, displayName: null });
+  }
+
+  const problem = displayNameProblem(body.displayName);
+  if (problem) return jsonResponse({ error: problem, code: 'DISPLAY_NAME_INVALID' }, 400);
+  if (!(await hasActiveConsent(db, learnerId))) {
+    return jsonResponse({
+      error: 'Turn on practice consent before showing this child on the streak board.',
+      code: 'CONSENT_REQUIRED',
+    }, 403);
+  }
+
+  const displayName = normalizeDisplayName(body.displayName);
+  await saveOptIn(db, guardianUid, learnerId, displayName);
+  return jsonResponse({ ok: true, learnerId, optedIn: true, displayName });
 }
 
 async function handleExportData(db: Client, guardianUid: string, request: Request): Promise<Response> {
@@ -538,6 +582,9 @@ export async function handleGuardianRoute(
 
   if (url.pathname === '/api/guardian/consent' && request.method === 'POST') {
     return handleConsentUpdate(db, uid, request);
+  }
+  if (url.pathname === '/api/guardian/leaderboard' && request.method === 'POST') {
+    return handleLeaderboardOptIn(db, uid, request);
   }
   if (url.pathname === '/api/guardian/export' && request.method === 'POST') {
     return handleExportData(db, uid, request);

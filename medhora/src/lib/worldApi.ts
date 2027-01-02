@@ -86,6 +86,20 @@ export type StudyPayload = {
   wallet: WalletSummary;
 };
 
+export type StreakBoardRow = {
+  rank: number;
+  displayName: string;
+  streakDays: number;
+  isYou: boolean;
+};
+
+export type StreakBoardPayload = {
+  you: { optedIn: boolean; displayName: string | null; streakDays: number; rank: number | null; onBoard: boolean };
+  rows: StreakBoardRow[];
+  participants: number;
+  windowDays: number;
+};
+
 export class WorldRequestError extends Error {
   readonly status: number;
   readonly body: Record<string, unknown>;
@@ -117,6 +131,10 @@ async function worldRequest<T>(user: User, path: string, init: RequestInit = {})
 
 export function fetchWallet(user: User) {
   return worldRequest<WalletPayload>(user, '/api/world/wallet');
+}
+
+export function fetchStreakBoard(user: User) {
+  return worldRequest<StreakBoardPayload>(user, '/api/world/leaderboard');
 }
 
 export function fetchChill(user: User) {

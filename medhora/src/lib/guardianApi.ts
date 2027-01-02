@@ -15,6 +15,7 @@ export type LinkedChild = {
   mathsPathway: string | null;
   consentActive: boolean;
   scopes: string[];
+  leaderboard?: { optedIn: boolean; displayName: string | null };
   linkedAt: string;
 };
 
@@ -56,6 +57,18 @@ export function setChildConsent(
   return medhoraRequest(user, '/api/guardian/consent', {
     method: 'POST',
     body: JSON.stringify({ learnerId, scope, granted }),
+  });
+}
+
+export function setLeaderboardOptIn(
+  user: User,
+  learnerId: string,
+  optedIn: boolean,
+  displayName?: string,
+): Promise<{ ok: boolean; learnerId: string; optedIn: boolean; displayName: string | null }> {
+  return medhoraRequest(user, '/api/guardian/leaderboard', {
+    method: 'POST',
+    body: JSON.stringify({ learnerId, optedIn, ...(optedIn ? { displayName } : {}) }),
   });
 }
 

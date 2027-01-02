@@ -165,3 +165,13 @@
 @media(prefers-reduced-motion:reduce){
   .w-page *{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+/* Streak board (TASK-119): rank, a display name and days in a row only. */
+.w-board{width:100%;border-collapse:collapse;font-size:12px}
+.w-board th,.w-board td{padding:9px 10px;text-align:left;border-bottom:1px solid #f1f5f9}
+.w-board thead th{color:#6b7280;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.w-board td:first-child,.w-board th:first-child{width:56px;font-variant-numeric:tabular-nums}
+.w-board td:last-child,.w-board th:last-child{text-align:right;white-space:nowrap}
+.w-board tbody tr:last-child td{border-bottom:0}
+.w-board tbody tr.is-you{background:#f5f3ff;font-weight:800}
+.w-board tbody tr.is-you td{border-bottom-color:#ddd6fe}

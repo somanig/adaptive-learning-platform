@@ -7,6 +7,7 @@ import {
   fetchLinkedChildren,
   linkChildByCode,
   setChildConsent,
+  setLeaderboardOptIn,
   type ChildLearningSummary,
   type GuardianExportResult,
   type LinkedChild,
@@ -15,6 +16,7 @@ import ChildPickReasons from './ChildPickReasons';
 import { ParentOnboardingGuide } from './ParentOnboardingGuide';
 import TextSizeControl from './TextSizeControl';
 import LegalLinks from './LegalLinks';
+import { DISPLAY_NAME_MAX } from '../../shared/streakBoard';
 
 type Props = {
   user: User;
@@ -201,6 +203,7 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
   const [exportResult, setExportResult] = useState<GuardianExportResult | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [confirmWithdrawId, setConfirmWithdrawId] = useState<string | null>(null);
+  const [boardNames, setBoardNames] = useState<Record<string, string>>({});
 
   const loadChildren = useCallback(async () => {
     setLoading(true);
@@ -278,6 +281,24 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
       await loadChildren();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Could not update consent.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleLeaderboard(child: LinkedChild, next: boolean) {
+    setBusy(true);
+    setError('');
+    setNotice('');
+    try {
+      const displayName = (boardNames[child.learnerId] ?? child.leaderboard?.displayName ?? '').trim();
+      const result = await setLeaderboardOptIn(user, child.learnerId, next, next ? displayName : undefined);
+      setNotice(next
+        ? `Your child is on the streak board as "${result.displayName}".`
+        : 'Your child is off the streak board.');
+      await loadChildren();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Could not change the streak board setting.');
     } finally {
       setBusy(false);
     }
@@ -369,6 +390,35 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
                 ) : (
                   <div className="guardian-consent-prompt"><strong>Progress details are off for this child.</strong><p>Turn on practice and progress details to see topics practised, recent activity and the weekly summary. You can switch this off again at any time.</p><LegalLinks lead="Read what turning this on means:" /></div>
                 )}
+
+                <div className="guardian-board">
+                  <div>
+                    <strong>Streak board</strong>
+                    <p>The board shows the days in a row your child has practised, next to a display name you choose. It never shows scores, marks, answers or contact details, and only children whose parent said yes appear on it.</p>
+                  </div>
+                  <label htmlFor={'board-name-' + child.learnerId}>Display name on the board</label>
+                  <input
+                    id={'board-name-' + child.learnerId}
+                    type="text"
+                    maxLength={DISPLAY_NAME_MAX}
+                    value={boardNames[child.learnerId] ?? child.leaderboard?.displayName ?? ''}
+                    onChange={(event) => setBoardNames((current) => ({ ...current, [child.learnerId]: event.target.value }))}
+                    placeholder="For example: Sunny S."
+                    disabled={busy || !child.consentActive}
+                  />
+                  <div className="guardian-board-actions">
+                    <button type="button" className="button-primary" onClick={() => void handleLeaderboard(child, true)} disabled={busy || !child.consentActive}>
+                      {child.leaderboard?.optedIn ? 'Save display name' : 'Show on the streak board'}
+                    </button>
+                    {child.leaderboard?.optedIn ? (
+                      <button type="button" className="button-secondary" onClick={() => void handleLeaderboard(child, false)} disabled={busy}>
+                        Take off the board
+                      </button>
+                    ) : null}
+                  </div>
+                  {!child.consentActive ? <p className="guardian-board-note">Turn on practice consent first, then you can add your child to the board.</p> : null}
+                  {child.consentActive && child.leaderboard?.optedIn ? <p className="guardian-board-note">On the board as “{child.leaderboard.displayName}”.</p> : null}
+                </div>
 
                 <div className="guardian-child-actions">
                   {hasAnalyticsConsent(child) ? (

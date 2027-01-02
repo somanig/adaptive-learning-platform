@@ -169,6 +169,17 @@ function fakeServer(startingBalance = 100) {
       state.balance += 5;
       return json({ happiness: 90, mood: 'Very happy', awarded: 5, balance: state.balance, message: 'Lumie is happier.', usedItem: null });
     }
+    if (url.endsWith('/api/world/leaderboard')) {
+      return json({
+        you: { optedIn: true, displayName: 'Synthetic Learner', streakDays: 2, rank: 1, onBoard: true },
+        rows: [
+          { rank: 1, displayName: 'Synthetic Learner', streakDays: 2, isYou: true },
+          { rank: 2, displayName: 'Synthetic Classmate', streakDays: 1, isYou: false },
+        ],
+        participants: 2,
+        windowDays: 400,
+      });
+    }
     if (url.endsWith('/api/world/study-circle')) return json(study());
     if (url.endsWith('/api/world/study-circle/sessions')) {
       const session = {
@@ -395,12 +406,27 @@ describe('student areas read and write the one wallet', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   });
 
+describe('the streak board keeps the child own row and no private data', () => {
+  it('opens the board from the learning areas and marks the child own row', async () => {
+    const server = fakeServer(100);
+    vi.stubGlobal('fetch', server.handler);
+    renderShell();
+    await openArea('Streaks');
+    expect(await screen.findByRole('heading', { name: 'Streaks' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: '2 days in a row' })).toBeInTheDocument();
+    const table = await screen.findByRole('table');
+    expect(within(table).getByText(/Synthetic Learner/)).toBeInTheDocument();
+    expect(within(table).getByText('(you)')).toBeInTheDocument();
+    expect(table.textContent).not.toMatch(/synthetic-student-1/i);
+  });
+});
+
 describe('the student areas hold up to an automated accessibility scan', () => {
   it('reports no violations in chill corner, stories, the pet shop, the study circle or my class', async () => {
     const server = fakeServer(100);
     vi.stubGlobal('fetch', server.handler);
     renderShell();
-    for (const area of ['Chill corner', 'Stories', 'Pet shop', 'Study circle', 'My class', 'Levels & topics']) {
+    for (const area of ['Chill corner', 'Stories', 'Pet shop', 'Study circle', 'Streaks', 'My class', 'Levels & topics']) {
       await openArea(area);
       await expectNoViolations(area);
     }
