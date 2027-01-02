@@ -7,4 +7,7 @@ export * from './flags';
 export * from './monitoring';
 export * from './metrics';
 export * from './alerts';
+export * from './health';
+export * from './email';
+export * from './healthEmail';
 export * from './memory';

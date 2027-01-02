@@ -1,3 +1,45 @@
+## 2027-01-02 - OpenHands - TASK-069 alert thresholds and daily health email
+
+- What: the daily Worker cron now sends one plain-text health email to the owner. It covers the last 24 hours and alerts when server errors are 5% or more of requests, or when no correct practice answer was recorded. The message carries aggregate counts and fixed reasons only; no learner id, name, answer, score or progress is included.
+- Data: request and 5xx totals come from Cloudflare Workers Analytics for `CLOUDFLARE_WORKER_NAME` (default `medhora`); successful answers are counted from the live `practice_attempts` table. Sender, receiver, email relay and analytics values are secrets. Missing values skip the health tick and never stop retention.
+- Test path: `npm run health:test-email` sends a synthetic alert through the same transport after the four email secrets are set. No live send, deployment or production-data write was made from this room.
+- Files:
+
+| File | Change | Purpose | Lines now | Tests covering it |
+|---|---|---|---|---|
+| `api/shared/health.ts` | added | 24-hour health rule | 68 | `api/shared/tests/health.test.ts` |
+| `api/shared/email.ts` | added | email port | 18 | typecheck |
+| `api/shared/healthEmail.ts` | added | plain-text email builder | 55 | `api/shared/tests/healthEmail.test.ts` |
+| `api/shared/index.ts` | changed | export health and email helpers | 13 | typecheck |
+| `api/worker/healthEmail.ts` | added | daily job over metrics and sender | 34 | `api/worker/tests/healthEmail.test.ts` |
+| `api/worker/scheduledHealth.ts` | added | skip/send/fail scheduled runner | 46 | `api/worker/tests/scheduledHealth.test.ts` |
+| `api/worker/healthEmailJob.ts` | added | production job from secrets | 51 | `api/worker/tests/healthEmailJob.test.ts` |
+| `api/worker/cloudflareMetrics.ts` | added | Workers Analytics reader | 92 | `api/worker/tests/cloudflareMetrics.test.ts` |
+| `api/worker/answerMetrics.ts` | added | successful answer counter | 22 | `api/worker/tests/answerMetrics.test.ts` |
+| `api/worker/email.ts` | added | HTTP email transport | 50 | `api/worker/tests/email.test.ts` |
+| `api/worker/env.ts` | changed | health and analytics secrets | 24 | typecheck |
+| `api/worker/index.ts` | changed | run health email on the daily cron | 49 | worker tests |
+| `api/worker/wrangler.jsonc` | changed | cron and secret notes | — | `npm run build:worker` |
+| `scripts/sendHealthTestEmail.ts` | added | synthetic alert sender | 30 | `npm run health:test-email` (owner, with secrets) |
+| `package.json` | changed | add test-email script | — | script run |
+| `api/worker/tests/healthEmail.test.ts` | added | job reads, evaluates and sends | 66 | this file |
+| `api/worker/tests/scheduledHealth.test.ts` | added | skip, sent and failed ticks | 61 | this file |
+| `api/worker/tests/healthEmailJob.test.ts` | added | factory fails closed on missing secrets | 26 | this file |
+| `api/worker/tests/cloudflareMetrics.test.ts` | added | parse, window, provider errors | 82 | this file |
+| `api/worker/tests/answerMetrics.test.ts` | added | live table query, datetime window and invalid counts | 81 | this file |
+| `api/worker/tests/email.test.ts` | added | message shape, HTTPS guard and provider failure | 55 | this file |
+| `api/shared/tests/health.test.ts` | added | thresholds and invalid counts | 47 | this file |
+| `api/shared/tests/healthEmail.test.ts` | added | subject, body and address guards | 35 | this file |
+| `docs/MONITORING.md` | changed | conditions, secrets and test command | 110 | documentation review |
+| `api/shared/README.md`, `api/worker/README.md`, `api/worker/REPORT.md` | changed | health and email notes | — | documentation review |
+| `docs/AGENT_STATE.md` | changed | records the active TASK-069 branch | 45 | documentation review |
+| `docs/tasks/ASSIGNMENTS.md` | changed | records the active TASK-069 branch | 103 | documentation review |
+| `.env.example` | changed | empty placeholders for the owner test email | 63 | documentation review |
+
+- Checks: `npm run test:shared` 57 pass, `npm run test:worker` 159 pass, `npx tsc --noEmit` exit 0. Full verification and CI gate follow on the pull request.
+- Rule exceptions: none. All new files are under 500 lines. No new package (D3 not used), no migration, no live send, no deployment.
+
+
 ## 2027-01-02 - Integrator - PR #361 and PR #362
 
 - What: merged eight task branches via PR #361 (squash f240b154): TASK-057 starting check, TASK-054 worked examples, TASK-058 adaptive next question with saved reason, TASK-060 daily task and Singapore-time streak and badges, TASK-020 tutor module, TASK-106 animated tutorials and video library, TASK-067 backup restore drill, TASK-052 reviewer helper flags and queue order. Merged TASK-115 to 118 student world via PR #362 (squash 81f392f2): one points wallet and ledger, Chill corner, Stories, Pet shop and Study circle, plus the teacher study circle panel. Old PRs #313, #314, #317, #328, #339, #343, #345 and #349 closed as merged via #361; #319 closed earlier. No task PR is open now.

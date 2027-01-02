@@ -8,7 +8,8 @@ Last updated: 2 January 2027.
 
 - Merged on 2 January 2027 via PR #361: TASK-057, 054, 058, 060, 020, 106, 067 and 052.
 - Merged on 2 January 2027 via PR #362: TASK-115, 116, 117 and 118 (student world on one points wallet).
-- Old PRs #313, #314, #317, #328, #339, #343, #345 and #349 are closed as merged via #361; #319 closed earlier. No task PR is open now.
+- Old PRs #313, #314, #317, #328, #339, #343, #345 and #349 are closed as merged via #361; #319 closed earlier. Draft PR #367 for TASK-069 is open.
+- OpenHands TASK-069 daily health email: implementation and tests are on `agent/openhands/task-069-health-email` as draft PR #367. The real test alert waits for the owner's email and analytics secrets.
 - Still open: TASK-043 (retire the pilot Worker and prototype folders, now unblocked), TASK-066 (make the repo private; the repo is still public), and the pilot-lead tasks TASK-038 (accessibility), TASK-039 (end-to-end tests) and TASK-050 (tutor consent).
 - Freebuff: next is TASK-043 (retire the pilot Worker and prototype folders). Its prerequisites, TASK-032, TASK-034 and TASK-035, are merged, so it is ready to start.
 - OpenHands, assigned 2 January 2027, one task at a time, each on its own branch from latest main: TASK-056 step feedback and one small hint, TASK-062 parent monthly progress summary, TASK-069 alert thresholds and daily health email, TASK-063 privacy notice and terms of use update. All prerequisites are merged.

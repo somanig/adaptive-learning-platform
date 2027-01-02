@@ -58,7 +58,7 @@ Note: TASK-040 rate limits is done, merged (#311).
 24. TASK-033 parent and guardian screens: moved from the pilot lead list, assigned 2 January, branch `agent/openhands/task-033-guardian-portal` from latest main. Needs TASK-029 on main. TASK-029 is draft PR #335, so start when TASK-029 is merged.
 25. TASK-056 step feedback and one small hint: assigned 2 January 2027. Needs TASK-020 and TASK-032, both merged. Start on a new branch from latest main.
 26. TASK-062 parent monthly progress summary: assigned 2 January 2027. Needs TASK-030 and TASK-033, both merged.
-27. TASK-069 alert thresholds and daily health email: assigned 2 January 2027. Needs TASK-047, merged.
+27. TASK-069 alert thresholds and daily health email: running now on branch `agent/openhands/task-069-health-email`, draft PR #367. Needs TASK-047, merged. The test alert waits for owner email and analytics secrets.
 28. TASK-063 privacy notice and terms of use: assigned 2 January 2027. Needs TASK-033, merged. Update the pages to the retention periods in `docs/RETENTION_POLICY.md`.
 
 ## second coder

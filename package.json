@@ -50,7 +50,8 @@
     "test:learning-wire": "tsx --test api/learning/service/tests/*.test.ts",
     "test:admin": "tsx --test api/admin/tests/*.test.ts",
     "test:backup": "tsx --test api/backup/tests/*.test.ts scripts/tests/*.test.ts",
-    "test:retention": "tsx --test api/guardian/tests/retention*.test.ts api/adapters/turso/tests/retention.test.ts api/worker/tests/scheduledRetention.test.ts"
+    "test:retention": "tsx --test api/guardian/tests/retention*.test.ts api/adapters/turso/tests/retention.test.ts api/worker/tests/scheduledRetention.test.ts",
+    "health:test-email": "tsx scripts/sendHealthTestEmail.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
