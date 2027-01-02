@@ -70,7 +70,11 @@ screens do not offer what it cannot pay for; a seeded focus block finishes for t
 points once, the same session completed twice pays nothing, and a class circle is
 joined with the teacher's code and cheered with a ready-made message; the points
 pill, the wallet panel and all four areas show the same balance, and every area
-that earned or spent appears in the one ledger under its own source name.
+that earned or spent appears in the one ledger under its own source name. The
+areas also hand things to each other: the treat a finished story left in the bag is
+fed to the pet for the first care reward of the day. A learner whose guardian has
+not consented can read the wallet but is refused every earn and spend with
+`CONSENT_REQUIRED`, and the balance does not move.
 
 ## Running it
 

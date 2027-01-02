@@ -8,6 +8,7 @@ import { apiHeaders, installSyntheticSignIn } from './medhoraAuth.mjs';
 // Each test owns its learner, so the results do not depend on the order.
 const LEARNER = { uid: 'e2e-student', displayName: 'Sample Learner' };
 const QUIET = { uid: 'e2e-quiet', displayName: 'Sample Quiet' };
+const CHILD = { uid: 'e2e-child', displayName: 'Sample Child' };
 const SHOPPER = { uid: 'e2e-shopper', displayName: 'Sample Shopper' };
 const JOIN_CODE = 'E2E123';
 
@@ -190,6 +191,53 @@ test.describe('pet shop', () => {
     const after = await wallet(request, QUIET.uid);
     expect(after.balance).toBe(0);
     expect(after.lifetimeSpent).toBe(0);
+  });
+});
+
+test.describe('the areas hand things to each other', () => {
+  test('the treat a story earned can be fed to the pet', async ({ page, request }) => {
+    const before = await wallet(request);
+    await installSyntheticSignIn(page, LEARNER);
+    await page.goto('/practice');
+    await openArea(page, 'Pet shop');
+
+    // The treat is in the bag from the chapter finished above, and it is free.
+    await expect(page.locator('.w-shop-list')).toContainText('Story treat');
+    await expect(page.locator('.w-shop-list')).toContainText('1 from stories');
+
+    await page.getByRole('button', { name: 'Adopt for free' }).click();
+    await expect(page.getByRole('heading', { name: 'Lumie the fox' })).toBeVisible();
+    await page.getByRole('button', { name: /Give a snack/ }).click();
+
+    // Feeding uses the treat and pays the first care reward of the day.
+    await expect(page.locator('.w-care-log')).toContainText('Give a snack');
+    const fed = await wallet(request);
+    expect(fed.balance).toBe(before.balance + 5);
+    expect(fed.lifetimeSpent).toBe(before.lifetimeSpent);
+  });
+
+  test('without guardian consent a learner can see the wallet but cannot earn or spend', async ({ request }) => {
+    // e2e-child is waiting for a guardian: no consent row exists yet.
+    const before = await wallet(request, CHILD.uid);
+    const read = await request.get('/api/world/wallet', { headers: apiHeaders(CHILD.uid) });
+    expect(read.status()).toBe(200);
+
+    const earn = await request.post('/api/world/chill/calm/slow-breaths/complete', {
+      headers: apiHeaders(CHILD.uid),
+      data: {},
+    });
+    expect(earn.status()).toBe(403);
+    expect((await earn.json()).code).toBe('CONSENT_REQUIRED');
+
+    const spend = await request.post('/api/world/pets/adopt', {
+      headers: apiHeaders(CHILD.uid),
+      data: { petId: 'lumie' },
+    });
+    expect(spend.status()).toBe(403);
+    expect((await spend.json()).code).toBe('CONSENT_REQUIRED');
+
+    const after = await wallet(request, CHILD.uid);
+    expect(after.balance).toBe(before.balance);
   });
 });
 
