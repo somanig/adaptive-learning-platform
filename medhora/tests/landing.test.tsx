@@ -25,6 +25,11 @@ describe('LandingPage', () => {
     expect(screen.getAllByText(/FREE PILOT/i).length).toBeGreaterThan(0);
   });
 
+  it('links the footer to the help page and the FAQ', () => {
+    render(<LandingPage />);
+    expect(screen.getByRole('link', { name: /help and faq/i })).toHaveAttribute('href', '/help');
+  });
+
   it('shows only true curriculum facts in the proof row and numbers band', () => {
     render(<LandingPage />);
     expect(screen.getAllByText(/288/).length).toBeGreaterThan(0);

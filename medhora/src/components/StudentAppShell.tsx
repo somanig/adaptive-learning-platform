@@ -14,6 +14,7 @@ import PetShop from './PetShop';
 import StudyCircle from './StudyCircle';
 import LeaderboardPanel from './LeaderboardPanel';
 import StudentClassPage from './StudentClassPage';
+import HelpContent from './HelpContent';
 import './StudentAppShell.css';
 import '../styles/world.css';
 
@@ -57,6 +58,7 @@ type Props = {
 const navigation = [
   ['Home', '⌂'], ['My class', '▣'], ['Levels & topics', '▦'], ['Practice', '✎'], ['Videos', '▶'],
   ['Chill corner', '☼'], ['Stories', '▤'], ['Pet shop', '♡'], ['Study circle', '◎'], ['Leaderboard', '★'],
+  ['Help', '?'],
 ] as const;
 
 function initials(name: string) {
@@ -362,6 +364,12 @@ export default function StudentAppShell(props: Props) {
           {view === 'Pet shop' && <PetShop {...worldProps} />}
           {view === 'Study circle' && <StudyCircle {...worldProps} />}
           {view === 'Leaderboard' && <LeaderboardPanel {...worldProps} />}
+          {view === 'Help' && (
+            <section aria-label="Help and questions">
+              <h1>Help and questions</h1>
+              <HelpContent workspace="student" />
+            </section>
+          )}
         </main>
       </div>
 

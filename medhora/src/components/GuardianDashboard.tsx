@@ -356,6 +356,7 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
             <p>See learning activity, celebrate progress and choose helpful next steps.</p>
           </div>
           <div className="guardian-heading-actions">
+            <a className="button-secondary" href="/help?workspace=parent">Help</a>
             <TextSizeControl />
             <button type="button" className="button-secondary" onClick={onSignOut}>Sign out</button>
           </div>

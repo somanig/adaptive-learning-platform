@@ -198,7 +198,7 @@ export default function AdminPage() {
 
   return <div className="admin-shell">
     <SkipLink target="admin-main" />
-    <header className="admin-header"><a href="/" className="admin-brand">MEDHORA <span>ADMIN</span></a><div><a className="admin-text-button" href="/admin/accounts">Accounts</a><a className="admin-text-button" href="/admin/audit">Audit</a><a className="admin-text-button" href="/admin/donations">Donations</a><a className="admin-text-button" href="/reviewer">Content review</a><a className="admin-text-button" href="/?view=parent">Parent view</a><span>{accountFirstName(user)}</span><button className="admin-text-button" onClick={signOut}>Sign out</button></div></header>
+    <header className="admin-header"><a href="/" className="admin-brand">MEDHORA <span>ADMIN</span></a><div><a className="admin-text-button" href="/help?workspace=admin">Help</a><a className="admin-text-button" href="/admin/accounts">Accounts</a><a className="admin-text-button" href="/admin/audit">Audit</a><a className="admin-text-button" href="/admin/donations">Donations</a><a className="admin-text-button" href="/reviewer">Content review</a><a className="admin-text-button" href="/?view=parent">Parent view</a><span>{accountFirstName(user)}</span><button className="admin-text-button" onClick={signOut}>Sign out</button></div></header>
     <main id="admin-main" tabIndex={-1}>
     <div className="admin-heading"><div><p className="eyebrow">PLATFORM OVERVIEW</p><h1>Administrator dashboard</h1><p>Live counts from the shared learning database. This workspace is read-only except for student level and pathway.</p></div></div>
     {error && <p className="admin-error" role="alert">{error}</p>}

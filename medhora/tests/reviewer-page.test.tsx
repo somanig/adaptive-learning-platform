@@ -75,6 +75,11 @@ describe('MEDHORA reviewer workspace screen', () => {
     });
   });
 
+  it('links the reviewer to the help page for their workspace', async () => {
+    render(<ReviewerPage />);
+    expect(await screen.findByRole('link', { name: 'Help' })).toHaveAttribute('href', '/help?workspace=reviewer');
+  });
+
   it('shows the gate list, per-question pass/fail and reviewer queue', async () => {
     render(<ReviewerPage />);
     expect(await screen.findByRole('heading', { name: 'Review and release workspace' })).toBeInTheDocument();

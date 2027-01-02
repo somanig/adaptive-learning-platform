@@ -31,6 +31,7 @@ import { handlePracticeResumeRoute } from './resume';
 import { handleStartingCheckRoute } from './startingCheckRoute';
 import { readDonationConfig, handleDonationAdminRoute, handleDonationRoute, isDonationPath } from './donationRoutes';
 import { handlePracticeAnswer } from './practiceAnswer';
+import { handleHelpRoute } from './helpRoute';
 import { handleReviewDoubtRoute, handleStudentDoubtRequest } from './doubts';
 import { weeklyUsageReport } from './usage';
 import { buildLeaderboard, setGuardianShare, setNickname } from './leaderboard';
@@ -535,6 +536,9 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         return jsonResponse(firebase ? { configured: true, firebase } : { configured: false });
       }
       if (url.pathname === '/api/subjects') return jsonResponse({ subjects: [] });
+
+      const helpResponse = handleHelpRoute(request, url, env);
+      if (helpResponse) return helpResponse;
 
       const isProfile = url.pathname === '/api/me/profile' && (request.method === 'GET' || request.method === 'PUT');
       if (isProfile) {
