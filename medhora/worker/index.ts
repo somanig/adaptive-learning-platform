@@ -23,8 +23,9 @@ import {
 import { computeDailyStreak } from './pointsStreak';
 import { ensureWallet } from './points';
 import { handleWorldRoute } from './world';
-import { canTeach } from './access';
+import { canTeach, isStudent } from './access';
 import { handleClassRoute } from './classes';
+import { claimRosterEntry, importClassList, readRoster } from './classImport';
 import { getStudentProgress } from './progress';
 import { getStudentNextSteps } from './nextSteps';
 import { handlePracticeResumeRoute } from './resume';
@@ -1227,6 +1228,45 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
         try {
           return await handleClassRoute(db, uid, url, request) ?? jsonResponse({ error: 'Not found.' }, 404);
+        } finally {
+          db.close();
+        }
+      }
+
+      const isRoster = url.pathname === '/api/roster' || url.pathname.startsWith('/api/roster/');
+      if (isRoster) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          if (url.pathname === '/api/roster/claim') {
+            if (request.method !== 'POST') return jsonResponse({ error: 'Method not allowed.' }, 405);
+            if (!(await isStudent(db, uid))) return jsonResponse({ error: 'A student profile is required to join a class.' }, 403);
+            let body: Record<string, unknown>;
+            try { body = await request.json() as Record<string, unknown>; } catch { return jsonResponse({ error: 'Invalid JSON body.' }, 400); }
+            const claimed = await claimRosterEntry(db, uid, body.code);
+            return 'error' in claimed ? jsonResponse({ error: claimed.error }, 400) : jsonResponse(claimed);
+          }
+          if (!(await canTeach(db, uid))) return jsonResponse({ error: 'A teacher account is required.' }, 403);
+          if (url.pathname === '/api/roster' && request.method === 'GET') {
+            const classId = url.searchParams.get('classId') ?? '';
+            if (!classId) return jsonResponse({ error: 'Choose a class first.' }, 400);
+            const view = await readRoster(db, uid, classId);
+            return 'error' in view ? jsonResponse({ error: view.error }, 404) : jsonResponse(view);
+          }
+          if (url.pathname === '/api/roster/import') {
+            if (request.method !== 'POST') return jsonResponse({ error: 'Method not allowed.' }, 405);
+            let body: Record<string, unknown>;
+            try { body = await request.json() as Record<string, unknown>; } catch { return jsonResponse({ error: 'Invalid JSON body.' }, 400); }
+            const classId = typeof body.classId === 'string' ? body.classId : '';
+            const imported = await importClassList(db, uid, classId, body.csv);
+            if ('error' in imported) return jsonResponse({ error: imported.error }, 400);
+            const view = await readRoster(db, uid, classId);
+            return jsonResponse({ ...imported, view: 'error' in view ? null : view });
+          }
+          return jsonResponse({ error: 'Not found.' }, 404);
         } finally {
           db.close();
         }
