@@ -70,6 +70,16 @@ Note: TASK-040 rate limits is done, merged (#311).
 36. TASK-105 student-chosen study plan: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-058 and TASK-061, both merged. Own branch from latest main.
 37. TASK-119 streak leaderboard with display names and parent opt-in: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-060 and TASK-115, both merged. Own branch from latest main.
 38. TASK-078 email service and weekly parent summary: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-062, so start it when TASK-062 is merged. Own branch from latest main.
+39. TASK-085 pilot impact report: assigned to OpenHands 2 January 2027, parallel batch three. Starts when TASK-062 is merged. Own branch from latest main.
+40. TASK-089 parent-assigned homework: assigned to OpenHands 2 January 2027, parallel batch three. Starts when TASK-062 is merged. Own branch from latest main.
+41. TASK-091 referral program for parents: assigned to OpenHands 2 January 2027, parallel batch three. Starts when TASK-082 is merged. Own branch from latest main.
+42. TASK-092 student friends in class: assigned to OpenHands 2 January 2027, parallel batch three. Starts when TASK-094 is merged. Own branch from latest main.
+43. TASK-097 teacher-made pathways: assigned to OpenHands 2 January 2027, parallel batch three. Starts when TASK-094 is merged. Own branch from latest main.
+44. TASK-101 CSV import of a class list: assigned to OpenHands 2 January 2027, parallel batch three. Starts when TASK-094 is merged. Own branch from latest main.
+45. TASK-109 multi-language support: assigned to OpenHands 2 January 2027, parallel batch three. Starts when TASK-083 is merged. Own branch from latest main.
+46. TASK-120 monthly mystery gift: assigned to OpenHands 2 January 2027, parallel batch three. Starts when TASK-119 is merged. Own branch from latest main.
+47. TASK-087 test on real phones and tablets: assigned to OpenHands 2 January 2027, parallel batch three. Starts when TASK-086 is merged. Own branch from latest main.
+48. TASK-108 parent mobile app: assigned to OpenHands 2 January 2027, parallel batch three. Starts when TASK-062 and TASK-078 are merged. Own branch from latest main.
 
 ## second coder
 
@@ -87,7 +97,7 @@ Note: TASK-040 rate limits is done, merged (#311).
 12. TASK-064 child data policy and retention expiry: moved to OpenHands, merged (#325).
 13. TASK-058 adaptive next question with saved reason: done, merged 2 January 2027 via PR #361. Then TASK-072 read-aloud, text size and keyboard use (needs TASK-038).
 
-Tasks moved to OpenHands from the roadmap: TASK-059, TASK-077, TASK-081 and TASK-106 (assigned 2 January 2027). Tasks 029, 031 and 036 were assigned to OpenHands on 2 January 2027. Tasks 052, 067, 090 and 093 were assigned to OpenHands on 2 January 2027. TASK-034, TASK-020 and TASK-033 were assigned to OpenHands on 2 January 2027. TASK-056, TASK-062, TASK-069 and TASK-063 were assigned to OpenHands on 2 January 2027. Parallel batch two, also assigned to OpenHands on 2 January 2027: TASK-076, TASK-079, TASK-082, TASK-083, TASK-084, TASK-086, TASK-094, TASK-105, TASK-119 and TASK-078.
+Tasks moved to OpenHands from the roadmap: TASK-059, TASK-077, TASK-081 and TASK-106 (assigned 2 January 2027). Tasks 029, 031 and 036 were assigned to OpenHands on 2 January 2027. Tasks 052, 067, 090 and 093 were assigned to OpenHands on 2 January 2027. TASK-034, TASK-020 and TASK-033 were assigned to OpenHands on 2 January 2027. TASK-056, TASK-062, TASK-069 and TASK-063 were assigned to OpenHands on 2 January 2027. Parallel batch two, also assigned to OpenHands on 2 January 2027: TASK-076, TASK-079, TASK-082, TASK-083, TASK-084, TASK-086, TASK-094, TASK-105, TASK-119 and TASK-078. Parallel batch three, also assigned to OpenHands on 2 January 2027, each starting when its prerequisite merges: TASK-085, TASK-089, TASK-091, TASK-092, TASK-097, TASK-101, TASK-109, TASK-120, TASK-087 and TASK-108.
 
 ## pilot lead
 
@@ -110,4 +120,4 @@ TASK-065 incident and safeguarding runbook: merged.
 
 ## Still unassigned
 
-The later roadmap tasks that need a prerequisite which is still open (for example TASK-071, 072, 073, 074, 075, 087, 088, 089, 091, 092, 095 to 104, 107 to 114 and 120). Any later work decided by the owner.
+The later roadmap tasks that need a prerequisite which is still open with the pilot lead or not built yet (for example TASK-070, 071, 072, 073, 074, 075, 088, 095, 096, 098, 099, 100, 102, 103, 104, 107, 110, 111, 112, 113, 114 and 121). Any later work decided by the owner.
