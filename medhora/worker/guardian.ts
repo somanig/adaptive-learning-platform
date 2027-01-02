@@ -16,25 +16,35 @@ function jsonResponse(body: unknown, status = 200): Response {
 
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
+/** 8 characters from a 32-symbol alphabet, so a code cannot be guessed by search. */
+const LINK_CODE_LENGTH = 8;
+
+/** A pending link code stops working after this many days. */
+const LINK_CODE_WINDOW = '-7 days';
+
 function generateLinkCode(): string {
-  const bytes = new Uint8Array(6);
+  const bytes = new Uint8Array(LINK_CODE_LENGTH);
   crypto.getRandomValues(bytes);
   let code = '';
-  for (let i = 0; i < 6; i += 1) {
+  for (let i = 0; i < LINK_CODE_LENGTH; i += 1) {
     code += CODE_ALPHABET[bytes[i]! % CODE_ALPHABET.length]!;
   }
   return code;
 }
 
+/**
+ * A guardian is an enabled account whose stored role says so. The role comes from
+ * the server-side users row that an administrator approved, never from the profile
+ * persona a signed-in user can set for themselves.
+ */
 export async function isGuardianUser(db: Client, uid: string): Promise<boolean> {
-  const userRes = await db.execute({ sql: 'SELECT role FROM users WHERE uid = ?', args: [uid] });
-  const role = userRes.rows[0] ? String(userRes.rows[0].role) : '';
-  if (role === 'guardian' || role === 'parent') return true;
-  const profileRes = await db.execute({
-    sql: 'SELECT persona FROM medhora_profiles WHERE uid = ?',
+  const res = await db.execute({
+    sql: `SELECT 1 FROM users
+          WHERE uid = ? AND enabled = 1 AND role IN ('guardian', 'parent')
+          LIMIT 1`,
     args: [uid],
   });
-  return profileRes.rows[0] ? String(profileRes.rows[0].persona) === 'parent' : false;
+  return res.rows.length > 0;
 }
 
 export async function hasActiveConsent(db: Client, learnerUid: string): Promise<boolean> {
@@ -50,6 +60,14 @@ export async function hasActiveConsent(db: Client, learnerUid: string): Promise<
 }
 
 async function ensurePendingLinkCode(db: Client, learnerUid: string): Promise<string> {
+  // A code the child never used is cleared once its window has passed, so an old
+  // code cannot be typed in months later.
+  await db.execute({
+    sql: `UPDATE guardian_links SET link_code = NULL
+          WHERE learner_id = ? AND status = 'pending' AND link_code IS NOT NULL
+            AND created_at < datetime('now', ?)`,
+    args: [learnerUid, LINK_CODE_WINDOW],
+  });
   const existing = await db.execute({
     sql: `SELECT link_code FROM guardian_links
           WHERE learner_id = ? AND status = 'pending' AND link_code IS NOT NULL
@@ -100,8 +118,9 @@ async function handleLinkChild(db: Client, guardianUid: string, request: Request
   }
   const pending = await db.execute({
     sql: `SELECT id, learner_id FROM guardian_links
-          WHERE link_code = ? AND status = 'pending' LIMIT 1`,
-    args: [rawCode],
+          WHERE link_code = ? AND status = 'pending' AND created_at >= datetime('now', ?)
+          LIMIT 1`,
+    args: [rawCode, LINK_CODE_WINDOW],
   });
   const row = pending.rows[0];
   if (!row) {
@@ -244,6 +263,21 @@ async function handleExportData(db: Client, guardianUid: string, request: Reques
     sql: 'SELECT signed_in_at FROM learner_login_activity WHERE learner_id = ? ORDER BY signed_in_at DESC',
     args: [learnerId],
   });
+  // The copy must hold every kind of record the platform keeps about the child, not
+  // only the profile and the answers.
+  const masteryRes = await db.execute({
+    sql: `SELECT objective_id, state, evidence_count, last_seen, next_review_at, strength, progress_json
+          FROM mastery WHERE learner_id = ? ORDER BY objective_id`,
+    args: [learnerId],
+  });
+  const startingLevelsRes = await db.execute({
+    sql: 'SELECT curriculum_id, difficulty_band, practice_method, correct, source, created_at FROM starting_levels WHERE uid = ? ORDER BY curriculum_id',
+    args: [learnerId],
+  });
+  const pointsRes = await db.execute({
+    sql: 'SELECT balance, lifetime_earned, updated_at FROM points_wallet WHERE uid = ?',
+    args: [learnerId],
+  });
   await db.execute({
     sql: `UPDATE data_requests SET status = 'done', completed_at = datetime('now') WHERE id = ?`,
     args: [requestId],
@@ -257,8 +291,47 @@ async function handleExportData(db: Client, guardianUid: string, request: Reques
     links: linksRes.rows,
     consents: consentsRes.rows,
     loginHistory: loginHistoryRes.rows,
+    mastery: masteryRes.rows,
+    startingLevels: startingLevelsRes.rows,
+    points: pointsRes.rows[0] ?? null,
   });
 }
+
+/**
+ * Every table that can hold a row about one learner, in the order that keeps
+ * references valid: child rows first, the users row last.
+ */
+const LEARNER_DATA_TABLES: ReadonlyArray<{ table: string; column: string }> = [
+  { table: 'practice_attempts', column: 'uid' },
+  { table: 'practice_answer_tries', column: 'uid' },
+  { table: 'practice_questions', column: 'uid' },
+  { table: 'practice_picks', column: 'uid' },
+  { table: 'practice_resume', column: 'uid' },
+  { table: 'starting_levels', column: 'uid' },
+  { table: 'mastery', column: 'learner_id' },
+  { table: 'points_ledger', column: 'uid' },
+  { table: 'points_wallet', column: 'uid' },
+  { table: 'chill_sessions', column: 'uid' },
+  { table: 'chill_completions', column: 'uid' },
+  { table: 'story_progress', column: 'uid' },
+  { table: 'pet_care_log', column: 'uid' },
+  { table: 'pet_inventory', column: 'uid' },
+  { table: 'pet_ownership', column: 'uid' },
+  { table: 'study_sessions', column: 'uid' },
+  { table: 'study_circle_members', column: 'uid' },
+  { table: 'study_circle_cheers', column: 'from_uid' },
+  { table: 'study_circles', column: 'created_by' },
+  { table: 'class_members', column: 'uid' },
+  { table: 'learner_login_activity', column: 'learner_id' },
+  { table: 'medhora_profiles', column: 'uid' },
+  { table: 'student_profiles', column: 'uid' },
+  { table: 'account_profiles', column: 'uid' },
+  { table: 'consents', column: 'learner_id' },
+  { table: 'guardian_links', column: 'learner_id' },
+  { table: 'enrollment_requests', column: 'uid' },
+  { table: 'teacher_accounts', column: 'uid' },
+  { table: 'users', column: 'uid' },
+];
 
 async function handleDeleteData(db: Client, guardianUid: string, request: Request): Promise<Response> {
   let body: Record<string, unknown>;
@@ -279,18 +352,25 @@ async function handleDeleteData(db: Client, guardianUid: string, request: Reques
           VALUES (?, 'delete', ?, NULL, 'pending')`,
     args: [requestId, guardianUid],
   });
-  await db.execute({ sql: 'DELETE FROM practice_attempts WHERE uid = ?', args: [learnerId] });
-  await db.execute({ sql: 'DELETE FROM learner_login_activity WHERE learner_id = ?', args: [learnerId] });
-  await db.execute({ sql: 'DELETE FROM medhora_profiles WHERE uid = ?', args: [learnerId] });
-  await db.execute({ sql: 'DELETE FROM student_profiles WHERE uid = ?', args: [learnerId] });
-  await db.execute({ sql: 'DELETE FROM account_profiles WHERE uid = ?', args: [learnerId] });
-  await db.execute({ sql: 'DELETE FROM consents WHERE learner_id = ?', args: [learnerId] });
-  await db.execute({ sql: 'DELETE FROM guardian_links WHERE learner_id = ?', args: [learnerId] });
-  await db.execute({ sql: 'DELETE FROM users WHERE uid = ?', args: [learnerId] });
-  await db.execute({
-    sql: `UPDATE data_requests SET status = 'done', completed_at = datetime('now') WHERE id = ?`,
-    args: [requestId],
-  });
+  try {
+    // One transaction: either every store is cleared or nothing changes.
+    await db.batch([
+      ...LEARNER_DATA_TABLES.map(({ table, column }) => ({
+        sql: `DELETE FROM ${table} WHERE ${column} = ?`,
+        args: [learnerId],
+      })),
+      {
+        sql: `UPDATE data_requests SET status = 'done', completed_at = datetime('now') WHERE id = ?`,
+        args: [requestId],
+      },
+    ], 'write');
+  } catch {
+    await db.execute({
+      sql: `UPDATE data_requests SET status = 'failed', completed_at = datetime('now') WHERE id = ?`,
+      args: [requestId],
+    }).catch(() => undefined);
+    return jsonResponse({ error: 'The delete did not finish, so nothing was removed. Try again or contact the team.' }, 500);
+  }
   return jsonResponse({ requestId, status: 'done', deleted: true });
 }
 

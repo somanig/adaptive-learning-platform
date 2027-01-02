@@ -1,6 +1,6 @@
 import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { createClient, type Client } from '@libsql/client';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createWorker } from '../worker/index';
@@ -10,6 +10,7 @@ let activeTestDb: Client;
 vi.mock('../worker/db', () => ({
   getDb: () => ({
     execute: (...args: Parameters<Client['execute']>) => activeTestDb.execute(...args),
+    batch: (...args: Parameters<Client['batch']>) => activeTestDb.batch(...args),
     close: () => {},
   }),
   dbHealthy: async () => true,
@@ -24,16 +25,10 @@ function makeEnv(dbUrl: string): Env {
 }
 
 async function applyMigrations(db: Client) {
-  const files = [
-    '0001_users_and_profiles.sql',
-    '0002_subjects.sql',
-    '0003_curriculum.sql',
-    '0004_practice.sql',
-    '0005_medhora_profiles.sql',
-    '0006_guardian.sql',
-    '0007_practice_questions.sql',
-    '0008_learner_login_activity.sql',
-  ];
+  // Apply the whole ordered set so the test schema matches the live database.
+  const files = readdirSync(join(process.cwd(), 'migrations'))
+    .filter((file) => file.endsWith('.sql'))
+    .sort();
   for (const file of files) {
     const sql = readFileSync(join(process.cwd(), 'migrations', file), 'utf8');
     await db.executeMultiple(sql);
@@ -91,6 +86,51 @@ describe('guardian worker routes', () => {
       makeEnv(dbUrl),
     );
     expect(res.status).toBe(403);
+  });
+
+  it('ignores a self-chosen parent persona and keeps guardian routes to the stored role', async () => {
+    // A signed-in learner can change their own profile persona, so the persona must
+    // never be the thing that grants guardian access.
+    await db.execute({ sql: `UPDATE medhora_profiles SET persona = 'parent' WHERE uid = 'child-1'`, args: [] });
+    for (const [path, method] of [['/api/guardian/children', 'GET'], ['/api/guardian/consent', 'POST']] as const) {
+      const res = await worker.fetch(
+        new Request(`http://localhost${path}`, {
+          method,
+          headers: { Authorization: 'Bearer child-token', 'Content-Type': 'application/json' },
+          body: method === 'POST' ? JSON.stringify({ learnerId: 'child-1', scope: 'all', granted: true }) : undefined,
+        }),
+        makeEnv(dbUrl),
+      );
+      expect(res.status).toBe(403);
+    }
+    const consents = await db.execute({ sql: 'SELECT * FROM consents', args: [] });
+    expect(consents.rows).toHaveLength(0);
+  });
+
+  it('refuses a link code that is older than the window', async () => {
+    await db.execute({
+      sql: `INSERT INTO guardian_links (id, guardian_user_id, learner_id, link_code, status, created_at)
+            VALUES ('stale-link', NULL, 'child-1', 'OLDCODE2', 'pending', datetime('now', '-30 days'))`,
+      args: [],
+    });
+    const stale = await worker.fetch(
+      new Request('http://localhost/api/guardian/link', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer guardian-token', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: 'OLDCODE2' }),
+      }),
+      makeEnv(dbUrl),
+    );
+    expect(stale.status).toBe(404);
+
+    const statusRes = await worker.fetch(
+      new Request('http://localhost/api/me/consent-status', { headers: { Authorization: 'Bearer child-token' } }),
+      makeEnv(dbUrl),
+    );
+    const status = (await statusRes.json()) as { linkCode: string };
+    expect(status.linkCode).not.toBe('OLDCODE2');
+    const cleared = await db.execute({ sql: `SELECT link_code FROM guardian_links WHERE id = 'stale-link'`, args: [] });
+    expect(cleared.rows[0]?.link_code).toBeNull();
   });
 
 
@@ -208,7 +248,7 @@ describe('guardian worker routes', () => {
     expect(statusRes1.status).toBe(200);
     const status1 = (await statusRes1.json()) as { active: boolean; linkCode: string };
     expect(status1.active).toBe(false);
-    expect(status1.linkCode).toMatch(/^[A-Z0-9]{6}$/);
+    expect(status1.linkCode).toMatch(/^[A-Z0-9]{8}$/);
 
     // 2. Child is blocked from practice
     const practiceBlocked = await worker.fetch(
@@ -272,6 +312,36 @@ describe('guardian worker routes', () => {
     );
     expect(childProfile.status).toBe(200);
 
+    // Seed one row in each wider store so the export and the delete have to cover them.
+    await db.execute({
+      sql: `INSERT INTO mastery (learner_id, objective_id, state, evidence_count, last_seen, strength)
+            VALUES ('child-1', 'p4-1', 'learning', 2, datetime('now'), 0.4)`,
+      args: [],
+    });
+    await db.execute({ sql: `INSERT INTO points_wallet (uid, balance, lifetime_earned) VALUES ('child-1', 5, 5)`, args: [] });
+    await db.execute({
+      sql: `INSERT INTO points_ledger (id, uid, direction, amount, source, source_ref, description)
+            VALUES ('ledger-1', 'child-1', 'earn', 5, 'practice', 'attempt-1', 'Practice answer')`,
+      args: [],
+    });
+    await db.execute({
+      sql: `INSERT INTO starting_levels (uid, curriculum_id, difficulty_band, practice_method, correct)
+            VALUES ('child-1', 'p4-1', 'standard', 'independent', 1)`,
+      args: [],
+    });
+    await db.execute({
+      sql: `INSERT INTO practice_resume (uid, curriculum_id, method, attempt_id) VALUES ('child-1', 'p4-1', 'guided', 'attempt-1')`,
+      args: [],
+    });
+    await db.execute({
+      sql: `INSERT INTO study_sessions (id, uid, topic, goal_minutes, status) VALUES ('session-1', 'child-1', 'Fractions', 10, 'active')`,
+      args: [],
+    });
+    await db.execute({
+      sql: `INSERT INTO study_circles (id, name, join_code, created_by) VALUES ('circle-1', 'Friday group', 'JOIN1234', 'child-1')`,
+      args: [],
+    });
+
     // 7. Guardian exports child data
     const exportRes = await worker.fetch(
       new Request('http://localhost/api/guardian/export', {
@@ -282,10 +352,20 @@ describe('guardian worker routes', () => {
       env,
     );
     expect(exportRes.status).toBe(200);
-    const exportData = (await exportRes.json()) as { status: string; profile: { uid: string }; loginHistory: Array<{ signed_in_at: string }> };
+    const exportData = (await exportRes.json()) as {
+      status: string;
+      profile: { uid: string };
+      loginHistory: Array<{ signed_in_at: string }>;
+      mastery: Array<{ objective_id: string }>;
+      startingLevels: Array<{ curriculum_id: string }>;
+      points: { balance: number } | null;
+    };
     expect(exportData.status).toBe('done');
     expect(exportData.profile.uid).toBe('child-1');
     expect(exportData.loginHistory).toHaveLength(1);
+    expect(exportData.mastery).toHaveLength(1);
+    expect(exportData.startingLevels).toHaveLength(1);
+    expect(exportData.points?.balance).toBe(5);
 
     // 8. Guardian withdraws consent -> child blocked again, audit line kept
     const withdrawRes = await worker.fetch(
@@ -322,6 +402,23 @@ describe('guardian worker routes', () => {
     expect(remainingProfile.rows).toHaveLength(0);
     const remainingLoginHistory = await db.execute({ sql: `SELECT * FROM learner_login_activity WHERE learner_id = 'child-1'`, args: [] });
     expect(remainingLoginHistory.rows).toHaveLength(0);
+    for (const [table, column] of [
+      ['mastery', 'learner_id'],
+      ['points_wallet', 'uid'],
+      ['points_ledger', 'uid'],
+      ['starting_levels', 'uid'],
+      ['practice_resume', 'uid'],
+      ['study_sessions', 'uid'],
+      ['study_circles', 'created_by'],
+      ['practice_attempts', 'uid'],
+      ['practice_questions', 'uid'],
+      ['consents', 'learner_id'],
+      ['guardian_links', 'learner_id'],
+      ['users', 'uid'],
+    ] as const) {
+      const left = await db.execute({ sql: `SELECT 1 FROM ${table} WHERE ${column} = 'child-1'`, args: [] });
+      expect({ table, rows: left.rows.length }).toEqual({ table, rows: 0 });
+    }
 
     const auditRows = await db.execute({
       sql: `SELECT type, requested_by, learner_id, status FROM data_requests WHERE type = 'delete'`,

@@ -129,7 +129,7 @@ describe('GuardianDashboard', () => {
 
     await waitFor(() => expect(screen.getByText(/your family learning space starts here/i)).toBeTruthy());
 
-    fireEvent.change(screen.getByPlaceholderText(/enter 6-character child code/i), { target: { value: 'A3K9P2' } });
+    fireEvent.change(screen.getByPlaceholderText(/enter the child code/i), { target: { value: 'A3K9P2QR' } });
     fireEvent.click(screen.getByRole('button', { name: /link child/i }));
 
     await waitFor(() => expect(screen.getByText('Synthetic Child')).toBeTruthy());

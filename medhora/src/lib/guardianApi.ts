@@ -27,6 +27,9 @@ export type GuardianExportResult = {
   links: Record<string, unknown>[];
   consents: Record<string, unknown>[];
   loginHistory: Record<string, unknown>[];
+  mastery: Record<string, unknown>[];
+  startingLevels: Record<string, unknown>[];
+  points: Record<string, unknown> | null;
 };
 
 export function fetchConsentStatus(user: User): Promise<ConsentStatus> {
