@@ -15,3 +15,5 @@ export * from './retentionRun';
 export * from './retentionSafety';
 export * from './roles';
 export * from './validation';
+export * from './weeklyParentSummary';
+export * from './weeklyParentEmailSend';
