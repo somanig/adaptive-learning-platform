@@ -26,7 +26,7 @@ Every new module under `api/<name>/` follows the same shape. Copy it from a fini
 - No Firestore, Firebase, Gemini or network calls inside `api/`. No import from `src/`, `server/` or `cloudflare/`.
 
 ## Finished modules on main
-`api/shared/`, `api/practice/`, `api/identity/`, `api/guardian/`, `api/content/`, `api/curriculum/`, `api/learning/`, `api/admin/`, `api/backup/`, `api/generator/` and the Turso adapters in `api/adapters/`. Their migrations are merged and unrun. `api/worker/` holds the unified API Worker: health, public, identity, practice, guardian, content, learning and admin routes, with rate limits on every route. It is not deployed; the live app still runs `medhora/`.
+`api/shared/`, `api/practice/`, `api/identity/`, `api/guardian/`, `api/content/`, `api/curriculum/`, `api/learning/`, `api/admin/`, `api/backup/`, `api/generator/`, `api/tutor/` (off by default) and the Turso adapters in `api/adapters/`. Their migrations are merged and unrun. `api/worker/` holds the unified API Worker: health, public, identity, practice, guardian, content, learning and admin routes, with rate limits on every route. It is not deployed; the live app still runs `medhora/`.
 
 ## Checks
 - `npm install --legacy-peer-deps` if plain install hits peer conflicts.
