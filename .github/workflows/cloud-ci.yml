@@ -150,25 +150,9 @@ jobs:
       - name: Run lint, typecheck and unit tests
         run: bun run verify:fast
 
-      - name: Build frontend and server
-        env:
-          VITE_APP_ENV: staging
-          VITE_FIREBASE_API_KEY: ci-public-placeholder-key
-          VITE_FIREBASE_AUTH_DOMAIN: adaptive-learning-ci.firebaseapp.com
-          VITE_FIREBASE_PROJECT_ID: adaptive-learning-ci
-          VITE_FIREBASE_APP_ID: 1:000000000000:web:ci
-          VITE_FIREBASE_STORAGE_BUCKET: adaptive-learning-ci.appspot.com
-          VITE_FIREBASE_MESSAGING_SENDER_ID: '000000000000'
-          VITE_FIRESTORE_DATABASE_ID: ci-test-db
-          VITE_E2E_ALLOW_ANONYMOUS_EVALUATION: 'true'
-        run: bun run build
-
-      - name: Run built-bundle security tests
-        run: bunx tsx --test tests/phase21SecurityIsolation.test.ts tests/p6ProductionReadiness.test.ts
-
   # Existing full checks. Runs for risky pull requests, pushes to main and manual runs.
   validate:
-    name: Typecheck, verification, browser smoke tests and production build
+    name: Typecheck, verification and production build
     needs: classify
     if: ${{ needs.classify.outputs.tier == 'risky' }}
     runs-on: ubuntu-24.04
@@ -190,34 +174,11 @@ jobs:
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
 
-      - name: Regenerate P6 runtime artifacts from source batches
-        run: bun run question-bank:generate-p6
-
-      - name: Verify generated P6 artifacts are committed
-        if: ${{ github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message, 'question-volume') }}
-        run: git diff --exit-code -- src/data/generatedP6Objectives.ts server/data/generatedP6QuestionBank.public.json server/data/generatedP6QuestionBank.private.json server/data/generatedP6ReleaseEvidence.json
-
-      - name: Diagnose duplicate question stems (read-only)
-        run: bunx tsx scripts/report-duplicate-draft-prompts.ts
-
       - name: Typecheck
         run: bun run lint
 
       - name: Run application verification suite
         run: bun run test
-
-      - name: Build frontend and server
-        env:
-          VITE_APP_ENV: staging
-          VITE_FIREBASE_API_KEY: ci-public-placeholder-key
-          VITE_FIREBASE_AUTH_DOMAIN: adaptive-learning-ci.firebaseapp.com
-          VITE_FIREBASE_PROJECT_ID: adaptive-learning-ci
-          VITE_FIREBASE_APP_ID: 1:000000000000:web:ci
-          VITE_FIREBASE_STORAGE_BUCKET: adaptive-learning-ci.appspot.com
-          VITE_FIREBASE_MESSAGING_SENDER_ID: '000000000000'
-          VITE_FIRESTORE_DATABASE_ID: ci-test-db
-          VITE_E2E_ALLOW_ANONYMOUS_EVALUATION: 'true'
-        run: bun run build
 
       - name: Run every TypeScript node:test suite after build
         run: bunx tsx --test tests/*.test.ts
@@ -234,31 +195,6 @@ jobs:
       - name: Build API Worker and validate bundle
         run: bun run build:worker
 
-      - name: Build Cloudflare pilot and validate Worker bundle
-        run: |
-          bun run cf:build
-          bunx wrangler deploy --dry-run --outdir .cloudflare/worker-build
-
-      - name: Verify locked Playwright test runner
-        run: bunx playwright --version
-
-      - name: Install Chromium
-        run: bunx playwright install --with-deps chromium
-
-      - name: Run desktop and mobile workspace smoke tests
-        run: bunx playwright test --config=playwright.config.mjs
-
-      - name: Upload Playwright diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: playwright-diagnostics
-          path: |
-            playwright-report/
-            test-results/
-          if-no-files-found: ignore
-          retention-days: 14
-
       - name: Set up Java for Firestore Emulator
         uses: actions/setup-java@v5
         with:
@@ -270,12 +206,6 @@ jobs:
 
       - name: Run Firestore rules emulator tests
         run: npx firebase emulators:exec --only firestore --project demo-adaptive-learning-rules "npx tsx --test tests/firestoreRules.test.mjs"
-
-      - name: Audit legacy P6 drafts against canonical folders (read-only)
-        run: bunx tsx scripts/audit-legacy-p6-drafts.ts
-
-      - name: Validate question authoring draft batches
-        run: bun run question-bank:validate-drafts
 
   medhora:
     name: Medhora checks

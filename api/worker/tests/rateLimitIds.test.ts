@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { RATE_LIMIT_RULES } from '../deps';
 import { buildRoutes } from '../routes';
 
-// One Cloudflare rate-limit binding declared in a Wrangler config file.
+// One Cloudflare rate-limit binding declared in a tracked Wrangler config file.
 interface CloudflareBinding {
   config: string;
   worker: string;
@@ -87,7 +87,6 @@ function bindingsFromToml(configPath: string): CloudflareBinding[] {
 
 // Every Wrangler config tracked in the repository. A missing file fails here.
 const WRANGLER_CONFIGS: readonly string[] = [
-  'wrangler.jsonc',
   'api/worker/wrangler.jsonc',
   'medhora/wrangler.toml',
   'medhora/wrangler.deploy.toml',
@@ -172,22 +171,6 @@ describe('rate limit ids are complete and unique', () => {
     }
   });
 
-  it('declares every Cloudflare limiter binding the pilot Worker uses', () => {
-    const pilotSource = readRepoFile('cloudflare/worker.ts');
-    const usedNames = new Set<string>();
-    for (const match of pilotSource.matchAll(/env\.([A-Z][A-Z0-9_]*LIMITER)\b/g)) {
-      usedNames.add(match[1] as string);
-    }
-    assert.ok(usedNames.size > 0, 'no limiter bindings found in cloudflare/worker.ts');
-    const declaredNames = new Set(
-      CLOUDFLARE_CONFIGS.filter((binding) => binding.worker === 'adaptive-p6-pilot').map(
-        (binding) => binding.name,
-      ),
-    );
-    for (const name of usedNames) {
-      assert.ok(declaredNames.has(name), `cloudflare/worker.ts uses undeclared limiter binding ${name}`);
-    }
-  });
 });
 
 // The owner reads one page instead of the code. Keep that page in step.

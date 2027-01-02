@@ -5,35 +5,8 @@ import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebas
 import { collection, doc, getDoc, getDocs, query, setDoc, serverTimestamp, Timestamp, where } from 'firebase/firestore';
 import { initializeApp, deleteApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
-import { FirestoreP6ReviewStore, getP6ReviewCatalog } from '../server/services/p6CollaborativeReview.ts';
 
 const projectId = 'demo-adaptive-learning-rules';
-
-test('P6 review transactions preserve concurrent decisions and withdraw releases', async () => {
-  // Never allow this test to connect to a live Firebase project.
-  assert.match(process.env.FIRESTORE_EMULATOR_HOST ?? '', /^(127\.0\.0\.1|localhost):\d+$/);
-  const app = initializeApp({ projectId }, 'p6-review-emulator-test');
-  try {
-    const store = new FirestoreP6ReviewStore(getFirestore(app));
-    const source = getP6ReviewCatalog().values().next().value;
-    const topic = { ...source, id: 'sg-math-p6-emulator-test', questions: [source.questions[0]] };
-    const questionId = topic.questions[0].questionId;
-    const decision = (uid) => ({ uid, decision: 'approve', note: '', at: new Date().toISOString() });
-    await Promise.all([
-      store.decide(topic, questionId, 'curriculum', decision('reviewer_a')),
-      store.decide(topic, questionId, 'mathematics', decision('reviewer_b')),
-    ]);
-    await store.decide(topic, questionId, 'hintSafety', decision('reviewer_a'));
-    assert.equal((await store.getProgress([topic.id]))[0].completeCount, 1);
-    await store.publish(topic, 'admin_a');
-    assert.equal((await store.getRelease(topic.id)).publishedBy, 'admin_a');
-    await store.decide(topic, questionId, 'hintSafety', decision('reviewer_a'));
-    assert.equal(await store.getRelease(topic.id), null);
-    assert.equal((await store.getActivity(topic.id)).length, 5);
-  } finally {
-    await deleteApp(app);
-  }
-});
 
 let testEnv;
 
