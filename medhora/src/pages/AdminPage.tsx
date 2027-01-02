@@ -3,6 +3,7 @@ import { onAuthStateChanged, type User } from 'firebase/auth';
 import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/firebase';
 import { medhoraRequest, type AdminOverview, type AdminStudent, type StudentSummary } from '../lib/api';
 import { accountFirstName } from '../lib/useAdminRedirect';
+import AdminUsagePanel from '../components/AdminUsagePanel';
 import SkipLink from '../components/SkipLink';
 
 type StudentDetail = StudentSummary & { student: Pick<AdminStudent, 'uid' | 'displayName' | 'level' | 'pathway'> };
@@ -209,6 +210,7 @@ export default function AdminPage() {
       <article><span>Active days (7d)</span><strong>{overview.activeDaysLast7}</strong></article>
       <article><span>Objectives practised</span><strong>{overview.objectivesPractised} / {overview.curriculumObjectives}</strong></article>
     </section>}
+    <AdminUsagePanel user={user} />
     <section className="admin-panel" style={{ maxWidth: 1240, margin: '0 auto 22px' }}>
       <div className="admin-panel-heading"><div><p className="eyebrow">ACCOUNT APPROVALS</p><h2>Enrollment requests</h2></div><span>{enrollments.length}</span></div>
       {enrollmentMessage && <p role="status">{enrollmentMessage}</p>}
