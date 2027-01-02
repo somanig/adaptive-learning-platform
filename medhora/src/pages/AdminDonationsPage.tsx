@@ -70,9 +70,9 @@ export default function AdminDonationsPage() {
     getFirebaseAuth().then((auth) => {
       if (!active) return;
       unsubscribe = onAuthStateChanged(auth, (next) => { setUser(next); setAuthReady(true); });
-    }).catch((cause: unknown) => {
+    }).catch(() => {
       if (active) {
-        setError(cause instanceof Error ? cause.message : 'Sign-in is unavailable.');
+        setError('Sign-in is not available right now. Reload the page to try again.');
         setAuthReady(true);
       }
     });
@@ -101,12 +101,12 @@ export default function AdminDonationsPage() {
 
   async function signIn() {
     try { const auth = await getFirebaseAuth(); await signInWithGoogle(auth); }
-    catch (cause) { setError(cause instanceof Error ? cause.message : 'Google sign-in failed.'); }
+    catch { setError('Google sign-in did not finish. Please try again.'); }
   }
 
   async function signOut() {
     try { const auth = await getFirebaseAuth(); await signOutMedhora(auth); }
-    catch (cause) { setError(cause instanceof Error ? cause.message : 'Sign-out failed.'); }
+    catch { setError('Sign-out did not finish. Please try again.'); }
   }
 
   async function confirmAction() {
