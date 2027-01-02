@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useDialogFocus } from '../lib/dialogFocus';
+import ReadAloudButton from './ReadAloudButton';
 import {
   completeChapter, fetchStories, friendlyError, saveReadingPosition, unlockChapter, WorldRequestError,
   type StoriesPayload, type StoryChapterState, type WorldProps,
@@ -10,6 +12,8 @@ export default function StoryLibrary({ user, wallet, onWalletChange, onToast, on
   const [error, setError] = useState('');
   const [busy, setBusy] = useState('');
   const [openChapter, setOpenChapter] = useState<StoryChapterState | null>(null);
+  const closeChapter = useCallback(() => setOpenChapter(null), []);
+  const chapterDialog = useDialogFocus(Boolean(openChapter), closeChapter);
   const [part, setPart] = useState(0);
   const [finishMessage, setFinishMessage] = useState('');
 
@@ -153,16 +157,17 @@ export default function StoryLibrary({ user, wallet, onWalletChange, onToast, on
         <div
           className="w-modal-backdrop"
           role="presentation"
-          onMouseDown={(event) => { if (event.target === event.currentTarget) setOpenChapter(null); }}
+          onMouseDown={(event) => { if (event.target === event.currentTarget) closeChapter(); }}
         >
-          <section className="w-modal" role="dialog" aria-modal="true" aria-labelledby="w-story-title">
+          <section className="w-modal" role="dialog" aria-modal="true" aria-labelledby="w-story-title" ref={chapterDialog} tabIndex={-1}>
             <div className="w-modal-heading">
               <div>
                 <p className="mh-eyebrow">CHAPTER {openChapter.chapter}</p>
                 <h2 id="w-story-title">{openChapter.title}</h2>
               </div>
-              <button aria-label="Close chapter" onClick={() => setOpenChapter(null)}>×</button>
+              <button aria-label="Close chapter" onClick={closeChapter}>×</button>
             </div>
+            <ReadAloudButton text={openChapter.paragraphs[part] ?? openChapter.paragraphs[0] ?? ''} label="Read this part aloud" />
             <div className="w-story-text">
               {openChapter.paragraphs.slice(0, part + 1).map((paragraph, index) => (
                 <p key={index} className={index === part ? 'is-current' : ''}>{paragraph}</p>
@@ -177,7 +182,7 @@ export default function StoryLibrary({ user, wallet, onWalletChange, onToast, on
                   {busy === openChapter.id ? 'Finishing…' : 'Finish chapter'}
                 </button>
               )}
-              <button className="w-button-ghost" onClick={() => setOpenChapter(null)}>Close chapter</button>
+              <button className="w-button-ghost" onClick={closeChapter}>Close chapter</button>
             </div>
             {atLastPart && openChapter.completed && (
               <p className="w-story-note">A story treat is waiting in your pet bag.</p>

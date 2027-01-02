@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/firebase';
 import { medhoraRequest, type NextSteps } from '../lib/api';
+import ReadAloudButton from '../components/ReadAloudButton';
 import '../styles/next-steps.css';
 
 const actionLabels: Record<string, string> = {
@@ -81,6 +82,7 @@ export default function NextStepsPage() {
           <p className="next-steps-eyebrow">YOUR NEXT STEPS</p>
           <h1>What to do next</h1>
           <p>A few small things to try today. Pick one and start when you are ready.</p>
+          <ReadAloudButton text="What to do next. A few small things to try today. Pick one and start when you are ready." />
         </div>
 
         {!authReady && <p role="status">Checking your sign-in…</p>}

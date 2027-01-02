@@ -380,6 +380,21 @@ describe('student areas read and write the one wallet', () => {
   });
 });
 
+  it('opens a story chapter as a keyboard dialog and closes it with Escape', async () => {
+    const server = fakeServer(100);
+    vi.stubGlobal('fetch', server.handler);
+    renderShell();
+    await openArea('Stories');
+    expect(await screen.findByRole('heading', { name: 'Stories' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getAllByRole('button', { name: /read chapter|continue chapter/i })[0]!);
+    const reader = await screen.findByRole('dialog');
+    expect(reader.contains(document.activeElement)).toBe(true);
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  });
+
 describe('the student areas hold up to an automated accessibility scan', () => {
   it('reports no violations in chill corner, stories, the pet shop, the study circle or my class', async () => {
     const server = fakeServer(100);

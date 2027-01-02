@@ -12,6 +12,7 @@ import {
   type LinkedChild,
 } from '../lib/guardianApi';
 import ChildPickReasons from './ChildPickReasons';
+import TextSizeControl from './TextSizeControl';
 import LegalLinks from './LegalLinks';
 
 type Props = {
@@ -319,7 +320,10 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
             <h1>Parent Dashboard</h1>
             <p>See learning activity, celebrate progress and choose helpful next steps.</p>
           </div>
-          <button type="button" className="button-secondary" onClick={onSignOut}>Sign out</button>
+          <div className="guardian-heading-actions">
+            <TextSizeControl />
+            <button type="button" className="button-secondary" onClick={onSignOut}>Sign out</button>
+          </div>
         </header>
 
         {error ? <p className="admin-error" role="alert">{error}</p> : null}
