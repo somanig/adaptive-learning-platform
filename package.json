@@ -29,6 +29,7 @@
     "question-bank:validate-p1-drafts": "tsx scripts/validate-question-bank-drafts.ts --scope=p1",
     "question-bank:fix-p1-grammar": "tsx scripts/fix-p1-duplicate-repair-grammar.ts",
     "question-bank:review-p6": "tsx scripts/report-p6-content-review.ts",
+    "question-bank:release-readiness": "tsx scripts/report-p6-release-readiness.ts",
     "question-bank:draft-remaining-p6": "tsx scripts/draft-remaining-p6-topics.ts",
     "cf:build": "vite build --config cloudflare/vite.config.ts",
     "cf:seed:generate": "tsx scripts/generate-cloudflare-p6-seed.ts",

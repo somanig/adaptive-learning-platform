@@ -25,21 +25,48 @@ function canonical(value: unknown): string {
   return JSON.stringify(value);
 }
 
-export function readP6SourceDigests(root = join(process.cwd(), 'content', 'drafts', 'question-bank')): Record<string, string> {
-  function files(directory: string): string[] {
-    return readdirSync(directory).flatMap((name) => {
-      const path = join(directory, name);
-      return statSync(path).isDirectory() ? files(path) : path.endsWith('.json') ? [path] : [];
+export interface P6SourceBatch {
+  microTopicId: string;
+  level: number;
+  questionCount: number;
+  data: unknown;
+}
+
+function draftFiles(directory: string): string[] {
+  return readdirSync(directory).flatMap((name) => {
+    const path = join(directory, name);
+    return statSync(path).isDirectory() ? draftFiles(path) : path.endsWith('.json') ? [path] : [];
+  });
+}
+
+// Every tracked P6 draft batch. The microtopic id is normalised so a legacy
+// folder name and its catalog id group together.
+export function readP6SourceBatches(
+  root = join(process.cwd(), 'content', 'drafts', 'question-bank'),
+): P6SourceBatch[] {
+  return draftFiles(root)
+    .filter((path) => isP6QuestionBankSourcePath(relative(root, path)))
+    .map((path) => {
+      const batch = JSON.parse(readFileSync(path, 'utf8')) as {
+        target: { microTopicId: string; internalDifficultyLevel: number };
+        questions?: unknown[];
+      };
+      const raw = batch.target.microTopicId;
+      return {
+        microTopicId: raw.startsWith('sg-math-') ? raw : 'sg-math-' + raw,
+        level: batch.target.internalDifficultyLevel,
+        questionCount: batch.questions?.length ?? 0,
+        data: batch,
+      };
     });
-  }
-  const batches = new Map<string, Array<{ level: number; data: unknown }>>();
-  for (const file of files(root).filter((path) => isP6QuestionBankSourcePath(relative(root, path)))) {
-    const batch = JSON.parse(readFileSync(file, 'utf8')) as { target: { microTopicId: string; internalDifficultyLevel: number } };
-    const raw = batch.target.microTopicId;
-    const id = raw.startsWith('sg-math-') ? raw : 'sg-math-' + raw;
-    const group = batches.get(id) ?? [];
-    group.push({ level: batch.target.internalDifficultyLevel, data: batch });
-    batches.set(id, group);
+}
+
+export function readP6SourceDigests(root = join(process.cwd(), 'content', 'drafts', 'question-bank')): Record<string, string> {
+  const batches = new Map<string, P6SourceBatch[]>();
+  for (const batch of readP6SourceBatches(root)) {
+    const group = batches.get(batch.microTopicId) ?? [];
+    group.push(batch);
+    batches.set(batch.microTopicId, group);
   }
   return Object.fromEntries([...batches.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([id, group]) => {
     group.sort((a, b) => a.level - b.level);
