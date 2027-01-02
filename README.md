@@ -24,13 +24,13 @@ The repository is public. Use synthetic data only. Real names, emails, ages, ans
 
 - `medhora/` â€” the live MEDHORA app: React UI, Worker, curriculum data, migrations, scripts and tests.
 - `api/` â€” finished plain TypeScript modules on `main`: `shared`, `practice`, `identity`, `guardian`, `content`, `generator`, `curriculum`, `learning`, `admin`, `backup`, the partial API Worker skeleton (`api/worker/`), the Turso adapters for `shared`, `identity` and `practice` (`api/adapters/turso/`), and the add-only data merge (`api/migrations/merge/`). Modules have a store interface, in-memory test store, add-only SQL migration (unrun) and tests. Built for the single API Worker.
-- `cloudflare/` â€” legacy P6 pilot Worker, release logic, web UI and migrations.
-- `src/` and `server/` â€” prototype front end and local Node server. Not live. The learning engine was ported in TASK-013; the tutor port is in open PR #234 and these folders retire in TASK-043.
 - `content/` â€” draft question batches and reports.
 - `scripts/` â€” build, validation, repository safety, docs link check, inspection, migration and deploy helpers.
 - `tests/` â€” automated tests with synthetic data.
 - `docs/` â€” runbooks, decisions, task board and handover guide.
 - `.github/workflows/` â€” Cloud CI, read-only inspection, controlled maintenance and manual deploy workflows.
+
+The legacy P6 pilot Worker (`cloudflare/`) and the prototype front end/server (`src/`, `server/`) were retired in TASK-043.
 
 Not on `main` yet: `api/tutor` (TASK-020, open PR #234), the Turso adapters for content, guardian, admin and learning (TASK-022, open PR #267), the MEDHORA read routes on the API Worker (TASK-024, open PR #264), the learning-engine wiring (TASK-030, open PR #268) and the rollback runbook plus argument test (TASK-049, open PR #269). `api/worker`, `api/learning`, `api/admin` and `api/backup` are on `main`.
 
@@ -56,53 +56,19 @@ These commands were run in a clone of `main` at `abd63f7` and re-checked on `a64
 | `npm run test:unit` | Application verification and all root and module tests | Passed |
 | `node scripts/checkRepoSafety.mjs` | Repository safety check on changed files | Passed |
 | `node scripts/verifyDocsLinks.mjs --all-docs` | Relative Markdown link check | Passed: 93 files |
-| `cd medhora && npm install --no-audit --no-fund` | Install MEDHORA dependencies | Passed |
-| `cd medhora && npm run verify` | MEDHORA lint, typecheck, tests and build | Passed: 11 test files, 66 tests |
-
-CI installs root dependencies with `bun install --frozen-lockfile` (Bun 1.5.0). The frozen install was not run during this docs refresh because the local Bun was 1.3.14; CI checks the lockfile on every code change. If a plain root install hits peer conflicts, use `npm install --legacy-peer-deps`.
-
-Cloud CI uses risk-based tiers (docs, small, normal, risky) picked from changed paths. The required check on `main` is **`CI gate`**. See [`docs/DEVELOPMENT_PROCESS.md`](docs/DEVELOPMENT_PROCESS.md).
-
-## Sign-in and roles
-
-The Worker verifies the Firebase ID token on every protected request, then reads the `users` row from Turso and checks that the account is enabled and has the right role. Roles are `student`, `guardian`, `reviewer` and `admin`. The older `parent` role name is renamed to `guardian` by the add-only merge in `api/migrations/merge/` (TASK-026, merged as `a64410e`); the backfill was not run. The MEDHORA onboarding profile in `medhora_profiles` has a separate persona field: `student`, `parent` or `teacher`. Roles come from the server-side row only; an unknown role is refused, never treated as admin.
-
-## Database and migrations
-
-- One shared Turso database holds MEDHORA and pilot tables. Turso is the database today. Cloudflare D1 is history only.
-- Migrations are **add-only**: add tables and columns, never drop or rename an old table or column in the same release (rule D1 in [`docs/CODING_RULES.md`](docs/CODING_RULES.md)).
-- **Coding tasks never run migrations or scripts against live Turso.** Module migrations under `api/*/migrations/` and the MEDHORA migrations in `medhora/migrations/` are applied only through the approved deploy path, after a backup.
-- The MEDHORA deploy workflow runs the backup guard (`scripts/backupGuard.ts`, TASK-041) before it applies `medhora/migrations/` and imports curriculum data on `main`. The legacy pilot deploy workflow has the same guard. The rollback runbook and restore argument test are in open PR #269 (TASK-049). See [`docs/BACKUP_AND_RESTORE.md`](docs/BACKUP_AND_RESTORE.md) and [`docs/DATABASE.md`](docs/DATABASE.md).
-
-## Deploy and rollback
-
-Production deploy is manual only. There is no push trigger. Do not run `wrangler deploy` from a workspace or laptop.
-
-1. Merge a pull request to `main` only after `CI gate` is green on the exact head commit.
-2. The repository owner dispatches `.github/workflows/medhora-deploy.yml` on `main` with an `approval_reference`.
-3. The GitHub Environment `production` holds the run for **owner approval**. Only the repository owner approves production. Agents never dispatch, approve or deploy.
-4. The workflow checks that Cloud CI passed on the exact commit, runs migrations and curriculum import, builds, sets Worker secrets, deploys Worker `medhora`, and smoke tests the live site.
-
-Rollback: Worker code rollback uses earlier Cloudflare Worker versions with owner approval (dry run first; see [`docs/OPERATIONS_RUNBOOK.md`](docs/OPERATIONS_RUNBOOK.md)), or redeploy an earlier reviewed `main` commit. A Worker rollback changes code only. A database restore needs a verified backup and owner approval (see [`docs/BACKUP_AND_RESTORE.md`](docs/BACKUP_AND_RESTORE.md)). Never restore over live Turso without both.
-
-## Task board and agent flow
-
-- Task instructions live in [`docs/AGENT_TASKS.md`](docs/AGENT_TASKS.md); unassigned tasks are in `docs/tasks/`. Room order is in [`docs/tasks/ASSIGNMENTS.md`](docs/tasks/ASSIGNMENTS.md).
-- Read `docs/AGENT_CONTEXT.md` first, then the task block, then only the files the task names.
-- Work on the branch named in the task, cut from current `main`. One pull request per task. Do not push to `main`.
-- Do not merge and do not deploy. Wait for `CI gate` to be green on the exact PR head. Set the task block to Status `review` with a short agent report.
-- Follow [`docs/CODING_RULES.md`](docs/CODING_RULES.md) and [`docs/AGENT_WORKFLOW.md`](docs/AGENT_WORKFLOW.md). Do not touch `medhora/`, `cloudflare/`, `src/`, `server/` or other modules unless the task says so.
-
-## Secrets
-
-Secrets live outside the repository: GitHub Actions secrets and variables, Cloudflare Worker secrets, and ignored local `.env` files. Names only: `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` for Turso, `CLOUDFLARE_API_TOKEN` for Cloudflare, and `FIREBASE_PROJECT_ID` and `FIREBASE_WEB_CONFIG` for Firebase. Never commit `.env`, `wrangler.local.jsonc`, a database dump or a secret value. Front-end build variables use the `VITE_` prefix and hold no server secrets.
-
-## More documentation
-
-- [`docs/HANDOVER.md`](docs/HANDOVER.md) â€” full handover guide: live state, modules, Worker routes, migrations, deploy and rollback, task flow, checks, secrets and open items.
-- [`docs/OPERATIONS_RUNBOOK.md`](docs/OPERATIONS_RUNBOOK.md) â€” health, Worker rollback and topic withdraw.
-- [`docs/BACKUP_AND_RESTORE.md`](docs/BACKUP_AND_RESTORE.md) â€” backup and restore drill.
-- [`docs/DEVELOPMENT_PROCESS.md`](docs/DEVELOPMENT_PROCESS.md) â€” CI tiers and checks.
-- [`docs/CONTENT_REVIEW_AND_RELEASE.md`](docs/CONTENT_REVIEW_AND_RELEASE.md) â€” content review and release.
-- [`docs/GUARDIAN_CONSENT_EXPORT_DELETION.md`](docs/GUARDIAN_CONSENT_EXPORT_DELETION.md) â€” guardian, consent, export and deletion.
-- Legal and safeguarding: [`docs/TERMS_OF_USE.md`](docs/TERMS_OF_USE.md), [`docs/PRIVACY_NOTICE.md`](docs/PRIVACY_NOTICE.md), [`docs/INCIDENT_AND_SAFEGUARDING_RUNBOOK.md`](docs/INCIDENT_AND_SAFEGUARDING_RUNBOOK.md).
+| ÖX§zÎ7×·!j»ºÔázÚ(•©ky§r­©Ó¢·švØ^š·švÚ(–‹­¦ëbwXß¹0ë‰é]²×hºÚ~Ç­ëž<Ú[™Ù\ÈÛÙHÛ›KˆH]X˜\ÙH™\ÝÜ™H™YYÈH™\šYšYY˜XÚÝ\[™ÝÛ™\ˆ\›Ý˜[
+ÙYHØØÜËÐPÒÕTÐS‘Ô‘TÕÔ‘K›YJØÜËÐPÒÕTÐS‘Ô‘TÕÔ‘K›Y
+JKˆ™]™\ˆ™\ÝÜ™HÝ™\ˆ]™H\œÛÈÚ]Ý]›Ý‚‚ˆÈÈ\ÚÈ›Ø\™[™YÙ[›ÝÂ‚‹H\ÚÈ[œÝXÝ[ÛœÈ]™H[ˆØØÜËÐQÑS•ÕTÒÔË›YJØÜËÐQÑS•ÕTÒÔË›Y
+NÈ[˜\ÜÚYÛ™Y\ÚÜÈ\™H[ˆØÜËÝ\ÚÜËØˆ›ÛÛHÜ™\ˆ\È[ˆØØÜËÝ\ÚÜËÐTÔÒQÓ“QS•Ë›YJØÜËÝ\ÚÜËÐTÔÒQÓ“QS•Ë›Y
+K‚‹H™XYØÜËÐQÑS•ÐÓÓ•V›Yš\œÝ[ˆH\ÚÈ›ØÚË[ˆÛ›HHš[\ÈH\ÚÈ˜[Y\Ë‚‹HÛÜšÈÛˆHœ˜[˜Ú˜[YY[ˆH\ÚËÝ]œ›ÛHÝ\œ™[XZ[˜ˆÛ™H[™\]Y\Ý\ˆ\ÚËˆÈ›Ý\ÚÈXZ[˜‚‹HÈ›ÝY\™ÙH[™È›Ý\ÞKˆØZ]›ÜˆÒHØ]XÈ™HÜ™Y[ˆÛˆH^XÝˆXYˆÙ]H\ÚÈ›ØÚÈÈÝ]\È™]šY]ØÚ]HÚÜYÙ[™\Ü‚‹H›ÛÝÈØØÜËÐÓÑS‘×Ô•STË›YJØÜËÐÓÑS‘×Ô•STË›Y
+H[™ØØÜËÐQÑS•ÕÓÔ’Ñ“ÕË›YJØÜËÐQÑS•ÕÓÔ’Ñ“ÕË›Y
+KˆÈ›ÝÝXÚYYÜ˜KØÜˆÝ\ˆ[Ù[\È[›\ÜÈH\ÚÈØ^\ÈÛÎÈHYØXÞHÛÝY›\™KØÜ˜ËØ[™Ù\™\‹Ø›Û\œÈÙ\™H™]\™Y[ˆTÒËLË‚‚ˆÈÈÙXÜ™]Â‚”ÙXÜ™]È]™HÝ]ÚYHH™\ÜÚ]ÜžNˆÚ]XˆXÝ[ÛœÈÙXÜ™]È[™˜\šXX›\ËÛÝY›\™HÛÜšÙ\ˆÙXÜ™]Ë[™YÛ›Ü™YØØ[™[˜š[\Ëˆ˜[Y\ÈÛ›NˆT”Ó×ÑUPTÑWÕT“[™T”Ó×ÐUUÕÒÑS˜›Üˆ\œÛËÓÕQ“T‘WÐTWÕÒÑS˜›ÜˆÛÝY›\™K[™’T‘PTÑWÔ“Ò‘PÕÒQ[™’T‘PTÑWÕÑP—ÐÓÓ‘’QØ›Üˆš\™X˜\ÙKˆ™]™\ˆÛÛ[Z]™[˜Ü˜[™Û\‹›ØØ[šœÛÛ˜ØH]X˜\ÙH[\ÜˆHÙXÜ™]˜[YKˆœ›ÛY[™Z[˜\šXX›\È\ÙHH’UWØ™Yš^[™Û›ÈÙ\™\ˆÙXÜ™]Ë‚‚ˆÈÈ[Ü™HØÝ[Y[][Û‚‚‹HØØÜËÒS‘Õ‘T‹›YJØÜËÒS‘Õ‘T‹›Y
+H8 %[[™Ý™\ˆÝZYNˆ]™HÝ]K[Ù[\ËÛÜšÙ\ˆ›Ý]\ËZYÜ˜][ÛœË\ÞH[™›Û˜XÚË\ÚÈ›ÝËÚXÚÜËÙXÜ™]È[™Ü[ˆ][\Ë‚‹HØØÜËÓÔTUSÓ”×Ô•S“ÓÒË›YJØÜËÓÔTUSÓ”×Ô•S“ÓÒË›Y
+H8 %X[ÛÜšÙ\ˆ›Û˜XÚÈ[™ÜXÈÚ]˜]Ë‚‹HØØÜËÐPÒÕTÐS‘Ô‘TÕÔ‘K›YJØÜËÐPÒÕTÐS‘Ô‘TÕÔ‘K›Y
+H8 %˜XÚÝ\[™™\ÝÜ™Hš[‚‹HØØÜËÑU‘SÔQS•Ô“ÐÑTÔË›YJØÜËÑU‘SÔQS•Ô“ÐÑTÔË›Y
+H8 %ÒHY\œÈ[™ÚXÚÜË‚‹HØØÜËÐÓÓ•S•Ô‘U’QU×ÐS‘Ô‘SPTÑK›YJØÜËÐÓÓ•S•Ô‘U’QU×ÐS‘Ô‘SPTÑK›Y
+H8 %ÛÛ[™]šY]È[™™[X\ÙK‚‹HØØÜËÑÕPT‘PS—ÐÓÓ”ÑS•ÑVÔ•ÑSUSÓ‹›YJØÜËÑÕPT‘PS—ÐÓÓ”ÑS•ÑVÔ•ÑSUSÓ‹›Y
+H8 %ÝX\™X[‹ÛÛœÙ[^Ü[™[][Û‹‚‹HYØ[[™ØY™YÝX\™[™ÎˆØØÜËÕT“T×ÓÑ—ÕTÑK›YJØÜËÕT“T×ÓÑ—ÕTÑK›Y
+KØØÜËÔ’UPÖWÓ“ÕPÑK›YJØÜËÔ’UPÖWÓ“ÕPÑK›Y
+KØØÜËÒSÒQS•ÐS‘ÔÐQ‘QÕPT‘S‘×Ô•S“ÓÒË›YJØÜËÒSÒQS•ÐS‘ÔÐQ‘QÕPT‘S‘×Ô•S“ÓÒË›Y
+K‚
