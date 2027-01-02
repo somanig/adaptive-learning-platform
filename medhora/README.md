@@ -280,6 +280,44 @@ All learner queries use the existing shared Turso database and the existing `med
 
 The administrator must already have an enabled `admin` role in the canonical `users` table. Signing in does not grant administrator access.
 
+## Student world: points wallet, Chill corner, Stories, Pet shop and Study circle
+
+The four student areas are real screens with saved data, not placeholders. They share one
+points wallet and one ledger; no area keeps its own balance.
+
+- `medhora/migrations/0018_points_and_student_world.sql` adds `points_wallet`, `points_ledger`,
+  `chill_sessions`, `chill_completions`, `story_progress`, `pet_ownership`, `pet_inventory`,
+  `pet_care_log`, `study_circles`, `study_circle_members`, `study_sessions` and
+  `study_circle_cheers`. It is add-only and has not been run against the live database.
+- `shared/world.ts` holds the catalogue (activities, chapters, pets, items, study topics,
+  cheer messages) and the practice points rule.
+- `worker/points.ts` is the only writer of the wallet. `ensureWallet` rebuilds a missing balance
+  from saved practice answers, `awardPoints` is idempotent per ledger key, and `spendPoints`
+  checks the balance and writes the deduction in one batch.
+- `worker/world.ts` is the single `/api/world/*` entry point. It checks the signed-in student
+  persona, requires an active guardian consent for anything that earns or spends, and dispatches
+  to `chill.ts`, `stories.ts`, `pets.ts` and `studyCircle.ts`.
+
+Earning and spending rules:
+
+| Area | Earns | Spends |
+| --- | --- | --- |
+| Practice | 10 points correct, 4 points for a saved attempt | - |
+| Chill corner | 5 points per calm activity a day, 10 points per finished game | 30 points to open a game session |
+| Stories | 15 points per chapter, 25 point story keeper bonus | 25 points to unlock later chapters |
+| Pet shop | 5 points for the first care action of a day | snacks 20, comfort 60, wearables 80, pets 0 to 250 |
+| Study circle | 10 points for the first finished focus block of a day | - |
+
+Every award and spend is written to `points_ledger` with a unique `(uid, source, source_ref)` key,
+so a refresh, a replay or a double tap cannot pay twice. `GET /api/world/wallet` returns the
+balance plus the 25 most recent entries and feeds the points popover in the student shell.
+
+Study circles are created by an approved teacher at `/teacher` (or an administrator) and joined
+with a six-character code. Members only see totals: the circle's weekly minutes, its member count
+and counts of ready-made cheers. There is no free-text chat, no friend list and no learner names.
+Points lending and borrowing stays a separate feature (TASK-115 follow-on) and is not implemented
+inside the circle.
+
 ## Teacher workspace
 
 The teacher workspace is available at `/teacher`. It requires an enabled account with an active teacher approval. An administrator grants that approval from `/admin/accounts`, or by approving a pending enrollment request as `teacher`; the same account screen can revoke it. The workspace shell shows the approved teacher state and the class, assignment, report and message areas that later teacher tasks will fill. It never shows learner data before a class is connected.

@@ -1,10 +1,17 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { User } from 'firebase/auth';
 import type { DailyTask, StudentProgress, StudentSummary } from '../lib/api';
+import { fetchWallet, type WalletPayload, type WalletSummary } from '../lib/worldApi';
 import DailyTaskCard from './DailyTaskCard';
 import MasteryProgress from './MasteryProgress';
 import TutorialLibrary from './TutorialLibrary';
+import WorldWalletPanel from './WorldWalletPanel';
+import ChillCorner from './ChillCorner';
+import StoryLibrary from './StoryLibrary';
+import PetShop from './PetShop';
+import StudyCircle from './StudyCircle';
 import './StudentAppShell.css';
+import '../styles/world.css';
 
 type Persona = 'student' | 'parent' | 'teacher';
 type Profile = {
@@ -82,6 +89,10 @@ export default function StudentAppShell(props: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [updatesOpen, setUpdatesOpen] = useState(false);
   const [pointsOpen, setPointsOpen] = useState(false);
+  const [wallet, setWallet] = useState<WalletPayload | null>(null);
+  const [walletLoading, setWalletLoading] = useState(true);
+  const [walletError, setWalletError] = useState('');
+  const [toast, setToast] = useState('');
   const [streakOpen, setStreakOpen] = useState(false);
   const [strand, setStrand] = useState('All strands');
 
@@ -96,6 +107,41 @@ export default function StudentAppShell(props: Props) {
   const levelLabel = `Primary ${profile.primaryLevel}`;
   const closeDrawer = () => setDrawerOpen(false);
   const navigate = (name: string) => { setView(name); closeDrawer(); setMenuOpen(false); };
+
+  const refreshWallet = useCallback(async () => {
+    setWalletLoading(true);
+    setWalletError('');
+    try {
+      setWallet(await fetchWallet(user));
+    } catch (cause) {
+      setWalletError(cause instanceof Error ? cause.message : 'Your points are unavailable.');
+    } finally {
+      setWalletLoading(false);
+    }
+  }, [user]);
+
+  useEffect(() => { void refreshWallet(); }, [refreshWallet]);
+
+  useEffect(() => {
+    const onPointsChanged = () => { void refreshWallet(); };
+    window.addEventListener('medhora:points-changed', onPointsChanged);
+    return () => window.removeEventListener('medhora:points-changed', onPointsChanged);
+  }, [refreshWallet]);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(''), 3600);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
+  const onWalletChange = useCallback((next: WalletSummary) => {
+    setWallet((current) => (current ? { ...current, ...next } : { ...next, history: [] }));
+    setWalletLoading(false);
+    setWalletError('');
+  }, []);
+  const onToast = useCallback((message: string) => setToast(message), []);
+  const worldProps = { user, wallet, onWalletChange, onToast, onNavigate: navigate };
+  const pointsBalance = wallet?.balance ?? summary?.points ?? 0;
 
   function chooseTopic(topic: string) {
     onTopicChange(topic);
@@ -149,18 +195,16 @@ export default function StudentAppShell(props: Props) {
           <div className="mh-topbar-actions">
             <div className="mh-popover-wrap">
               <button className="mh-pill mh-gold" onClick={() => setPointsOpen(!pointsOpen)} aria-expanded={pointsOpen}>
-                ◉ {summary?.points ?? 0} pts
+                ◉ {pointsBalance} pts
               </button>
               {pointsOpen && (
-                <div className="mh-popover">
-                  <strong>Points</strong>
-                  <p>
-                    {summary && summary.attempts > 0
-                      ? '10 points for each correct answer and 4 points for each wrong answer.'
-                      : '0 points so far. Answer a practice question to earn your first points.'}
-                  </p>
-                  <button onClick={() => { setPointsOpen(false); navigate('Practice'); }}>Go to Practice</button>
-                </div>
+                <WorldWalletPanel
+                  wallet={wallet}
+                  loading={walletLoading}
+                  error={walletError}
+                  onRefresh={() => void refreshWallet()}
+                  onNavigate={(name) => { setPointsOpen(false); navigate(name); }}
+                />
               )}
             </div>
             <div className="mh-popover-wrap">
@@ -255,7 +299,7 @@ export default function StudentAppShell(props: Props) {
             </section>
 
             <div className="mh-doorways">
-              {(['Chill corner','Stories','Pet shop'] as const).map((name, index) => <button key={name} className="mh-doorway" onClick={() => navigate(name)}><span>{['☼','▤','♡'][index]}</span><div><strong>{name}</strong><small>{['Relax and reset','Read learning stories','Care for your companion'][index]}</small></div><b>→</b></button>)}
+              {(['Chill corner','Stories','Pet shop','Study circle'] as const).map((name, index) => <button key={name} className="mh-doorway" onClick={() => navigate(name)}><span>{['☼','▤','♡','◎'][index]}</span><div><strong>{name}</strong><small>{['Relax and reset','Read learning stories','Care for your companion','Focus with your class'][index]}</small></div><b>→</b></button>)}
             </div>
           </>}
 
@@ -280,13 +324,10 @@ export default function StudentAppShell(props: Props) {
             <TutorialLibrary level={profile.primaryLevel} pathway={profile.mathsPathway} />
           )}
 
-          {['Chill corner','Stories','Pet shop','Study circle'].includes(view) && <section className="mh-coming-card">
-            <span className="mh-coming-icon">{view === 'Chill corner' ? '☼' : view === 'Stories' ? '▤' : view === 'Pet shop' ? '♡' : '◎'}</span>
-            <p className="mh-eyebrow">A FUTURE MEDHORA FEATURE</p><h1>{view}</h1>
-            <p>This space is part of the Medhora learning plan, but it is not connected yet. No points, stories, pets or group rankings are being simulated.</p>
-            <span className="mh-coming-status">Coming soon · No learner data is collected here</span>
-            <button className="mh-button-primary" onClick={() => navigate('Home')}>Back to Home</button>
-          </section>}
+          {view === 'Chill corner' && <ChillCorner {...worldProps} />}
+          {view === 'Stories' && <StoryLibrary {...worldProps} />}
+          {view === 'Pet shop' && <PetShop {...worldProps} />}
+          {view === 'Study circle' && <StudyCircle {...worldProps} />}
         </main>
       </div>
 
@@ -294,6 +335,8 @@ export default function StudentAppShell(props: Props) {
       {tutorOpen && <div className="mh-drawer-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setTutorOpen(false); }}>
         <aside className="mh-tutor-drawer" role="dialog" aria-modal="true" aria-labelledby="mh-tutor-title"><div className="mh-modal-heading"><div><p className="mh-eyebrow">{levelLabel} · {pathwayLabel}</p><h2 id="mh-tutor-title">AI Tutor</h2></div><button aria-label="Close tutor" onClick={() => setTutorOpen(false)}>×</button></div><div className="mh-tutor-empty"><span>✧</span><strong>Your tutor is getting ready</strong><p>The AI Tutor is not connected yet. It will be able to give topic-matched hints and examples when it is available.</p></div><div className="mh-tutor-input"><input disabled aria-label="Tutor message" placeholder="Tutor chat coming soon" /><button disabled>Send</button></div></aside>
       </div>}
+
+      {toast && <div className="mh-toast" role="status" aria-live="polite">{toast}</div>}
 
       {donateOpen && <div className="mh-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setDonateOpen(false); }}>
         <section className="mh-modal" role="dialog" aria-modal="true" aria-labelledby="mh-donate-title"><p className="mh-eyebrow">KEEP LEARNING OPEN</p><h2 id="mh-donate-title">Support Medhora</h2><p>Donations are voluntary. Learning on Medhora stays free.</p><div className="mh-disabled-donation">Public PayNow donations are disabled pending verification.</div><button className="mh-button-primary" onClick={() => setDonateOpen(false)}>Return to Medhora</button></section>

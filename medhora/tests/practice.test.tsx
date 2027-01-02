@@ -366,7 +366,7 @@ describe('MEDHORA onboarding and topic picker', () => {
     expect(screen.getAllByText('Add 2 and 3.').length).toBeGreaterThan(0);
   });
 
-  it('renders the eight student workspaces and honest coming-soon views', async () => {
+  it('renders the eight student workspaces and opens the real student areas', async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input);
       if (url.includes('/api/me/profile')) return response({ profile: profileData });
@@ -375,6 +375,12 @@ describe('MEDHORA onboarding and topic picker', () => {
       }
       if (url.includes('/api/me/summary')) return response(summaryData);
       if (url.includes('/api/me/curriculum')) return response({ rows: p6 });
+      if (url.includes('/api/world/wallet')) {
+        return response({ balance: 0, lifetimeEarned: 0, lifetimeSpent: 0, history: [] });
+      }
+      if (url.includes('/api/world/stories')) {
+        return response({ chapters: [], wallet: { balance: 0, lifetimeEarned: 0, lifetimeSpent: 0 }, completedCount: 0, totalChapters: 0 });
+      }
       return response({});
     });
     vi.stubGlobal('fetch', fetchMock);
@@ -385,6 +391,7 @@ describe('MEDHORA onboarding and topic picker', () => {
     }
     fireEvent.click(within(navigation).getByRole('button', { name: 'Stories' }));
     expect(screen.getByRole('heading', { name: 'Stories' })).toBeInTheDocument();
-    expect(screen.getByText(/not connected yet/i)).toBeInTheDocument();
+    expect(screen.getByText(/chapter rewards and pet treats use the same wallet/i)).toBeInTheDocument();
+    expect(screen.queryByText(/not connected yet/i)).not.toBeInTheDocument();
   });
 });

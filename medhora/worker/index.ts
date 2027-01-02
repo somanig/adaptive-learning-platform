@@ -20,7 +20,10 @@ import {
 import {
   listReportedGeneratedItems, listServedGeneratedItems, parseReviewLimit,
 } from './generatedReview';
-import { computePoints, computeDailyStreak } from './pointsStreak';
+import { computeDailyStreak } from './pointsStreak';
+import { awardPoints, ensureWallet } from './points';
+import { practicePointsFor } from '../shared/world';
+import { handleWorldRoute } from './world';
 import { getStudentProgress } from './progress';
 import { getStudentNextSteps } from './nextSteps';
 import { handlePracticeResumeRoute } from './resume';
@@ -38,7 +41,7 @@ const CORS_HEADERS = {
 };
 
 type Verify = (token: string, project: string) => Promise<string>;
-type Db = Pick<Client, 'execute' | 'close'>;
+type Db = Pick<Client, 'execute' | 'batch' | 'close'>;
 let certificates: { keys: Record<string, string>; expires: number } | undefined;
 let certificateRequest: Promise<void> | undefined;
 let lastKeyRefresh = 0;
@@ -398,7 +401,14 @@ async function handleAnswer(uid: string, request: Request, env: Env): Promise<Re
             VALUES (?, ?, ?, ?, ?, ?, ?)`,
       args: [attemptId, uid, curriculumId, JSON.stringify(question), question.difficulty, answer, outcome],
     });
-    return jsonResponse({ outcome, correctAnswer: question.answer, steps: question.steps, duplicate: false });
+    const earned = practicePointsFor(outcome);
+    const wallet = earned > 0
+      ? await awardPoints(db, uid, 'practice', attemptId, earned, 'Practice answer')
+      : await ensureWallet(db, uid);
+    return jsonResponse({
+      outcome, correctAnswer: question.answer, steps: question.steps, duplicate: false,
+      pointsAwarded: earned, pointsBalance: wallet.balance,
+    });
   } finally { db.close(); }
 }
 
@@ -410,6 +420,18 @@ function numberValue(value: unknown): number {
 
 function nullableString(value: unknown): string | null {
   return value === null || value === undefined ? null : String(value);
+}
+
+/** A study circle is created by an approved teacher or an administrator. */
+export async function canCreateStudyCircle(db: Db, uid: string): Promise<boolean> {
+  const result = await db.execute({
+    sql: `SELECT 1 FROM users u
+          LEFT JOIN teacher_accounts t ON t.uid = u.uid AND t.revoked_at IS NULL
+          WHERE u.uid = ? AND u.enabled = 1 AND (u.role = 'admin' OR t.uid IS NOT NULL)
+          LIMIT 1`,
+    args: [uid],
+  });
+  return result.rows.length > 0;
 }
 
 export async function getEnabledRole(db: Db, uid: string): Promise<string | null> {
@@ -448,6 +470,7 @@ export async function getStudentSummary(db: Db, uid: string) {
     outcome: String(row.outcome),
     created_at: String(row.created_at),
   }));
+  const wallet = await ensureWallet(db, uid);
   const count = (counts.rows[0] ?? {}) as Record<string, unknown>;
   const active = (activity.rows[0] ?? {}) as Record<string, unknown>;
   return {
@@ -457,7 +480,7 @@ export async function getStudentSummary(db: Db, uid: string) {
     topicsPractised: numberValue(count.topics),
     activityDaysLast7: numberValue(active.activityDays),
     lastActive: nullableString(active.lastActive),
-    points: computePoints(attemptRows),
+    points: wallet.balance,
     streakDays: computeDailyStreak(attemptRows),
     activityDatesLast7: activityDates.rows.map((row) => String(row.day)),
     recentAttempts: recent.rows.map((row) => ({
@@ -1132,6 +1155,21 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
         if (url.pathname === '/api/practice/next') return handleNext(uid, env, url);
         return handleAnswer(uid, request, env);
+      }
+
+      if (url.pathname.startsWith('/api/world/')) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          return await handleWorldRoute(db, uid, url, request, {
+            canCreateCircle: await canCreateStudyCircle(db, uid),
+          }) ?? jsonResponse({ error: 'Not found.' }, 404);
+        } finally {
+          db.close();
+        }
       }
       return jsonResponse({ error: 'Not found.' }, 404);
     },

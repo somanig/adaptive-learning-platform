@@ -12,7 +12,10 @@ vi.mock('../worker/db', () => ({ getDb: vi.fn() }));
 
 const execute = vi.fn();
 const close = vi.fn();
-const mockDb = { execute, close };
+const batch = vi.fn(async () => [
+  { rowsAffected: 1 }, { rowsAffected: 1 }, { rowsAffected: 1 },
+]);
+const mockDb = { execute, batch, close };
 const env = {
   ENVIRONMENT: 'test',
   FIREBASE_PROJECT_ID: 'medhora-pilot-project',
@@ -75,10 +78,10 @@ describe('Medhora Worker Firebase authentication', () => {
       .mockResolvedValueOnce({ rows: [] });
     const response = await worker.fetch(answerRequest({ Authorization: 'Bearer valid-token' }), env);
     expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({ outcome: 'correct', duplicate: false });
+    expect(await response.json()).toMatchObject({ outcome: 'correct', duplicate: false, pointsAwarded: 10 });
     expect(hasActiveConsent).toHaveBeenCalled();
-    expect(execute).toHaveBeenCalledTimes(4);
-    expect(execute).toHaveBeenLastCalledWith(expect.objectContaining({
+    expect(execute).toHaveBeenCalledTimes(5);
+    expect(execute).toHaveBeenCalledWith(expect.objectContaining({
       sql: expect.stringContaining('INSERT INTO practice_attempts'),
       args: expect.arrayContaining(['firebase-user-123', 'curriculum-1']),
     }));
@@ -113,8 +116,8 @@ describe('Medhora Worker Firebase authentication', () => {
     });
     const response = await worker.fetch(request, env);
     expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({ outcome: 'incorrect', correctAnswer: '2' });
-    expect(execute).toHaveBeenLastCalledWith(expect.objectContaining({
+    expect(await response.json()).toMatchObject({ outcome: 'incorrect', correctAnswer: '2', pointsAwarded: 4 });
+    expect(execute).toHaveBeenCalledWith(expect.objectContaining({
       args: expect.arrayContaining(['firebase-user-123', 'curriculum-1']),
     }));
   });

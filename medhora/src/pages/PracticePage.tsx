@@ -114,7 +114,7 @@ export default function PracticePage() {
   const [attemptId, setAttemptId] = useState<string>('');
   const [curriculumTitle, setCurriculumTitle] = useState<string>('');
   const [answer, setAnswer] = useState<string>('');
-  const [result, setResult] = useState<{ outcome: string; correctAnswer: string; steps: string[] } | null>(null);
+  const [result, setResult] = useState<{ outcome: string; correctAnswer: string; steps: string[]; pointsAwarded: number } | null>(null);
   const [guidedStepIndex, setGuidedStepIndex] = useState(0);
   const [questionNumber, setQuestionNumber] = useState<number>(0);
   const [sessionCorrect, setSessionCorrect] = useState<number>(0);
@@ -635,8 +635,11 @@ export default function PracticePage() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? 'Failed to check answer.');
       const outcome = String(data.outcome);
-      const checked = { outcome, correctAnswer: String(data.correctAnswer), steps: (data.steps ?? []) as string[] };
+      const pointsAwarded = Number(data.pointsAwarded ?? 0);
+      const checked = { outcome, correctAnswer: String(data.correctAnswer), steps: (data.steps ?? []) as string[], pointsAwarded };
       setResult(checked);
+      // The wallet lives in the app shell, so tell it that points may have changed.
+      if (pointsAwarded > 0) window.dispatchEvent(new Event('medhora:points-changed'));
       if (outcome === 'correct') setSessionCorrect((count) => count + 1);
       else setSessionWrong((count) => count + 1);
     } catch (cause) {
@@ -942,6 +945,9 @@ export default function PracticePage() {
                   <div role="status" aria-live="polite" className={result.outcome === 'correct' ? 'mh-feedback is-correct' : 'mh-feedback is-review'}>
                     <strong>{result.outcome === 'correct' ? 'That is correct!' : 'Not quite.'}</strong>
                     <p>Correct answer: {result.correctAnswer}</p>
+                    {result.pointsAwarded > 0 && (
+                      <p className="practice-points-note">+{result.pointsAwarded} points added to your wallet.</p>
+                    )}
                     {showStepsNow && result.steps.length > 0 && (
                       <ol>
                         {result.steps.map((step, index) => <li key={index}>{step}</li>)}
