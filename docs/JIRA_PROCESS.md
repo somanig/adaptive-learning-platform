@@ -15,11 +15,11 @@ Jira keys TASK-001 to TASK-003 are the template examples. They are not part of t
 | Jira status | Meaning | Who moves it |
 | --- | --- | --- |
 | To Do | Assigned, not started. A `blocked-by-...` label means a prerequisite is not merged yet. A `ready` label means it can start now. | Freebuff sets at load and when a prerequisite merges |
-| In Progress | A room claimed the task on issue #302 and is working on it. | Freebuff when the claim is noted |
+| In Progress | OpenHands started from the `@openhands` trigger and posted a claim comment on the Jira issue. | Freebuff when the start comment appears |
 | In Review | Pull request is open for this task. | Freebuff when the PR opens |
-| Done | PR is merged on main, CI is green and any deploy is checked. | Freebuff after merge |
+| Done | PR is merged on main, CI is green and any deploy is checked. | Freebuff after merge and deploy check |
 
-Agents do not need a Jira login. They claim on issue #302 and work by the one-sentence rule in `AGENTS.md`. Freebuff mirrors their state into Jira.
+OpenHands works in Jira through its Jira integration. Freebuff posts the `@openhands` trigger on the Jira issue. OpenHands posts its claim, progress with percent complete and next step, and PR links on the same issue. Freebuff moves status and labels. Issue #302 is retired for claims and status. See `docs/OPENHANDS_AUTOMATION.md`.
 
 ## Labels
 
@@ -39,13 +39,16 @@ Agents do not need a Jira login. They claim on issue #302 and work by the one-se
 
 ## Freebuff update rules
 
-1. When a PR opens for a task, set its Jira status to In Review and add the PR link in a comment.
-2. When the PR merges, set the task to Done and add the merge commit in a comment.
-3. For each waiting task whose last prerequisite merged, remove the `blocked-by-...` label, add `ready`, and post a comment that it can start.
-4. When a task is claimed on issue #302, set it to In Progress.
-5. Keep `docs/tasks/ASSIGNMENTS.md` and Jira in step after each change. Jira is never edited by a room or other agent.
+1. Take the next task from the small active queue. Post one `@openhands` comment on its Jira issue with the task, branch and main commit. Tell OpenHands to post all progress and PR links on that Jira issue, with percent complete and the next step.
+2. When OpenHands posts its start comment, set the task to In Progress and add the conversation link.
+3. When a PR opens or OpenHands posts `PR ready`, mark draft PRs ready, set the task to In Review and add the PR link.
+4. Merge green PRs. Set the task to Done with the merge commit, deploy when code changed, and check health and the new bundle.
+5. For each waiting task whose last prerequisite merged, remove the `blocked-by-...` label, add `ready`, post a comment, then trigger it with `@openhands` when it enters the active queue.
+6. Keep `docs/tasks/ASSIGNMENTS.md` and Jira in step at milestones. OpenHands may comment on Jira but never changes status or labels.
 
 ## Open task map
+
+Live status is in Jira. This map shows where each task started. The claim and automation rules are in `docs/OPENHANDS_AUTOMATION.md`.
 
 | Task | Jira | Batch | State at load |
 | --- | --- | --- | --- |
