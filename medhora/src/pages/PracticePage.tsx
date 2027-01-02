@@ -101,6 +101,13 @@ export default function PracticePage() {
     () => new URLSearchParams(window.location.search).get('topic') ?? '',
     [],
   );
+  // The starting check links here with ?method=..., so practice starts at the
+  // support level the learning engine placed for that objective (TASK-057).
+  const requestedMethod = useMemo(
+    () => new URLSearchParams(window.location.search).get('method') ?? '',
+    [],
+  );
+  const autoStarted = useRef(false);
   const [mode, setMode] = useState<PracticeMode | null>(null);
   const [question, setQuestion] = useState<Question | null>(null);
   const [attemptId, setAttemptId] = useState<string>('');
@@ -526,6 +533,16 @@ export default function PracticePage() {
     setMode(selected);
     await fetchQuestion(curriculumId, 1, selected.id);
   }
+
+  useEffect(() => {
+    if (autoStarted.current || !profile || !curriculumId || mode || !requestedMethod) return;
+    const method = practiceMethods.find((entry) => entry.id === requestedMethod);
+    if (!method) return;
+    autoStarted.current = true;
+    void startSession(method);
+    // startSession is rebuilt on each render; the ref keeps the start to once.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [profile, curriculumId, mode, requestedMethod]);
 
   async function checkAnswer() {
     if (!question || !attemptId || !user) return;
