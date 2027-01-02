@@ -40,7 +40,7 @@ gh api --method POST repos/somanig/adaptive-learning-platform/rulesets \
 
 ## 2. Protected `production` GitHub Environment
 
-The manual deploy workflow [`.github/workflows/cloudflare-deploy.yml`](../.github/workflows/cloudflare-deploy.yml)
+The manual deploy workflow [`.github/workflows/medhora-deploy.yml`](../.github/workflows/medhora-deploy.yml)
 uses the environment named `production`. The deploy job stays blocked until a
 required reviewer approves it.
 

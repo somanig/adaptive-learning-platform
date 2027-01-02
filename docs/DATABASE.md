@@ -15,7 +15,7 @@ The platform uses ONE Turso database: `adaptive-p6-pilot` in Singapore. It holds
 - `donations`: one row per voluntary support record, with donor uid, cause, amount in cents, SGD, status, reference and idempotency key. No card or bank credential is ever stored.
 - `donation_events`: who changed a donation, from which status to which, and when. Written in the same batch as the change.
 
-New Medhora tables on `main` (migrations `0012`, `0013`, `0014` and `0018`; add-only, not yet applied on Turso):
+New Medhora tables on `main` (migrations `0012`, `0013`, `0014`, `0018`, `0020`, `0021`, `0023` and `0024`; add-only, not yet applied on Turso):
 
 - `worked_examples` (0012): one worked example per topic; `level`, `pathway`, `subject`, `topic`, `problem`, `steps_json`, `final_answer`.
 - `practice_picks` (0013): each adaptive pick with its reason; `uid`, `curriculum_id`, `subject`, `topic`, `objective_code`, `rule_id`, `reason`, `parent_reason`.
@@ -27,6 +27,11 @@ New Medhora tables on `main` (migrations `0012`, `0013`, `0014` and `0018`; add-
 - `pet_ownership`, `pet_inventory`, `pet_care_log` (0018): owned pets, item inventory and care log.
 - `study_circles`, `study_circle_members`, `study_sessions`, `study_circle_cheers` (0018): Study circle groups, members, focus blocks and preset cheers.
 - `classes`, `class_members` (0019): teacher-owned classes with a unique join code, and the learner-to-class mapping. The teacher roster reads a display name and primary level only; answers, scores and progress are never joined into the roster.
+- `practice_answer_tries`, `tutor_hint_calls` (0020): per-try answers on one practice question, and a hashed caller-key counter for tutor hints.
+- `student_doubts` (0021): a student's doubt about one practice question, with the safe hint shown, for reviewer follow-up. Pseudonymous child reference only.
+- `study_plans` (0023): a student-chosen study plan stored as shown.
+- `leaderboard_nicknames`, `leaderboard_opt_ins` (0024): opt-in nickname and guardian opt-in for the streak leaderboard.
+- `usage_limits` (0022) is in open PR #399 and is not on `main` yet.
 
 `api/tutor/` adds `tutor_exchanges` (0001_tutor.sql, unrun) for the tutor exchange log with no child data.
 

@@ -10,7 +10,7 @@ Last updated: 2 January 2027.
 - Merged on 2 January 2027 via PR #362: TASK-115, 116, 117 and 118 (student world on one points wallet).
 - Old PRs #313, #314, #317, #328, #339, #343, #345 and #349 are closed as merged via #361; #319 closed earlier. Draft PR #367 for TASK-069 is open.
 - OpenHands TASK-069 daily health email: implementation and tests are on `agent/openhands/task-069-health-email` as draft PR #367. The real test alert waits for the owner's email and analytics secrets.
-- Still open: TASK-043 (retire the pilot Worker and prototype folders, now unblocked), TASK-066 (make the repo private; the repo is still public), and the pilot-lead tasks TASK-038 (accessibility), TASK-039 (end-to-end tests) and TASK-050 (tutor consent).
+- Still open: TASK-066 (make the repo private; the repo is still public). TASK-043 is merged. TASK-038, TASK-039 and TASK-050 are merged.
 - Freebuff: next is TASK-043 (retire the pilot Worker and prototype folders). Its prerequisites, TASK-032, TASK-034 and TASK-035, are merged, so it is ready to start.
 - OpenHands, assigned 2 January 2027, one task at a time, each on its own branch from latest main: TASK-056 step feedback and one small hint, TASK-062 parent monthly progress summary, TASK-069 alert thresholds and daily health email, TASK-063 privacy notice and terms of use update. All prerequisites are merged.
 - OpenHands parallel batch two, assigned 2 January 2027, each task on its own branch from latest main so they can run at the same time: TASK-076 student doubt box, TASK-079 feedback pages, TASK-082 parent onboarding guide, TASK-083 help page and FAQ, TASK-084 cost and free-tier usage watch, TASK-086 end-to-end browser tests for the four roles, TASK-094 classes, join codes and student mapping, TASK-105 student-chosen study plan, TASK-119 streak leaderboard with parent opt-in, and TASK-078 email service and weekly parent summary (TASK-078 starts after TASK-062 merges).
@@ -30,6 +30,7 @@ Last updated: 2 January 2027.
 
 ## Recent merges
 
+- 2 January 2027 (23:00 SGT): TASK-119 streak leaderboard via PR #401 (merge 65c050a), live in deploy run 53312749760. TASK-105 student-chosen study plan via PR #400 (merge ee5e0a6), live in deploy run 53307796415. TASK-076 student doubt box via PR #395 (merge 65ad85a), live in deploy run 53300943645. TASK-082 parent onboarding guide via PR #394 (merge d219f38), live in deploy run 53300943645. TASK-043 retire the pilot Worker and prototype folders via PR #398 (merge 140d45a). TASK-073 via PR #392 (cee0672), TASK-068 via PR #391 (e8cd59e), TASK-083 prerequisite docs, TASK-070 via PR #388 and TASK-071 via PR #390. Main head 65c050a.
 - 2 January 2027: TASK-057, 054, 058, 060, 020, 106, 067 and 052 via PR #361 (squash f240b154). TASK-115, 116, 117 and 118 via PR #362 (squash 81f392f2). Main head 81f392f.
 - 2 January 2027: TASK-093 #354, TASK-059 #330, TASK-064 #325, TASK-080 #322, assignment claim rule #324, docs refresh #327, assignments #331, #333, #336, #341, agent state #334. Main head a52b026.
 - 2 January 2027: TASK-040 #311, TASK-053 #310, TASK-037 #309, TASK-061 #312, TASK-046 #305, TASK-030 #267, TASK-048 #299, TASK-051, TASK-065.
@@ -38,12 +39,13 @@ Last updated: 2 January 2027.
 
 ## Open pull requests
 
-- TASK-094 draft PR #374 on branch `agent/openhands/task-094-classes-join-codes`.
-- PR #361 and PR #362 merged the open task work on 2 January 2027.
-- PR #375 TASK-086 four-role browser tests, in review on `agent/openhands/task-086-four-role-e2e`.
-- None other. PR #361 and PR #362 merged the open task work on 2 January 2027.
+- PR #393 TASK-083 help page, FAQ and support contact, ready for review (conflicts with main).
+- PR #396 TASK-074 P5 question bank MVP, draft, 9 of 33 P5 topics.
+- PR #397 TASK-050 tutor consent and flag wiring, draft, in progress.
+- PR #399 TASK-084 weekly usage watch, ready for review (conflicts with main).
+- PR #402 TASK-092 student friends in a class, draft, just started.
+- PR #404 TASK-101 CSV import of a class list, draft, just started.
 - Extra unclaimed branch: `agent/openhands/donations-support-medhora` (no PR yet).
-- None for tasks. PR #361 and PR #362 merged the open task work on 2 January 2027.
 
 ## Branches
 
