@@ -16,34 +16,5 @@ export default defineConfig({
     trace: 'retain-on-failure',
     ...devices['Desktop Chrome'],
   },
-  webServer: [
-    {
-      command: 'npm run start',
-      url: 'http://127.0.0.1:3000/api/health',
-      reuseExistingServer: !process.env.CI,
-      timeout: 60_000,
-      env: {
-        NODE_ENV: 'test',
-        PORT: '3000',
-        FIREBASE_USE_ADC: 'false',
-        GEMINI_USE_MOCK: 'true',
-        VITE_E2E_ALLOW_ANONYMOUS_EVALUATION: 'true',
-      },
-    },
-    {
-      // Keep the explicit Vite preview smoke target available as well.
-      command: 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
-      url: 'http://127.0.0.1:4173',
-      reuseExistingServer: !process.env.CI,
-      timeout: 30_000,
-    },
-    {
-      // Synthetic Cloudflare pilot server for accessibility and signed-in e2e checks.
-      command: 'bunx tsx scripts/serve-cloudflare-pilot-test.ts',
-      url: 'http://127.0.0.1:4180/api/health',
-      reuseExistingServer: !process.env.CI,
-      timeout: 60_000,
-      env: { PORT: '4180' },
-    },
-  ],
+  webServer: [],
 });
