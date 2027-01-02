@@ -17,7 +17,15 @@ and the single points wallet are the product's own, not stand-ins.
 | `tests/medhora-e2e/roleReviewer.spec.mjs` | Reviewer job. |
 | `tests/medhora-e2e/roleAdmin.spec.mjs` | Administrator job. |
 | `tests/medhora-e2e/world.spec.mjs` | The four student areas: Chill corner, Stories, Pet shop and Study circle. |
-| `tests/medhora-e2e/mobile.spec.mjs` | The same four screens, and the four student areas, on a 390 × 844 phone viewport. |
+| `tests/medhora-e2e/donation.spec.mjs` | The donation money path, with payments switched on and a made-up payee. |
+| `tests/medhora-e2e/help.spec.mjs` | The help page reached from each of the four workspaces. |
+| `tests/medhora-e2e/routes.spec.mjs` | Every route, for a learner, a guardian, an administrator and a visitor with no account. |
+| `tests/medhora-e2e/zoom.spec.mjs` | The screens at 200% zoom, including the skip link. |
+| `tests/medhora-e2e/mobile.spec.mjs` | The four screens and the student areas on a 390 × 844 phone viewport. |
+| `tests/medhora-e2e/tablet.spec.mjs` | The same jobs on a 768 × 1024 and a 1024 × 768 tablet viewport. |
+
+The folder is the list: run `ls tests/medhora-e2e/*.spec.mjs` for the set that is
+current. A file missing from this table is a stale table, not a missing test.
 
 Nothing here touches the live Turso database, Firebase or production hosting. The
 database is a throwaway file, the accounts are sample ids, and the only network
@@ -76,6 +84,29 @@ fed to the pet for the first care reward of the day. A learner whose guardian ha
 not consented can read the wallet but is refused every earn and spend with
 `CONSENT_REQUIRED`, and the balance does not move.
 
+Donation: a grown-up picks a cause, chooses an amount, reviews it, confirms, is told
+plainly that no money has moved yet and gets the payee details, says the transfer
+was sent, and an administrator then records it as verified. Alongside that: asking
+twice creates one donation, not two; cancelling before sending counts nothing; a
+transfer whose reference does not match is not counted and a refund is recorded
+against the donor's total; one grown-up can neither read nor cancel another
+grown-up's donation; and a child account reads what support pays for, is offered no
+amounts and no payee, and is refused by the server with `ADULT_REQUIRED`.
+
+Help: each of the four workspaces reaches the same page from its own link, reads the
+answers written for that workspace, and a visitor with no account can open it from
+the address bar.
+
+Routes: every route the app can open is loaded for a learner, a guardian, an
+administrator and a visitor with no account. Each one must render exactly one
+heading, throw nothing and stay inside the viewport, and each staff screen must
+still refuse a learner and a guardian by name.
+
+Tablet: practice, all five student areas, the guardian dashboard, a donation to the
+review step and back out, the administrator screens, the help page, the reviewer
+console and the donation amounts, at 768 × 1024 and 1024 × 768. Every step asserts
+there is no sideways scroll.
+
 ## Running it
 
 ```bash
@@ -95,12 +126,15 @@ request.
 ## Known gaps
 
 - The staff review console is a desktop tool. Its topic picker is 505 px wide, so
-  the `/reviewer` page scrolls sideways on a 390 px screen. The phone test keeps
-  the workspace and queue readable and does not claim the layout is finished.
-  Fixing it belongs with the reviewer workspace styling, not with these tests.
+  the `/reviewer` page scrolls sideways on a 390 px phone, which is why the phone
+  test keeps the workspace and queue readable without claiming the layout is
+  finished. On a tablet in landscape it fits, and `tablet.spec.mjs` holds that.
+  Fixing the phone width belongs with the reviewer workspace styling, not with
+  these tests.
 - Points lending and borrowing (TASK-115) is not exercised: it is a separate
   feature with its own permissions and limits, and it is not part of this task.
-- Only Chromium runs in CI. Real phones and tablets are TASK-087.
+- Only Chromium runs in CI, at three viewports: desktop, 390 × 844 and tablet.
+  Real hardware is still TASK-087; a viewport is not a device.
 - The four student areas are covered for their main paths, not every branch. Still
   unit-tested only: the three-game daily reward cap, the story keeper bonus for
   finishing every chapter, the eight-care-action daily limit, the six-focus-block
