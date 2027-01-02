@@ -1,3 +1,5 @@
+import LegalLinks from './LegalLinks';
+
 type Props = {
   linkCode: string | null;
   checking: boolean;
@@ -30,6 +32,7 @@ export function StudentConsentGate({ linkCode, checking, problem, onRefresh, onS
             </p>
           </div>
         ) : null}
+        <LegalLinks lead="For a parent to read:" />
         <div className="row-actions" style={{ display: 'flex', gap: '12px', marginTop: '16px' }}>
           <button type="button" className="button-primary" onClick={onRefresh} disabled={checking}>
             {checking ? 'Checking...' : 'Check again'}

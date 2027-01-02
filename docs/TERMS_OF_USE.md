@@ -1,3 +1,6 @@
+<!-- Published in the app at /terms and linked on every sign-in, parent and consent
+     screen. medhora/scripts/generateLegalContent.mjs builds medhora/src/content/legal.generated.ts from this file.
+     Change the words here, then run `npm run legal:content` in medhora/. -->
 # MEDHORA Terms and Conditions
 
 *Last updated: 2026-12-31*

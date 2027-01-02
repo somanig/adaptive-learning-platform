@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { onAuthStateChanged, type Auth, type User } from 'firebase/auth';
 import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/firebase';
+import { PRIVACY_PATH, TERMS_PATH } from '../lib/legal';
 import StudentAppShell from '../components/StudentAppShell';
 import { GuardianDashboard } from '../components/GuardianDashboard';
 import { StudentConsentGate } from '../components/StudentConsentGate';
@@ -664,6 +665,9 @@ export default function PracticePage() {
           </button>
           {error && <p className="practice-error" role="alert">{error}</p>}
           <p className="practice-auth-note">Your sign-in is handled securely by Google and Firebase.</p>
+          <p className="practice-auth-note">
+            By continuing you agree to the <a href={TERMS_PATH}>terms of use</a> and the <a href={PRIVACY_PATH}>privacy notice</a>.
+          </p>
         </section>
       </main>
     );

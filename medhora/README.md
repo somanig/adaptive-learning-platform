@@ -417,3 +417,18 @@ second report for the same question on the same day shows "already reported".
 The route lives in the unified API Worker (`api/worker/routes/report.ts`). The
 MEDHORA Worker does not proxy it yet, so the button needs the API cutover
 (`VITE_API_BASE_URL` pointing at the unified API) before it works in the live app.
+
+## Privacy notice and terms of use
+
+`/privacy` and `/terms` publish the two documents in `docs/PRIVACY_NOTICE.md` and
+`docs/TERMS_OF_USE.md` inside the app, so a parent can read them without a GitHub
+account. The wording lives in `docs/` and nowhere else: `scripts/generateLegalContent.mjs`
+turns the markdown into `src/content/legal.generated.ts`, and `tests/legal-content.test.ts`
+fails when the generated file and the documents disagree. Change the words in
+`docs/`, then run `npm run legal:content`. `npm run legal:check` reports drift without
+writing.
+
+`LegalLinks` puts the two links on every screen where a person agrees to something:
+the sign-in card, the parent dashboard (including the consent prompt), the consent
+screen a child sees while waiting for a parent, the footer, and both documents
+themselves. The pages are plain text with a back link, so they work signed out.

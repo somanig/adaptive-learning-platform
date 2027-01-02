@@ -22,7 +22,9 @@
     "backup:drill": "node scripts/backup-restore-drill.mjs",
     "backup:guard": "BACKUP_GUARD_STEP_RUN=1 vite-node scripts/backup-guard-step.ts",
     "drill:fixture": "node scripts/make-drill-fixture.mjs",
-    "bootstrap:admin": "node scripts/bootstrap-admin.mjs"
+    "bootstrap:admin": "node scripts/bootstrap-admin.mjs",
+    "legal:content": "node scripts/generateLegalContent.mjs",
+    "legal:check": "node scripts/generateLegalContent.mjs --check"
   },
   "dependencies": {
     "@libsql/client": "^0.14.0",

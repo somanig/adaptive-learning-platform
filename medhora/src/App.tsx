@@ -9,6 +9,8 @@ import ReviewerPage from './pages/ReviewerPage';
 import TeacherPage from './pages/TeacherPage';
 import NextStepsPage from './pages/NextStepsPage';
 import StartingCheckPage from './pages/StartingCheckPage';
+import LegalPage from './pages/LegalPage';
+import { LEGAL_DOCUMENTS } from './content/legal.generated';
 import { shouldSendAdminHome, useAdminRedirect } from './lib/useAdminRedirect';
 
 export default function App() {
@@ -22,6 +24,8 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
+  if (path === '/privacy') return <LegalPage document={LEGAL_DOCUMENTS.privacy} />;
+  if (path === '/terms') return <LegalPage document={LEGAL_DOCUMENTS.terms} />;
   if (path === '/practice') return <PracticePage />;
   if (path === '/progress') return <ProgressPage />;
   if (path === '/admin/accounts') return <AccountsPage />;
