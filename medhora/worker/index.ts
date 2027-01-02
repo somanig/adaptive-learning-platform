@@ -25,6 +25,7 @@ import { ensureWallet } from './points';
 import { handleWorldRoute } from './world';
 import { canTeach, isStudent } from './access';
 import { handleClassRoute } from './classes';
+import { handleReferralRoute, promoteReferrals } from './referrals';
 import { claimRosterEntry, importClassList, readRoster } from './classImport';
 import { handleSchoolRoute } from './schools';
 import { getStudentProgress } from './progress';
@@ -782,6 +783,9 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
             if (!result.ok) return jsonResponse({ error: result.error ?? 'Account could not be updated.' }, result.status);
             return jsonResponse({ updated: result.updated, account: { uid: result.uid, role: result.role, enabled: result.enabled } });
           }
+          if (url.pathname === '/api/admin/referrals/promote' && request.method === 'POST') {
+            return promoteReferrals(db);
+          }
           const schoolAdmin = await handleSchoolRoute(db, uid, url, request);
           if (schoolAdmin) return schoolAdmin;
           return jsonResponse({ error: 'Not found.' }, 404);
@@ -1332,6 +1336,19 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
             return jsonResponse({ ...imported, view: 'error' in view ? null : view });
           }
           return jsonResponse({ error: 'Not found.' }, 404);
+        } finally {
+          db.close();
+        }
+      }
+
+      if (url.pathname === '/api/referrals' || url.pathname.startsWith('/api/referrals/')) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          return await handleReferralRoute(db, uid, url, request) ?? jsonResponse({ error: 'Not found.' }, 404);
         } finally {
           db.close();
         }
