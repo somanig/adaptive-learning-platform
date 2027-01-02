@@ -10,10 +10,11 @@ Last updated: 2 January 2027.
 - Merged on 2 January 2027 via PR #362: TASK-115, 116, 117 and 118 (student world on one points wallet).
 - Old PRs #313, #314, #317, #328, #339, #343, #345 and #349 are closed as merged via #361; #319 closed earlier. No task PR is open now.
 - Still open: TASK-043 (retire the pilot Worker and prototype folders, now unblocked), TASK-066 (make the repo private; the repo is still public), and the pilot-lead tasks TASK-038 (accessibility), TASK-039 (end-to-end tests) and TASK-050 (tutor consent).
-- Freebuff: TASK-068 rate-limit ids unique, running on branch `agent/freebuff/task-068-rate-limit-ids`. Next in the Freebuff room list: TASK-043 waits on TASK-034.
-- Pilot lead (Gopal and Pushpa): TASK-038 accessibility, TASK-039 end to end tests, TASK-050 tutor consent.
+- Freebuff: next is TASK-043 (retire the pilot Worker and prototype folders). Its prerequisites, TASK-032, TASK-034 and TASK-035, are merged, so it is ready to start.
+- OpenHands, assigned 2 January 2027, one task at a time, each on its own branch from latest main: TASK-056 step feedback and one small hint, TASK-062 parent monthly progress summary, TASK-069 alert thresholds and daily health email, TASK-063 privacy notice and terms of use update. All prerequisites are merged.
+- Pilot lead (Gopal and Pushpa): TASK-038 accessibility, TASK-039 end to end tests, TASK-050 tutor consent. All prerequisites are merged.
 - Extra unclaimed branch: `agent/openhands/donations-support-medhora` (no PR yet).
-- Open and unassigned: none. Every open task is assigned to a lane.
+- Open and unassigned: the later roadmap tasks from TASK-071 onward. See `docs/tasks/ASSIGNMENTS.md`.
 
 ## Recent merges
 

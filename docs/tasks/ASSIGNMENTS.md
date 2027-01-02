@@ -26,7 +26,7 @@ Roles: Freebuff, pilot lead, second coder, OpenHands. gpt1 is out of the project
 3. TASK-035 admin screens on the unified API: done, merged (#307).
 4. TASK-053 admin question edit withdraws the topic: done, merged (#310).
 5. TASK-080 account and role admin screen: done, merged (#322).
-6. TASK-043 retire the pilot Worker and prototype folders. Needs TASK-032, TASK-034 and TASK-035. Waits on TASK-034.
+6. TASK-043 retire the pilot Worker and prototype folders. Needs TASK-032, TASK-034 and TASK-035. All three are merged, so it is ready to start.
 
 Note: TASK-040 rate limits is done, merged (#311).
 
@@ -56,6 +56,10 @@ Note: TASK-040 rate limits is done, merged (#311).
 22. TASK-020 tutor module: done, merged 2 January 2027 via PR #361. Moved from the pilot lead list, assigned 2 January. Ready now; old PR #234 is closed.
 23. TASK-115 to 118 student world: done, merged 2 January 2027 via PR #362. One points wallet and ledger, then Chill corner, Stories, Pet shop and Study circle (Study circle proposed as TASK-121). Needs TASK-030 and TASK-032, both merged.
 24. TASK-033 parent and guardian screens: moved from the pilot lead list, assigned 2 January, branch `agent/openhands/task-033-guardian-portal` from latest main. Needs TASK-029 on main. TASK-029 is draft PR #335, so start when TASK-029 is merged.
+25. TASK-056 step feedback and one small hint: assigned 2 January 2027. Needs TASK-020 and TASK-032, both merged. Start on a new branch from latest main.
+26. TASK-062 parent monthly progress summary: assigned 2 January 2027. Needs TASK-030 and TASK-033, both merged.
+27. TASK-069 alert thresholds and daily health email: assigned 2 January 2027. Needs TASK-047, merged.
+28. TASK-063 privacy notice and terms of use: assigned 2 January 2027. Needs TASK-033, merged. Update the pages to the retention periods in `docs/RETENTION_POLICY.md`.
 
 ## second coder
 
@@ -73,7 +77,7 @@ Note: TASK-040 rate limits is done, merged (#311).
 12. TASK-064 child data policy and retention expiry: moved to OpenHands, merged (#325).
 13. TASK-058 adaptive next question with saved reason: done, merged 2 January 2027 via PR #361. Then TASK-072 read-aloud, text size and keyboard use (needs TASK-038).
 
-Tasks moved to OpenHands from the roadmap: TASK-059, TASK-077, TASK-081 and TASK-106 (assigned 2 January 2027). Tasks 029, 031 and 036 were assigned to OpenHands on 2 January 2027. Tasks 052, 067, 090 and 093 were assigned to OpenHands on 2 January 2027. TASK-034, TASK-020 and TASK-033 were assigned to OpenHands on 2 January 2027.
+Tasks moved to OpenHands from the roadmap: TASK-059, TASK-077, TASK-081 and TASK-106 (assigned 2 January 2027). Tasks 029, 031 and 036 were assigned to OpenHands on 2 January 2027. Tasks 052, 067, 090 and 093 were assigned to OpenHands on 2 January 2027. TASK-034, TASK-020 and TASK-033 were assigned to OpenHands on 2 January 2027. TASK-056, TASK-062, TASK-069 and TASK-063 were assigned to OpenHands on 2 January 2027.
 
 ## pilot lead
 
@@ -96,4 +100,4 @@ TASK-065 incident and safeguarding runbook: merged.
 
 ## Still unassigned
 
-Any later work decided by the owner.
+The later roadmap tasks from TASK-071 onward. Any later work decided by the owner.
