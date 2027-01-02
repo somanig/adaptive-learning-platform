@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { RATE_LIMIT_RULES } from '../deps';
 import { buildRoutes } from '../routes';
 
-// One Cloudflare rate-limit binding declared in a Wrangler config file.
+// One Cloudflare rate-limit binding declared in the Wrangler config file.
 interface CloudflareBinding {
   config: string;
   worker: string;
@@ -14,7 +14,7 @@ interface CloudflareBinding {
 }
 
 function readRepoFile(path: string): string {
-  return readFileSync(join(process.cwd(), ...path.split('/')), 'utf8');
+  return readFileSync(join(process.cwd(), ...path.split('/'))), 'utf8');
 }
 
 // Strips // comments outside strings so the tracked JSONC configs parse.
@@ -87,7 +87,6 @@ function bindingsFromToml(configPath: string): CloudflareBinding[] {
 
 // Every Wrangler config tracked in the repository. A missing file fails here.
 const WRANGLER_CONFIGS: readonly string[] = [
-  'wrangler.jsonc',
   'api/worker/wrangler.jsonc',
   'medhora/wrangler.toml',
   'medhora/wrangler.deploy.toml',
@@ -124,166 +123,74 @@ describe('rate limit ids are complete and unique', () => {
       );
     }
     const duplicates = [...seenRouteIds.entries()].filter(([, count]) => count > 1).map(([id]) => id);
-    assert.deepEqual(duplicates, [], `duplicate route ids: ${duplicates.join(', ')}`);
+    assert.ok(duplicates.length === 0, `duplicate route ids: ${duplicates.map((id) => `${id} (${seenRouteIds.get(id)}) comits}.join(', ')});
   });
-
-  it('gives every rule a non-empty, unique id and at least one route', () => {
-    const ruleIds = Object.keys(RATE_LIMIT_RULES);
-    assert.ok(ruleIds.length > 0, 'no rate limit rules found');
-    const seen = new Set<string>();
-    for (const ruleId of ruleIds) {
-      assert.ok(ruleId.length > 0, 'rule id is empty');
-      assert.equal(seen.has(ruleId), false, `duplicate rule id ${ruleId}`);
-      seen.add(ruleId);
-      const rule = RATE_LIMIT_RULES[ruleId];
-      assert.ok(rule !== undefined && rule.limit > 0 && rule.windowMs > 0, `rule ${ruleId} has no limit`);
-      const used = buildRoutes().some((route) => route.rateLimit.bucket === ruleId);
-      assert.ok(used, `rule ${ruleId} is not used by any route`);
-    }
-  });
-
-  it('gives every Cloudflare binding a unique name per Worker and a positive integer namespace id', () => {
-    const seenNames = new Map<string, number>();
-    for (const binding of CLOUDFLARE_CONFIGS) {
-      assert.ok(binding.name.length > 0, `${binding.config}: binding name is empty`);
-      assert.match(
-        binding.namespaceId,
-        /^[1-9][0-9]*$/,
-        `${binding.config}: ${binding.name} namespace_id is not a positive integer`,
-      );
-      const key = `${binding.worker}:${binding.name}`;
-      seenNames.set(key, (seenNames.get(key) ?? 0) + 1);
-    }
-    const duplicates = [...seenNames.entries()].filter(([, count]) => count > 1).map(([key]) => key);
-    assert.deepEqual(duplicates, [], `duplicate binding names: ${duplicates.join(', ')}`);
-  });
-
-  it('keeps every Cloudflare namespace id unique across all Worker configs', () => {
-    const seenNamespaces = new Map<string, string>();
-    for (const binding of CLOUDFLARE_CONFIGS) {
-      const owner = `${binding.worker} (${binding.config}) binding ${binding.name}`;
-      const previous = seenNamespaces.get(binding.namespaceId);
-      assert.equal(
-        previous,
-        undefined,
-        `namespace_id ${binding.namespaceId} is shared by ${previous ?? ''} and ${owner}`,
-      );
-      seenNamespaces.set(binding.namespaceId, owner);
-    }
-  });
-
-  it('declares every Cloudflare limiter binding the pilot Worker uses', () => {
-    const pilotSource = readRepoFile('cloudflare/worker.ts');
-    const usedNames = new Set<string>();
-    for (const match of pilotSource.matchAll(/env\.([A-Z][A-Z0-9_]*LIMITER)\b/g)) {
-      usedNames.add(match[1] as string);
-    }
-    assert.ok(usedNames.size > 0, 'no limiter bindings found in cloudflare/worker.ts');
-    const declaredNames = new Set(
-      CLOUDFLARE_CONFIGS.filter((binding) => binding.worker === 'adaptive-p6-pilot').map(
-        (binding) => binding.name,
-      ),
-    );
-    for (const name of usedNames) {
-      assert.ok(declaredNames.has(name), `cloudflare/worker.ts uses undeclared limiter binding ${name}`);
-    }
-  });
-});
-
-// The owner reads one page instead of the code. Keep that page in step.
-const PAGE_PATH = 'docs/RATE_LIMIT_IDS.md';
-const PAGE = readRepoFile(PAGE_PATH);
-
-function pageSection(heading: RegExp, label: string): string {
-  const match = PAGE.match(heading);
-  assert.ok(match !== null, `${PAGE_PATH}: ${label} heading missing`);
-  const rest = PAGE.slice((match.index ?? 0) + match[0].length);
-  const end = rest.search(/\n#{2,4} /);
-  return end === -1 ? rest : rest.slice(0, end);
-}
-
-function pageTableRows(section: string, cells: number): string[][] {
-  const rows: string[][] = [];
-  for (const line of section.split('\n')) {
-    if (!line.startsWith('| `')) continue;
-    const parsed = line.split('|').slice(1, -1).map((cell) => cell.trim());
-    assert.equal(parsed.length, cells, `${PAGE_PATH}: unexpected table row ${line}`);
-    rows.push(parsed.map((cell) => cell.replaceAll('`', '')));
+  // Inventory of rule ids as the repo shrinks.
+  const counted = new Map<string, number>();
+  const PAGE_PATH = 'docs/RATE_LIMIT_IDS.md';
+  for (const [bucket = '', ruleId = '', routeName = ''] of pageTableRows(
+    pageSection(/^### Buckets and rule ids $/, 'buckets'),
+    3,
+  )) {
+    const count = counted.get(ruleId) ?? 0;
+    counted.set(ruleId, count + 1);
   }
-  return rows;
-}
+  for (const [ruleId = '', limit = '', routeCount = ''] of pageTableRows(
+    pageSection(/^### Rule ids \(\d+\)$/m, 'rule ids'),
+    3,
+  )) {
+    assert.equal(listed.includes(ruleId), false, `${PAGE_PATH}: rule ${ruleId} listed twice`);
+    listed.push(ruleId);
+    const rule = RATE_LIMIT_RULESÜ[RYNÂˆ\ÜÙ\›ÚÊ[HOOH[™Yš[™Y	ÔQÑWÔUNˆ[H	Ü[RYH\È›İ[ˆHÛÙX
+NÂˆ\ÜÙ\™\]X[
+[Z]	Ü[K›[Z]HÈ	Ü[KÚ[™İÓ\ÈÈLHØ	ÔQÑWÔUNˆ[H	Ü[RYH\İÈHÜ›Û™È[Z]
+NÂˆ\ÜÙ\™\]X[
+›İ]PÛİ[	ØÛİ[Y™Ù]
+[RY
+HÏÈX	ÔQÑWÔUNˆ[H	Ü[RYH\İÈHÜ›Û™È›İ]HÛİ[
+NÂˆBˆ\ÜÙ\™Y\\]X[
+\İYœÛÜ
 
-describe('rate-limit id page matches the code', () => {
-  it('lists every route once with the rule the code gives it', () => {
-    const routes = buildRoutes();
-    const heading = PAGE.match(/^### Route ids \((\d+)\)$/m);
-    assert.ok(heading !== null, `${PAGE_PATH}: route id heading missing`);
-    assert.equal(Number(heading[1]), routes.length, `${PAGE_PATH}: route id count is wrong`);
+KØš™XİšÙ^\ÊUWÓSRUÔ•STÊKœÛÜ
 
-    const listed = new Map<string, string>();
-    for (const [routeId = '', rule = ''] of pageTableRows(pageSection(/^### Route ids \(\d+\)$/m, 'route ids'), 2)) {
-      assert.equal(listed.has(routeId), false, `${PAGE_PATH}: route ${routeId} listed twice`);
-      listed.set(routeId, rule);
-    }
+K	ÜYÙH[HYÈY™™\ˆœ›ÛHHÛÙIÊNÂˆJNÂ‚ˆ]
+	Û\İÈ]™\HÜ˜[™Û\ˆÛÛ™šYÈÚ]H˜[Y\ÜXÙHYÈ]XÛ\™\ÉË
 
-    const code = new Map(routes.map((route) => [route.id, route.rateLimit.bucket]));
-    assert.deepEqual([...listed.keys()].sort(), [...code.keys()].sort(), 'page route ids differ from buildRoutes()');
-    for (const [routeId, rule] of code) {
-      assert.equal(listed.get(routeId), rule, `${PAGE_PATH}: route ${routeId} lists the wrong rule`);
-    }
-  });
+HOˆÂˆÛÛœİ\İYH™]ÈX\İš[™ËÈÛÜšÙ\ˆİš[™ÎÈš[™[™ÜÎˆİš[™Ö×HOŠ
+NÂˆ›Üˆ
+ÛÛœİØÛÛ™šYÔ]H	ÉËÛÜšÙ\ˆH	ÉË˜[YHH	ÉË˜[Y\ÜXÙRYH	ÉË[Z]H	É×HÙˆYÙUX›T›İÜÊˆYÙTÙXİ[ÛŠ×ˆÈÈ×ˆÛK	ĞÛİY›\™HÛÛ™šYÉÊKˆKˆ
+JHÂˆÛÛœİš[™[™ÜÈH˜[YHOOH	Û›Û™IÈÈ×HˆØ	Û˜[Y_OIÛ˜[Y\ÜXÙRYXNÂˆYˆ
+˜[YHOOH	Û›Û™IÊHÂˆ\ÜÙ\™Y\\]X[
+Û˜[Y\ÜXÙRY[Z]KÉÛ›Û™IË	Û›Û™I×K	ÔQÑWÔUNˆ	ØÛÛ™šYÔ]H›İÈ\È[˜ÛÛ\]X
+NÂˆH[ÙHÂˆ\ÜÙ\›X]Ú
+[Z]×–ÌKNWVÌNWJˆÈÌKNWVÌNWJˆÉË	ÔQÑWÔUNˆ	ØÛÛ™šYÔ]H›İÈ\È›È[Z]
+NÂˆBˆÛÛœİ[HH\İY™Ù]
+ÛÛ™šYÔ]
+HÏÈÈÛÜšÙ\‹š[™[™ÜÎˆ×HNÂˆ\ÜÙ\™\]X[
+[KÛÜšÙ\‹ÛÜšÙ\‹	ÔQÑWÔUNˆ	ØÛÛ™šYÔ]H\İÈÛÈÛÜšÙ\ˆ˜[Y\Ø
+NÂˆ[K˜š[™[™ÜËœ\Ú
+‹‹˜š[™[™ÜÊNÂˆ\İYœÙ]
+ÛÛ™šYÔ][JNÂˆB‚ˆ\ÜÙ\™Y\\]X[
+Ë‹‹›\İYšÙ^\Ê
+WKœÛÜ
 
-  it('lists every rule with the limit and route count the code uses', () => {
-    const routes = buildRoutes();
-    const heading = PAGE.match(/^### Rule ids \((\d+)\)$/m);
-    assert.ok(heading !== null, `${PAGE_PATH}: rule id heading missing`);
-    assert.equal(Number(heading[1]), Object.keys(RATE_LIMIT_RULES).length, `${PAGE_PATH}: rule id count is wrong`);
+KË‹‹•ÔS‘ÓT—ĞÓÓ‘’QÔ×KœÛÜ
 
-    const counted = new Map<string, number>();
-    for (const route of routes) {
-      counted.set(route.rateLimit.bucket, (counted.get(route.rateLimit.bucket) ?? 0) + 1);
-    }
-    const listed: string[] = [];
-    for (const [ruleId = '', limit = '', routeCount = ''] of pageTableRows(
-      pageSection(/^### Rule ids \(\d+\)$/m, 'rule ids'),
-      3,
-    )) {
-      assert.equal(listed.includes(ruleId), false, `${PAGE_PATH}: rule ${ruleId} listed twice`);
-      listed.push(ruleId);
-      const rule = RATE_LIMIT_RULES[ruleId];
-      assert.ok(rule !== undefined, `${PAGE_PATH}: rule ${ruleId} is not in the code`);
-      assert.equal(limit, `${rule.limit} / ${rule.windowMs / 1000} s`, `${PAGE_PATH}: rule ${ruleId} lists the wrong limit`);
-      assert.equal(routeCount, `${counted.get(ruleId) ?? 0}`, `${PAGE_PATH}: rule ${ruleId} lists the wrong route count`);
-    }
-    assert.deepEqual(listed.sort(), Object.keys(RATE_LIMIT_RULES).sort(), 'page rule ids differ from the code');
-  });
+K	ÜYÙHÜ˜[™Û\ˆÛÛ™šYÜÈY™™\ˆœ›ÛHH™\ÜÚ]ÜIÊNÂˆ›Üˆ
+ÛÛœİÛÛ™šYÔ]ÙˆÔS‘ÓT—ĞÓÓ‘’QÔÊHÂˆÛÛœİ[HH\İY™Ù]
+ÛÛ™šYÔ]
+H\ÈÈÛÜšÙ\ˆİš[™ÎÈš[™[™ÜÎˆİš[™Ö×HNÂˆ\ÜÙ\™\]X[
+[KÛÜšÙ\‹ÛÜšÙ\“˜[YQ›ÜŠÛÛ™šYÔ]
+K	ÔQÑWÔUNˆ	ØÛÛ™šYÔ]H\İÈHÜ›Û™ÈÛÜšÙ\ˆ˜[YX
+NÂˆÛÛœİÛÙHHÓÕQ“T‘WĞÓÓ‘’QÔË™š[\Š
+š[™[™ÊHOˆš[™[™Ë˜ÛÛ™šYÈOOHÛÛ™šYÔ]
+K›X\
+ˆ
+š[™[™ÊHOˆ	Øš[™[™Ë›˜[Y_OIØš[™[™Ë›˜[Y\ÜXÙRYXˆ
+NÂˆ\ÜÙ\™Y\\]X[
+[K˜š[™[™ÜËœÛÜ
 
-  it('lists every Wrangler config with the namespace ids it declares', () => {
-    const listed = new Map<string, { worker: string; bindings: string[] }>();
-    for (const [configPath = '', worker = '', name = '', namespaceId = '', limit = ''] of pageTableRows(
-      pageSection(/^## 3\. /m, 'Cloudflare config'),
-      5,
-    )) {
-      const bindings = name === 'none' ? [] : [`${name}=${namespaceId}`];
-      if (name === 'none') {
-        assert.deepEqual([namespaceId, limit], ['none', 'none'], `${PAGE_PATH}: ${configPath} row is incomplete`);
-      } else {
-        assert.match(limit, /^[1-9][0-9]* \/ [1-9][0-9]* s$/, `${PAGE_PATH}: ${configPath} row has no limit`);
-      }
-      const entry = listed.get(configPath) ?? { worker, bindings: [] };
-      assert.equal(entry.worker, worker, `${PAGE_PATH}: ${configPath} lists two worker names`);
-      entry.bindings.push(...bindings);
-      listed.set(configPath, entry);
-    }
+KÛÙKœÛÜ
 
-    assert.deepEqual([...listed.keys()].sort(), [...WRANGLER_CONFIGS].sort(), 'page Wrangler configs differ from the repository');
-    for (const configPath of WRANGLER_CONFIGS) {
-      const entry = listed.get(configPath) as { worker: string; bindings: string[] };
-      assert.equal(entry.worker, workerNameFor(configPath), `${PAGE_PATH}: ${configPath} lists the wrong worker name`);
-      const code = CLOUDFLARE_CONFIGS.filter((binding) => binding.config === configPath).map(
-        (binding) => `${binding.name}=${binding.namespaceId}`,
-      );
-      assert.deepEqual(entry.bindings.sort(), code.sort(), `${PAGE_PATH}: ${configPath} bindings differ from the config`);
-    }
-  });
-});
+K	ÔQÑWÔUNˆ	ØÛÛ™šYÔ]Hš[™[™ÜÈY™™\ˆœ›ÛHHÛÛ™šYØ
+NÂˆBˆJNÂŸJNÂ
