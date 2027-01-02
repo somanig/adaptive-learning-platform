@@ -18,6 +18,7 @@ and the single points wallet are the product's own, not stand-ins.
 | `tests/medhora-e2e/roleAdmin.spec.mjs` | Administrator job. |
 | `tests/medhora-e2e/world.spec.mjs` | The four student areas: Chill corner, Stories, Pet shop and Study circle. |
 | `tests/medhora-e2e/mobile.spec.mjs` | The same four screens, and the four student areas, on a 390 × 844 phone viewport. |
+| `tests/medhora-e2e/tablet.spec.mjs` | The four student areas at 768 × 1024 and 1024 × 768, either side of the 1023px breakpoint where the shell rail becomes a drawer. |
 
 Nothing here touches the live Turso database, Firebase or production hosting. The
 database is a throwaway file, the accounts are sample ids, and the only network
