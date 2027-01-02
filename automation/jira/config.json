@@ -1,0 +1,13 @@
+{
+  "jira_base_url": "https://gksomani.atlassian.net",
+  "jira_cloud_id": "6238bfb5-ab12-40da-8b99-c26a0dd3f033",
+  "jira_email": "gksomani@gmail.com",
+  "jira_token_secret": "JIRA_CLOUD_KEY",
+  "jira_project": "KAN",
+  "jira_label": "create-pr",
+  "max_new_per_run": 3,
+  "git_provider": "github",
+  "comment_prefix": "This comment was created by an AI agent (OpenHands) on behalf of the project owner.",
+  "extra_instructions": "Repo rules for this organisation. They override your defaults.\n- Open a pull request only. Never merge it, never enable auto-merge, never deploy, never push to main.\n- Base the branch on the latest main and name it `agent/openhands/<jira-key-lower>-<short-slug>`.\n- Title the pull request `<JIRA-KEY>: <short summary>`.\n- Before opening the pull request, run and fix: `npm run lint`, `npm run question-bank:validate-drafts`, `npm run build`, `npm run test`, and every `tests/*.test.ts`. For MEDHORA screen changes also run `npm --prefix medhora run build` and `npm run test:e2e:medhora`.\n- Never use real names, emails, ages or learner data. Synthetic sample ids only.\n- Guardian and child-safety code must not touch Firestore or Firebase.\n- Turso is the only application database. Do not introduce a second database.\n- Keep one job per file and aim for 500 lines or fewer.\n- If a dependency blocks the work, say exactly what is missing in the pull request body instead of substituting a placeholder that looks finished.\n- End the pull request body with a short `Tested` list of the commands you actually ran.",
+  "jira_jql": "project = \"KAN\" AND comment ~ \"/build\" AND statusCategory != Done"
+}
