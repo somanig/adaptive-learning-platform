@@ -3,8 +3,8 @@ name: Build integration branch
 on:
   workflow_dispatch:
     inputs:
-      payload:
-        description: Base64 gzip tar of the resolved files
+      patch_url:
+        description: URL of the base64 xz patch
         required: true
       target_ref:
         description: Branch to push the result to
@@ -37,13 +37,28 @@ jobs:
             git fetch --depth=1 origin "$b" || true
             git checkout "$b" -- $(git diff --name-only origin/main "$b" | grep -v -E '^(docs/tasks/ROADMAP_TASKS.md|medhora/README.md|docs/tasks/ASSIGNMENTS.md|api/content/README.md|medhora/tests/practice.test.tsx)$') || true
           done
-      - name: Apply the resolved files
+      - name: Apply the resolved patch
         env:
-          PAYLOAD: ${{ inputs.payload }}
+          PATCH_URL: ${{ inputs.patch_url }}
         run: |
           set -e
-          echo "$PAYLOAD" | base64 -d > /tmp/payload.tgz
-          tar -xzf /tmp/payload.tgz -C .
+          curl -fsSL "$PATCH_URL" -o /tmp/patch.b64
+          base64 -d /tmp/patch.b64 | xz -d > /tmp/resolved.patch
+          git checkout origin/main -- \
+            api/worker/deps.ts \
+            api/worker/routes/index.ts \
+            api/worker/tests/helpers.ts \
+            medhora/src/App.tsx \
+            medhora/src/components/GuardianDashboard.tsx \
+            medhora/src/components/StudentAppShell.tsx \
+            medhora/src/lib/api.ts \
+            medhora/src/pages/PracticePage.tsx \
+            medhora/src/styles/practice-options.css \
+            medhora/tests/adaptive-practice.test.tsx \
+            medhora/tests/reviewer-page.test.tsx \
+            medhora/tests/worked-example.test.tsx \
+            medhora/worker/index.ts
+          git apply --whitespace=nowarn /tmp/resolved.patch
           git checkout origin/main -- docs/tasks/ROADMAP_TASKS.md medhora/README.md docs/tasks/ASSIGNMENTS.md api/content/README.md medhora/tests/practice.test.tsx
           rm -f .github/workflows/apply-integration.yml
       - name: Commit and push
