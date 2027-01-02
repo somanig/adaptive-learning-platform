@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { fetchMyClasses, joinClass, leaveClass, type StudentClass } from '../lib/classApi';
+import { medhoraRequest } from '../lib/api';
 import './class-pages.css';
 
 function joinedDate(value: string): string {
@@ -11,6 +12,7 @@ function joinedDate(value: string): string {
 export default function StudentClassPage({ user }: { user: User }) {
   const [classes, setClasses] = useState<StudentClass[]>([]);
   const [code, setCode] = useState('');
+  const [personalCode, setPersonalCode] = useState('');
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
@@ -62,8 +64,54 @@ export default function StudentClassPage({ user }: { user: User }) {
     }
   }
 
+  async function claimPersonal() {
+    setBusy('claim');
+    setError('');
+    setNotice('');
+    try {
+      const result = await medhoraRequest<{ label: string; duplicate: boolean }>(user, '/api/roster/claim', {
+        method: 'POST',
+        body: JSON.stringify({ code: personalCode.trim() }),
+      });
+      setNotice(result.duplicate ? 'You are already in that class.' : `You joined the class as ${result.label}.`);
+      setPersonalCode('');
+      await load();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'That code did not work.');
+    } finally {
+      setBusy('');
+    }
+  }
+
   return (
     <div className="class-student-page">
+      <section className="mh-card class-student-card" aria-labelledby="student-personal-code-title">
+        <div className="mh-card-heading">
+          <div>
+            <p className="mh-eyebrow">PERSONAL CODE</p>
+            <h2 id="student-personal-code-title">A code from your teacher</h2>
+          </div>
+        </div>
+        <p className="mh-muted">If your teacher imported the class list, use the personal code they gave you.</p>
+        <form
+          onSubmit={(event) => { event.preventDefault(); void claimPersonal(); }}
+          className="class-join-form"
+        >
+          <label className="sr-only" htmlFor="personal-code">Personal code</label>
+          <input
+            id="personal-code"
+            value={personalCode}
+            onChange={(event) => setPersonalCode(event.target.value)}
+            placeholder="ABC123"
+            maxLength={12}
+            autoComplete="off"
+          />
+          <button className="button-primary" type="submit" disabled={busy === 'claim' || personalCode.trim().length < 4}>
+            {busy === 'claim' ? 'Joining…' : 'Use my code'}
+          </button>
+        </form>
+      </section>
+
       <div className="mh-page-heading">
         <p className="mh-eyebrow">YOUR CLASS</p>
         <h1>My class</h1>
