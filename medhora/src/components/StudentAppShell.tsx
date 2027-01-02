@@ -13,6 +13,7 @@ import StoryLibrary from './StoryLibrary';
 import PetShop from './PetShop';
 import StudyCircle from './StudyCircle';
 import LeaderboardPanel from './LeaderboardPanel';
+import FriendsPanel from './FriendsPanel';
 import StudentClassPage from './StudentClassPage';
 import HelpContent from './HelpContent';
 import './StudentAppShell.css';
@@ -57,7 +58,7 @@ type Props = {
 
 const navigation = [
   ['Home', '⌂'], ['My class', '▣'], ['Levels & topics', '▦'], ['Practice', '✎'], ['Videos', '▶'],
-  ['Chill corner', '☼'], ['Stories', '▤'], ['Pet shop', '♡'], ['Study circle', '◎'], ['Leaderboard', '★'],
+  ['Chill corner', '☼'], ['Stories', '▤'], ['Pet shop', '♡'], ['Study circle', '◎'], ['Leaderboard', '★'], ['Friends', '☺'],
   ['Help', '?'],
 ] as const;
 
@@ -332,7 +333,7 @@ export default function StudentAppShell(props: Props) {
             </section>
 
             <div className="mh-doorways">
-              {(['Chill corner','Stories','Pet shop','Study circle','Leaderboard'] as const).map((name, index) => <button key={name} className="mh-doorway" onClick={() => navigate(name)}><span>{['☼','▤','♡','◎','★'][index]}</span><div><strong>{name}</strong><small>{['Relax and reset','Read learning stories','Care for your companion','Focus with your class','See your class streaks'][index]}</small></div><b>→</b></button>)}
+              {(['Chill corner','Stories','Pet shop','Study circle','Leaderboard','Friends'] as const).map((name, index) => <button key={name} className="mh-doorway" onClick={() => navigate(name)}><span>{['☼','▤','♡','◎','★','☺'][index]}</span><div><strong>{name}</strong><small>{['Relax and reset','Read learning stories','Care for your companion','Focus with your class','See your class streaks','Friends in your class'][index]}</small></div><b>→</b></button>)}
             </div>
           </>}
 
@@ -364,6 +365,7 @@ export default function StudentAppShell(props: Props) {
           {view === 'Pet shop' && <PetShop {...worldProps} />}
           {view === 'Study circle' && <StudyCircle {...worldProps} />}
           {view === 'Leaderboard' && <LeaderboardPanel {...worldProps} />}
+          {view === 'Friends' && <FriendsPanel {...worldProps} />}
           {view === 'Help' && (
             <section aria-label="Help and questions">
               <h1>Help and questions</h1>

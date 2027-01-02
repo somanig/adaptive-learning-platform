@@ -7,6 +7,7 @@ import { dailyRoutes } from './daily';
 import { guardianRoutes } from './guardian';
 import { healthRoutes } from './health';
 import { helpRoutes } from './help';
+import { homeworkRoutes } from './homework';
 import { identityRoutes } from './identity';
 import { learningRoutes } from './learning';
 import { practiceRoutes } from './practice';
@@ -25,6 +26,7 @@ export function buildRoutes(): Route[] {
     ...practiceRoutes,
     ...dailyRoutes,
     ...guardianRoutes,
+    ...homeworkRoutes,
     ...contentRoutes,
     ...learningRoutes,
     ...reviewRoutes,

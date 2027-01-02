@@ -27,6 +27,7 @@ import { canTeach, isStudent } from './access';
 import { handleClassRoute } from './classes';
 import { handleReferralRoute, promoteReferrals } from './referrals';
 import { claimRosterEntry, importClassList, readRoster } from './classImport';
+import { handleSchoolRoute } from './schools';
 import { getStudentProgress } from './progress';
 import { getStudentNextSteps } from './nextSteps';
 import { handlePracticeResumeRoute } from './resume';
@@ -37,6 +38,7 @@ import { handleHelpRoute } from './helpRoute';
 import { handleReviewDoubtRoute, handleStudentDoubtRequest } from './doubts';
 import { weeklyUsageReport } from './usage';
 import { buildLeaderboard, setGuardianShare, setNickname } from './leaderboard';
+import { cancelFriendRequest, listFriends, respondToFriendRequest, sendFriendRequest } from './friends';
 import { buildStudyPlan, PLAN_LENGTHS, planOffer, savePlan, type FocusKind } from './studyPlan';
 import { handleTutorRoute } from './tutorRoute';
 import { readStartingMethod } from './startingCheck';
@@ -784,6 +786,8 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           if (url.pathname === '/api/admin/referrals/promote' && request.method === 'POST') {
             return promoteReferrals(db);
           }
+          const schoolAdmin = await handleSchoolRoute(db, uid, url, request);
+          if (schoolAdmin) return schoolAdmin;
           return jsonResponse({ error: 'Not found.' }, 404);
         } finally {
           db.close();
@@ -1172,6 +1176,52 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           const saved = await setNickname(db, uid, body.nickname);
           if ('error' in saved) return jsonResponse({ error: saved.error }, 400);
           return jsonResponse({ ...await buildLeaderboard(db, uid), nickname: saved.nickname });
+        } finally {
+          db.close();
+        }
+      }
+
+      const isFriends = url.pathname === '/api/friends' || url.pathname.startsWith('/api/friends/');
+      if (isFriends) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          const profile = await db.execute({ sql: 'SELECT persona FROM medhora_profiles WHERE uid = ?', args: [uid] });
+          const row = profile.rows[0];
+          if (!row || String(row.persona) !== 'student') {
+            return jsonResponse({ error: 'A student profile is required for class friends.' }, 403);
+          }
+          if (url.pathname === '/api/friends') {
+            if (request.method !== 'GET') return jsonResponse({ error: 'Method not allowed.' }, 405);
+            return jsonResponse(await listFriends(db, uid));
+          }
+          if (request.method !== 'POST') return jsonResponse({ error: 'Method not allowed.' }, 405);
+          let body: Record<string, unknown>;
+          try { body = await request.json() as Record<string, unknown>; } catch { return jsonResponse({ error: 'Invalid JSON body.' }, 400); }
+          if (url.pathname === '/api/friends/request') {
+            const toUid = typeof body.toUid === 'string' ? body.toUid.trim() : '';
+            const sent = await sendFriendRequest(db, uid, toUid);
+            if ('error' in sent) return jsonResponse({ error: sent.error }, 400);
+            return jsonResponse({ ...sent, view: await listFriends(db, uid) });
+          }
+          if (url.pathname === '/api/friends/respond') {
+            const requestId = typeof body.requestId === 'string' ? body.requestId.trim() : '';
+            if (!requestId) return jsonResponse({ error: 'A request is required.' }, 400);
+            const answered = await respondToFriendRequest(db, uid, requestId, body.accept === true);
+            if ('error' in answered) return jsonResponse({ error: answered.error }, 400);
+            return jsonResponse({ ok: true, view: await listFriends(db, uid) });
+          }
+          if (url.pathname === '/api/friends/cancel') {
+            const requestId = typeof body.requestId === 'string' ? body.requestId.trim() : '';
+            if (!requestId) return jsonResponse({ error: 'A request is required.' }, 400);
+            const cancelled = await cancelFriendRequest(db, uid, requestId);
+            if ('error' in cancelled) return jsonResponse({ error: cancelled.error }, 400);
+            return jsonResponse({ ok: true, view: await listFriends(db, uid) });
+          }
+          return jsonResponse({ error: 'Not found.' }, 404);
         } finally {
           db.close();
         }
