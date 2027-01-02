@@ -1,5 +1,6 @@
 import { MemoryAdminStore, type AdminUser } from '../../admin';
 import { MemoryContentStore } from '../../content';
+import { MemoryHomeworkStore } from '../../guardian/memoryHomeworkStore';
 import { MemoryGuardianStore, MemoryLearnerRecords } from '../../guardian';
 import { MemoryIdentityStore, type IdentityProfile, type TokenVerifier } from '../../identity';
 import { MemoryMasteryStore } from '../../learning';
@@ -91,6 +92,7 @@ export function createTestApp(options: TestAppOptions = {}): TestApp {
     contentStore: content,
     answerChecker: defaultAnswerChecker,
     guardianStore: guardian,
+    homeworkStore: new MemoryHomeworkStore(),
     learnerRecords,
     learningStore: learning,
     sharedStore: shared,
