@@ -4,6 +4,7 @@ One page for every coding agent. Read this first, then only the files your task 
 
 ## Repo and flow
 - Repo: `somanig/adaptive-learning-platform`, public. Default branch `main`, protected. The required check is `CI gate`.
+- Multi-agent rule: **Start from latest main, claim one task before you work, touch only the files your task needs, never edit the board or shared docs, open one PR and stop; Freebuff merges and resolves conflicts.** Read `docs/AGENT_COLLABORATION.md`. Shared docs (`docs/AGENT_STATE.md`, `docs/tasks/ASSIGNMENTS.md`, `docs/tasks/ROADMAP_TASKS.md`, `docs/WORK_LOG.md`, `docs/HANDOVER.md`, `docs/AGENT_CONTEXT.md`, `AGENTS.md`) belong to Freebuff. List hot files and any migration number in your claim on issue #302, and wait if another open task owns a hot file. Put your report in the PR body.
 - Work on the branch your task names, cut from `main`. One pull request per task.
 - Do not merge and do not deploy unless the task says so.
 - Never put real names, emails, ages or learner data in code, tests, docs or commits. Use made-up sample ids only. Use roles, not names.
@@ -36,4 +37,4 @@ Every new module under `api/<name>/` follows the same shape. Copy it from a fini
 - You do not need to wait for `CI gate`. Open the pull request and report. The integrator checks CI and fixes or merges.
 
 ## Do not touch
-`medhora/`, `cloudflare/`, `src/`, `server/` and other modules' folders, unless your task says to.
+`medhora/`, `cloudflare/`, `src/`, `server/` and other modules' folders, unless your task says to. Never edit the shared board and handover docs listed above.
