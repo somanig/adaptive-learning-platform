@@ -6,6 +6,7 @@ import { contentRoutes } from './content';
 import { dailyRoutes } from './daily';
 import { guardianRoutes } from './guardian';
 import { healthRoutes } from './health';
+import { helpRoutes } from './help';
 import { identityRoutes } from './identity';
 import { learningRoutes } from './learning';
 import { practiceRoutes } from './practice';
@@ -19,6 +20,7 @@ export function buildRoutes(): Route[] {
     ...authRoutes,
     ...reportRoutes,
     ...publicRoutes,
+    ...helpRoutes,
     ...identityRoutes,
     ...practiceRoutes,
     ...dailyRoutes,
