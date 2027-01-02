@@ -28,7 +28,8 @@ Last updated: 2 January 2027.
 
 ## Open pull requests
 
-- None for tasks. PR #361 and PR #362 merged the open task work on 2 January 2027.
+- PR #375 TASK-086 four-role browser tests, in review on `agent/openhands/task-086-four-role-e2e`.
+- None other. PR #361 and PR #362 merged the open task work on 2 January 2027.
 - Extra unclaimed branch: `agent/openhands/donations-support-medhora` (no PR yet).
 
 ## Branches
