@@ -28,7 +28,7 @@ Roles: Freebuff, pilot lead, second coder, OpenHands. gpt1 is out of the project
 3. TASK-035 admin screens on the unified API: done, merged (#307).
 4. TASK-053 admin question edit withdraws the topic: done, merged (#310).
 5. TASK-080 account and role admin screen: done, merged (#322).
-6. TASK-043 retire the pilot Worker and prototype folders. Needs TASK-032, TASK-034 and TASK-035, all merged. Ready to start.
+6. TASK-043 retire the pilot Worker and prototype folders. Moved to OpenHands, batch six.
 
 Note: TASK-040 rate limits is done, merged (#311).
 
@@ -122,6 +122,16 @@ All remaining open roadmap tasks are assigned to OpenHands now so no later assig
 13. TASK-114 Live online classes decision (decision only). Needs TASK-085. Start when TASK-085 is merged.
 14. TASK-121 AI tutor safe hints with cost limits. Needs TASK-020 and TASK-050. Start when TASK-050 is merged.
 
+### Moved pending tasks to OpenHands, assigned 2 January 2027
+
+These tasks were waiting in other lanes. All are now with OpenHands so no open task waits on a person's lane. Freebuff still merges and deploys. Each task has its own branch from latest main and can start now.
+
+1. TASK-038 accessibility: keyboard, screen reader and focus fixes. Prerequisites are merged. Ready to start. This task unlocks TASK-071 and TASK-072.
+2. TASK-039 end-to-end tests across the main user paths. Prerequisites are merged. Ready to start.
+3. TASK-050 tutor consent and flag wiring. Needs TASK-020 and TASK-033, both merged. Ready to start. This task unlocks TASK-121.
+4. TASK-043 retire the pilot Worker and prototype folders. Needs TASK-032, TASK-034 and TASK-035, all merged. Ready to start. This includes checking that every feature on the old pilot site is on MEDHORA before the old Worker is removed.
+5. TASK-068 rate-limit ids unique. Needs TASK-040, merged. Ready to start.
+
 ## second coder
 
 1. TASK-025 curriculum tables and load the 288 objectives: done, merged.
@@ -133,12 +143,12 @@ All remaining open roadmap tasks are assigned to OpenHands now so no later assig
 7. TASK-046 export and delete across all Turso stores: done, merged (#305).
 8. TASK-049 restore drill and rollback steps: done, merged (#269).
 9. TASK-040 rate limits and abuse controls on every public route: done, merged (#311).
-10. TASK-068 rate-limit ids unique: running now, branch `agent/freebuff/task-068-rate-limit-ids`. Needs TASK-040, merged.
+10. TASK-068 rate-limit ids unique: moved to OpenHands, batch six.
 11. TASK-047 monitoring dashboards and alerts: moved to OpenHands.
 12. TASK-064 child data policy and retention expiry: moved to OpenHands, merged (#325).
 13. TASK-058 adaptive next question with saved reason: done, merged 2 January 2027 via PR #361. Then TASK-072 read-aloud, text size and keyboard use (needs TASK-038).
 
-Summary of OpenHands assignments: TASK-059, 077, 081, 106, 029, 031, 036, 052, 067, 090, 093, 034, 020, 033, 056, 062, 069, 063. Parallel batch two: TASK-076, 079, 082, 083, 084, 086, 094, 105, 119, 078. Parallel batch three: TASK-085, 089, 091, 092, 097, 101, 109, 120, 087, 108. Parallel batch four, assigned 2 January 2027: TASK-098, 102, 104, 095, 096, 100, 103, 099. Parallel batch five, assigned 2 January 2027: TASK-070, 071, 072, 073, 074, 075, 088, 107, 110, 111, 112, 113, 114 and 121.
+Summary of OpenHands assignments: TASK-059, 077, 081, 106, 029, 031, 036, 052, 067, 090, 093, 034, 020, 033, 056, 062, 069, 063. Parallel batch two: TASK-076, 079, 082, 083, 084, 086, 094, 105, 119, 078. Parallel batch three: TASK-085, 089, 091, 092, 097, 101, 109, 120, 087, 108. Parallel batch four, assigned 2 January 2027: TASK-098, 102, 104, 095, 096, 100, 103, 099. Parallel batch five, assigned 2 January 2027: TASK-070, 071, 072, 073, 074, 075, 088, 107, 110, 111, 112, 113, 114 and 121. Moved to OpenHands, assigned 2 January 2027: TASK-038, 039, 050, 043 and 068.
 
 ## pilot lead
 
@@ -150,8 +160,8 @@ Summary of OpenHands assignments: TASK-059, 077, 081, 106, 029, 031, 036, 052, 0
 6. TASK-031 MEDHORA write routes on the new Worker: moved to OpenHands.
 7. TASK-033 parent and guardian screens: moved to OpenHands.
 8. TASK-034 reviewer screens: moved to OpenHands.
-9. TASK-050 tutor consent and flag wiring. Needs TASK-020 and TASK-033, both merged.
-10. TASK-036 moved to OpenHands. TASK-038 accessibility and TASK-039 end to end tests: prerequisites are merged.
+9. TASK-050 tutor consent and flag wiring: moved to OpenHands, batch six. Needs TASK-020 and TASK-033, both merged.
+10. TASK-036 moved to OpenHands. TASK-038 accessibility and TASK-039 end to end tests: moved to OpenHands, batch six.
 
 ## Done in Room 2 (freebuff)
 
@@ -161,4 +171,4 @@ TASK-065 incident and safeguarding runbook: merged.
 
 ## Still unassigned
 
-None. Every open roadmap task is assigned to a lane. New work decided by the owner will be assigned in the same message the owner gives it, without a separate board wait.
+Only TASK-066 make the repo private. That is an owner account action and cannot be done by an agent. Every coding task is assigned to OpenHands or done.
