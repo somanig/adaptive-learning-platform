@@ -33,6 +33,15 @@ function gh(args) {
   return execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 }
 
+function listBranches(repo) {
+  const path = repo
+    ? `repos/${repo}/branches?per_page=100`
+    : 'repos/{owner}/{repo}/branches?per_page=100';
+  const parsed = JSON.parse(gh(['api', path]));
+  if (!Array.isArray(parsed)) throw new Error('Unexpected branch listing from GitHub.');
+  return parsed.map((entry) => entry.name);
+}
+
 function listPullRequests(state, limit, repo) {
   const fields = 'number,title,headRefName,state,mergedAt,url';
   const raw = gh([
@@ -78,8 +87,7 @@ function main() {
   try {
     open = listPullRequests('open', args.limit, args.repo);
     closed = listPullRequests('merged', args.limit, args.repo);
-    const rawBranches = gh(['api', `repos/{owner}/{repo}/branches?per_page=100`, ...(args.repo ? ['--repo', args.repo] : [])]);
-    branches = JSON.parse(rawBranches).map((entry) => entry.name);
+    branches = listBranches(args.repo);
   } catch (error) {
     console.error(`Lookup failed: ${error.message}`);
     return 2;
