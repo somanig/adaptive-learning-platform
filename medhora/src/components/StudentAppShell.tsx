@@ -115,12 +115,15 @@ export default function StudentAppShell(props: Props) {
               <span aria-hidden="true">{icon}</span>{name}
             </button>
           ))}
-          {/* The progress and next steps pages are their own routes, so they are links, not views. */}
+          {/* The progress, next steps and starting check pages are their own routes, so they are links. */}
           <a className="mh-nav-link" href="/progress" onClick={closeDrawer}>
             <span aria-hidden="true">◎</span>Progress
           </a>
           <a className="mh-nav-next-step" href="/next-steps" onClick={closeDrawer}>
             <span aria-hidden="true">➜</span>What to do next
+          </a>
+          <a className="mh-nav-starting-check" href="/starting-check" onClick={closeDrawer}>
+            <span aria-hidden="true">◈</span>Starting check
           </a>
         </nav>
         <div className="mh-sidebar-bottom">
