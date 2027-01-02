@@ -10,28 +10,72 @@ The new Worker uses the in-memory `RateLimiter` in `api/shared/rateLimiter.ts`.
 Its ids are bucket names only. It declares no Cloudflare `ratelimits` binding,
 so these names never enter a Cloudflare namespace.
 
-| Rule id (`api/worker/deps.ts`) | Limit | Routes that use it |
-|---|---|---|
-| `health` | 300/min | `health.get` |
-| `read` | 120/min | `config.read`, `subjects.list`, `identity.me`, `identity.profile.read`, `practice.summary.read`, `guardian.children.list`, `content.pending.get`, `learning.pending.get`, `admin.summary.read`, `admin.students.list`, `admin.students.read` |
-| `write` | 30/min | `practice.sessions.create`, `practice.attempts.create`, `guardian.consent.change`, `content.pending.post`, `learning.pending.post`, `admin.pending.post`, `admin.pending.put`, `admin.pending.patch`, `admin.pending.delete` |
-| `login` | 10/min | `auth.login` |
-| `report` | 5/min | `report.create` |
+### Rule ids (5)
 
-Route ids (23): `admin.pending.delete`, `admin.pending.patch`, `admin.pending.post`,
-`admin.pending.put`, `admin.students.list`, `admin.students.read`,
-`admin.summary.read`, `auth.login`, `config.read`, `content.pending.get`,
-`content.pending.post`, `guardian.children.list`, `guardian.consent.change`,
-`health.get`, `identity.me`, `identity.profile.read`, `learning.pending.get`,
-`learning.pending.post`, `practice.attempts.create`, `practice.sessions.create`,
-`practice.summary.read`, `report.create`, `subjects.list`.
+A rule is a bucket name with one limit and one window. A route that names a
+rule that does not exist is refused, so the default is closed.
+
+| Rule id (`api/worker/deps.ts`) | Limit | Routes |
+|---|---|---|
+| `health` | 300 / 60 s | 1 |
+| `read` | 120 / 60 s | 14 |
+| `write` | 30 / 60 s | 23 |
+| `login` | 10 / 60 s | 1 |
+| `report` | 5 / 60 s | 1 |
+
+### Route ids (40)
+
+Every route in `buildRoutes()` has one unique route id and names one rule.
+
+| Route id | Rule |
+|---|---|
+| `admin.accounts.update` | `write` |
+| `admin.pending.delete` | `write` |
+| `admin.pending.patch` | `write` |
+| `admin.pending.post` | `write` |
+| `admin.pending.put` | `write` |
+| `admin.review.decision.create` | `write` |
+| `admin.students.list` | `read` |
+| `admin.students.profile.update` | `write` |
+| `admin.students.read` | `read` |
+| `admin.summary.read` | `read` |
+| `admin.users.update` | `write` |
+| `auth.login` | `login` |
+| `config.read` | `read` |
+| `content.pending.get` | `read` |
+| `content.pending.post` | `write` |
+| `daily.task.read` | `read` |
+| `guardian.children.list` | `read` |
+| `guardian.consent.change` | `write` |
+| `guardian.delete.create` | `write` |
+| `guardian.export.create` | `write` |
+| `guardian.link.create` | `write` |
+| `guardian.monthlySummary.read` | `read` |
+| `health.get` | `health` |
+| `identity.me` | `read` |
+| `identity.profile.read` | `read` |
+| `learning.pending.get` | `read` |
+| `learning.pending.post` | `write` |
+| `practice.answer.create` | `write` |
+| `practice.attempts.create` | `write` |
+| `practice.sessions.create` | `write` |
+| `practice.summary.read` | `read` |
+| `report.create` | `report` |
+| `report.list` | `read` |
+| `review.release.batch` | `write` |
+| `review.release.create` | `write` |
+| `review.signoff.batch` | `write` |
+| `review.signoff.create` | `write` |
+| `review.withdraw.batch` | `write` |
+| `review.withdraw.create` | `write` |
+| `subjects.list` | `read` |
 
 ## 2. Other app rate-limit ids
 
 | Source | Ids | Notes |
 |---|---|---|
 | `server/middleware/apiRateLimit.ts` | key prefixes `general`, `sensitive` | Per-process Express limiter. Not a Cloudflare binding. |
-| `medhora/worker/` | none | The MEDHORA Worker has no rate limiter. |
+| `medhora/worker/hintSource.ts` | no bucket id; Turso key `medhora-hint:<uid hash>` | Daily tutor hint limit of 20 calls (`MAX_HINTS_PER_DAY`) counted in table `tutor_hint_calls`. A database counter, not a Cloudflare binding, so it cannot clash with a namespace id. |
 | `cloudflare/worker.ts` | binding names `API_IP_LIMITER`, `USER_API_LIMITER`, `USER_WRITE_LIMITER` | Uses the bindings from `wrangler.jsonc`. |
 
 ## 3. Cloudflare config rate-limit ids
@@ -50,15 +94,17 @@ bindings. The other tracked Wrangler configs declare none.
 
 ## 4. Comparison result
 
-- Route ids: 23, all unique. Every route has a non-empty bucket.
-- Bucket and rule ids: 5, all unique. Every route bucket has a rule, and every
-  rule is used by at least one route.
+- Route ids: 40, all unique. Every route has a non-empty bucket that names a rule.
+- Bucket and rule ids: 5, all unique. Every rule is used by at least one route,
+  and the route counts in the rule table match the route table.
 - Cloudflare binding names: unique per Worker.
 - Cloudflare namespace ids: `9026123001`, `9026123002`, `9026123003` are
   distinct and all are positive integers. No two Worker configs in the
   repository share a namespace id.
 - The new API Worker's bucket names are in-memory keys, not Cloudflare
-  namespaces, so they do not clash with any Cloudflare id.
+  namespaces, so they do not clash with any Cloudflare id. The MEDHORA tutor
+  hint limit is a Turso row count keyed by a learner hash, so it has no id that
+  can clash either.
 - No clash was found in the repository, so no config value was changed.
 
 ## 5. What the owner must check in Cloudflare
@@ -93,3 +139,7 @@ Cloudflare bindings from `wrangler.jsonc`, `api/worker/wrangler.jsonc`,
 `medhora/wrangler.toml` and `medhora/wrangler.deploy.toml`. It fails on a
 missing or duplicate id, on a route with no rule, and on a `namespace_id` that
 is shared by two Worker configs or by two bindings in the same Worker.
+
+It also reads this page. A new or renamed route, a changed rule, a wrong route
+count or a new Cloudflare binding fails the test until the page is updated, so
+the list the owner checks cannot drift from the code.
