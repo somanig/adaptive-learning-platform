@@ -14,6 +14,11 @@ The logic is ported from `medhora/worker/guardian.ts`, the guardian routes in `m
 - `retentionPorts.ts`, `retentionPolicy.ts`, `retentionSafety.ts`, `retentionRun.ts`: the child
   data retention schedule, the safety gate every run passes, and the job body. See
   `docs/RETENTION_POLICY.md` for the schedule in plain words.
+- `monthlyWindow.ts`, `monthlySummaryPorts.ts`, `monthlySummary.ts`: the parent's monthly progress
+  plan (TASK-062). It reads one Singapore month of the child's own saved work and names strengths,
+  gaps and next goals in plain words. Reachable at
+  `GET /api/guardian/monthly-summary?learnerId=<id>&month=YYYY-MM` through
+  `api/worker/routes/guardian.ts`; `month` is optional and defaults to the current month.
 - `roles.ts`: only the `guardian` role may use guardian operations.
 - `errors.ts`, `validation.ts`: safe errors and input checks.
 
@@ -52,6 +57,13 @@ Audit writes go through the small `AuditSink` interface in `ports.ts`, so the mo
 - Retention deletes only when every safety check holds: not a dry run, production, the `retention.apply`
   flag on, a restore point no older than 26 hours, a sane clock and a valid policy. A refused run counts
   and stops. A run never removes a row another row still points at, and never touches a decision audit line.
+- The monthly summary needs an active link and an active consent for `analytics` or `all`. It reads
+  only that guardian's linked child, never names a child, never shows a typed answer, and never ranks
+  the child against another child or a score.
+- A month is the calendar month in Singapore time and half-open: the first moment is inside, the start
+  of the next month is not. A month the code cannot read is refused, not guessed.
+- A topic needs at least four questions in the month before it is called a strength or a gap. Titles
+  come from the curriculum; an objective with no title shows plain words, never an internal id.
 - Tests use made-up sample ids and data only.
 
 ## Running tests

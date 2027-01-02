@@ -263,6 +263,11 @@ Needs: TASK-032.
 Build: monthly plan for the parent from the child's own work: strengths, gaps, next goals. This completes the P6 MVP.
 Done when: a parent sees strengths, gaps and next goals for the month.
 Needs: TASK-030, 033.
+Built: summary builder in `api/guardian/monthlySummary.ts` with the month window in
+`monthlyWindow.ts` and the child-work port in `monthlySummaryPorts.ts`; route
+`GET /api/guardian/monthly-summary` in `api/worker/routes/guardian.ts`. Tests:
+`npm run test:guardian` and `npm run test:worker`. The parent screen still runs on the MEDHORA
+Worker, so nothing shows it yet; see `api/guardian/REPORT.md`.
 
 ### TASK-063 - Privacy notice and terms of use (roadmap 17)
 Build: write both pages and link them on every sign-in, parent and consent screen.

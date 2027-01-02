@@ -1,5 +1,7 @@
+import { ContentRepository } from '../../content';
 import {
   buildChildExport,
+  buildMonthlySummary,
   deleteChildData,
   grantOrWithdrawConsent,
   linkChildByCode,
@@ -50,6 +52,33 @@ export const guardianRoutes: Route[] = [
         role: identity.role,
       });
       return { body: { children } };
+    },
+  },
+  {
+    id: 'guardian.monthlySummary.read',
+    method: 'GET',
+    path: '/api/guardian/monthly-summary',
+    auth: { roles: ['guardian'] },
+    rateLimit: { bucket: 'read' },
+    handler: async ({ url, deps, identity }) => {
+      if (!identity) throw new AppError('unauthorized', 'A valid sign-in is required.');
+      const content = new ContentRepository(deps.contentStore);
+      const summary = await buildMonthlySummary(
+        deps.guardianStore,
+        {
+          listPracticeAttempts: (learnerId) => deps.learnerRecords.listPracticeAttempts(learnerId),
+          listMastery: (learnerId) => deps.learnerRecords.listMastery(learnerId),
+          listSessions: (learnerId) => deps.learnerRecords.listSessions(learnerId),
+          objectiveTitle: async (objectiveId) => content.getObjective(objectiveId)?.title ?? null,
+        },
+        { userId: identity.userId, role: identity.role },
+        {
+          learnerId: url.searchParams.get('learnerId'),
+          month: url.searchParams.get('month') ?? undefined,
+        },
+        guardianClock(deps),
+      );
+      return { body: summary };
     },
   },
   {

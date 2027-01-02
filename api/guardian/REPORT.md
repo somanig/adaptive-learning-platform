@@ -193,3 +193,59 @@ A run changes data only when all six hold: a dry run was not asked for, the envi
 | `npm run build` | pass |
 | `npm run build:worker` | pass, the cron entry is accepted by Wrangler |
 | `npm run question-bank:validate-drafts` | pass |
+
+## TASK-062 - Parent monthly progress summary
+
+### Outcome and scope
+
+One read model that builds the parent's monthly plan from the child's own work: strengths, gaps and
+next goals for one month, in plain words, plus the activity counts behind them. It extends
+`api/guardian/` because the parent is the reader. Only `api/guardian/`, one route in
+`api/worker/routes/guardian.ts` and docs changed. No migration, no schema change, no new package, no
+deploy and no live database change.
+
+### Files
+
+| File | Change | Purpose | Lines now | Tests covering it |
+|---|---|---|---|---|
+| `api/guardian/monthlyWindow.ts` | added | Resolves a requested month into a Singapore half-open window | 74 | `api/guardian/tests/monthlyWindow.test.ts` |
+| `api/guardian/monthlySummaryPorts.ts` | added | The child-work port and the summary view shapes | 50 | used by both summary test files |
+| `api/guardian/monthlySummary.ts` | added | Builds the summary: authorization, joins, ratings, goals, wording | 282 | `api/guardian/tests/monthlySummary.test.ts` |
+| `api/guardian/index.ts` | changed | Exports the three new files | 17 | `npm run test:guardian` |
+| `api/worker/routes/guardian.ts` | changed | `GET /api/guardian/monthly-summary`, guardian role, read rate limit | 163 | `api/worker/tests/guardianMonthlySummaryRoute.test.ts` |
+| `api/guardian/tests/monthlyWindow.test.ts` | added | Month parsing, boundaries, refusals | 50 | itself |
+| `api/guardian/tests/monthlySummary.test.ts` | added | Strengths, gaps, goals, filtering, permissions, empty month, no leak | 339 | itself |
+| `api/worker/tests/guardianMonthlySummaryRoute.test.ts` | added | The route end to end through the Worker app | 133 | itself |
+
+### Rules applied
+
+- M3: the summary never reads practice or learning tables. It reads through `MonthlyWorkSource`,
+  which the Worker fills from `LearnerRecords` and the curriculum titles from `ContentRepository`.
+- S1/S2: `learnerId` is required text, an unreadable `month` is a 400, and a missing link or consent
+  is refused before any record is read.
+- An attempt names a session and the session names the objective, so the month is grouped through
+  that join. An attempt whose session is unknown still counts in the activity totals but is attributed
+  to no topic, rather than being guessed at.
+- An attempt with an unreadable timestamp is skipped, so one corrupt row cannot break a parent's page.
+- P2: sample ids and made-up work only in tests. The payload holds no names, no typed answers and no
+  other child's rows.
+
+### Not done, on purpose
+
+- No screen. The MEDHORA parent area (`medhora/src/components/GuardianDashboard.tsx`) still reads
+  `medhora/worker/guardian.ts`, and the unified API Worker in `api/worker/` is not deployed. The
+  summary is therefore served and tested at the API level only until MEDHORA moves to that Worker, or
+  until a MEDHORA-side route is added as its own task. `medhora/` was left untouched, as
+  `docs/AGENT_CONTEXT.md` requires.
+- No email and no push. TASK-078 sends the weekly parent summary from this monthly data.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| `npx tsc --noEmit` | pass, after `npm install --no-save --legacy-peer-deps eslint@10.17.0` as `docs/AGENT_CONTEXT.md` says |
+| `npm run lint` | pass |
+| `npm run test:guardian` | 77 tests pass |
+| `npm run test:worker` | 137 tests pass |
+| `npm run test:unit` | pass, 15 groups, every group `fail 0` |
+| `npm run build` | pass |

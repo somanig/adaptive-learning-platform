@@ -55,7 +55,11 @@ Note: TASK-040 rate limits is done, merged (#311).
 21. TASK-034 reviewer screens in MEDHORA: assigned 2 January, branch `agent/openhands/task-034-reviewer-screens` from latest main. Needs TASK-027 (merged) and TASK-031 on main. TASK-031 is draft PR #338, so start when TASK-031 is merged.
 22. TASK-020 tutor module: done, merged 2 January 2027 via PR #361. Moved from the pilot lead list, assigned 2 January. Ready now; old PR #234 is closed.
 23. TASK-115 to 118 student world: done, merged 2 January 2027 via PR #362. One points wallet and ledger, then Chill corner, Stories, Pet shop and Study circle (Study circle proposed as TASK-121). Needs TASK-030 and TASK-032, both merged.
-24. TASK-033 parent and guardian screens: moved from the pilot lead list, assigned 2 January, branch `agent/openhands/task-033-guardian-portal` from latest main. Needs TASK-029 on main. TASK-029 is draft PR #335, so start when TASK-029 is merged.
+24. TASK-062 parent monthly progress summary: taken by the owner's instruction on 2 January 2027,
+    branch `agent/openhands/task-062-parent-monthly-summary` from `main` at `aa1b725`. Builds the
+    summary in `api/guardian/` and its route in `api/worker/`. Needs TASK-030 and TASK-033, both
+    merged. It does not touch `medhora/`, so no other task's files move.
+25. TASK-033 parent and guardian screens: moved from the pilot lead list, assigned 2 January, branch `agent/openhands/task-033-guardian-portal` from latest main. Needs TASK-029 on main. TASK-029 is draft PR #335, so start when TASK-029 is merged.
 
 ## second coder
 
