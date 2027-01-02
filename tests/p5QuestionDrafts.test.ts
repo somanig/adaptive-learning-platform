@@ -293,6 +293,52 @@ const FRACTION_MULTIPLY_CHECKS: readonly FamilyCheck[] = [
   { pattern: /^Recall the whole rule: what is 8\/8 of (\d+)\?$/, answer: (n) => n[2] },
 ];
 
+const VOLUME_FORMULA_CHECKS: readonly FamilyCheck[] = [
+  { pattern: /^A cuboid is (\d+) cm long, (\d+) cm wide and (\d+) cm high\. Find its volume in cm³\.$/, answer: (n) => n[0] * n[1] * n[2] },
+  { pattern: /^A cuboid has volume (\d+) cm³, length (\d+) cm and breadth (\d+) cm\. Find its height in cm\.$/, answer: (n) => n[0] / (n[1] * n[2]) },
+  { pattern: /^A tank has a base area of (\d+) cm² and a height of (\d+) cm\. Find its volume in cm³\.$/, answer: (n) => n[0] * n[1] },
+  { pattern: /^A cuboid of volume (\d+) cm³ is (\d+) cm wide and (\d+) cm high\. Find its length in cm\.$/, answer: (n) => n[0] / (n[1] * n[2]) },
+  { pattern: /^A water tank holds (\d+) cm³ when full\. How many litres is that\?$/, answer: (n) => n[0] / 1000 },
+  { pattern: /^Work out the volume in cm³ of a cuboid measuring (\d+) cm by (\d+) cm by (\d+) cm\.$/, answer: (n) => n[0] * n[1] * n[2] },
+  { pattern: /^Work out the volume in cm³ of a solid with base area (\d+) cm² and height (\d+) cm\.$/, answer: (n) => n[0] * n[1] },
+  { pattern: /^Work out the breadth in cm of a cuboid with volume (\d+) cm³, length (\d+) cm and height (\d+) cm\.$/, answer: (n) => n[0] / (n[1] * n[2]) },
+  { pattern: /^Work out the volume in cm³ of a container whose base area is (\d+) cm² and whose height is (\d+) cm\.$/, answer: (n) => n[0] * n[1] },
+  { pattern: /^Work out the volume in cm³ of a tank that holds (\d+) litres\.$/, answer: (n) => n[0] * 1000 },
+  { pattern: /^A fish tank is (\d+) cm long, (\d+) cm wide and (\d+) cm high\. What is its volume in cm³\?$/, answer: (n) => n[0] * n[1] * n[2] },
+  { pattern: /^A carton has volume (\d+) cm³ and a square base of (\d+) cm by (\d+) cm\. What is its height in cm\?$/, answer: (n) => n[0] / (n[1] * n[2]) },
+  { pattern: /^A box measuring (\d+) cm by (\d+) cm by (\d+) cm is packed with cubes of edge 2 cm\. How many cubes fill the box\?$/, answer: (n) => (n[0] / 2) * (n[1] / 2) * (n[2] / 2) },
+  { pattern: /^A swimming pool has a base area of (\d+) m² and a depth of (\d+) m\. What is its volume in m³\?$/, answer: (n) => n[0] * n[1] },
+  { pattern: /^A tank of volume (\d+) cm³ is filled with water\. How many litres of water does it hold when one litre is 1000 cm³\?$/, answer: (n) => n[0] / 1000 },
+  { pattern: /^Remember the volume rule: multiply (\d+), (\d+) and (\d+)\. Give the volume\.$/, answer: (n) => n[0] * n[1] * n[2] },
+  { pattern: /^Remember the volume rule: base area (\d+) cm² and height (\d+) cm\. Give the volume in cm³\.$/, answer: (n) => n[0] * n[1] },
+  { pattern: /^Remember the litre rule: a container holds (\d+) litres\. Give its volume in cm³\.$/, answer: (n) => n[0] * 1000 },
+  { pattern: /^Remember the volume rule: volume (\d+) cm³ with length (\d+) cm and breadth (\d+) cm\. Give the height in cm\.$/, answer: (n) => n[0] / (n[1] * n[2]) },
+  { pattern: /^Remember the litre rule: a tank holds (\d+) cm³\. Give the volume in litres\.$/, answer: (n) => n[0] / 1000 },
+];
+
+const TRIANGLE_PROPERTIES_CHECKS: readonly FamilyCheck[] = [
+  { pattern: /^Two angles of a triangle are (\d+)° and (\d+)°\. Find the third angle in degrees\.$/, answer: (n) => 180 - n[0] - n[1] },
+  { pattern: /^An isosceles triangle has two equal angles of (\d+)° each\. Find the third angle in degrees\.$/, answer: (n) => 180 - 2 * n[0] },
+  { pattern: /^A triangle has a right angle and another angle of (\d+)°\. Find the third angle in degrees\.$/, answer: (n) => 90 - n[0] },
+  { pattern: /^An equilateral triangle has a perimeter of (\d+) cm and three equal angles\. Find one angle in degrees\.$/, answer: () => 60 },
+  { pattern: /^Two angles of a triangle are (\d+)° and (\d+)°\. What is the sum of all three angles in degrees\?$/, answer: () => 180 },
+  { pattern: /^Work out the third angle in degrees of a triangle with angles (\d+)° and (\d+)°\.$/, answer: (n) => 180 - n[0] - n[1] },
+  { pattern: /^Work out the third angle in degrees of an isosceles triangle whose two equal angles are (\d+)° each\.$/, answer: (n) => 180 - 2 * n[0] },
+  { pattern: /^Work out the third angle in degrees of a right-angled triangle with one angle of (\d+)°\.$/, answer: (n) => 90 - n[0] },
+  { pattern: /^Work out one angle in degrees of an equilateral triangle with sides of (\d+) cm\.$/, answer: () => 60 },
+  { pattern: /^Work out the angle marked in a triangle whose other two angles are (\d+)° and (\d+)°\.$/, answer: (n) => 180 - n[0] - n[1] },
+  { pattern: /^Two corners of a triangular sail are (\d+)° and (\d+)°\. What is the third corner in degrees\?$/, answer: (n) => 180 - n[0] - n[1] },
+  { pattern: /^A roof is an isosceles triangle with two equal base angles of (\d+)°\. How many degrees is the angle at the top\?$/, answer: (n) => 180 - 2 * n[0] },
+  { pattern: /^A set square is a right-angled triangle\. One of its other angles is (\d+)°\. How many degrees is the remaining angle\?$/, answer: (n) => 90 - n[0] },
+  { pattern: /^Three identical road signs form equilateral triangles with a total perimeter of (\d+) cm\. How many degrees is each angle of one sign\?$/, answer: () => 60 },
+  { pattern: /^A triangular tile has angles of (\d+)° and (\d+)° and one right angle\. How many degrees do its three angles add up to\?$/, answer: () => 180 },
+  { pattern: /^Remember the triangle angle sum: with one angle of (\d+)°, what is the sum of the other two angles in degrees\?$/, answer: (n) => 180 - n[0] },
+  { pattern: /^Remember the isosceles fact: two equal angles of (\d+)° each\. Give the total of those two angles in degrees\.$/, answer: (n) => 2 * n[0] },
+  { pattern: /^Remember the right-angle fact: a triangle has a right angle and an angle of (\d+)°\. Give the third angle in degrees\.$/, answer: (n) => 90 - n[0] },
+  { pattern: /^Remember the equilateral fact: a triangle has three equal sides of (\d+) cm\. Give one angle in degrees\.$/, answer: () => 60 },
+  { pattern: /^Remember the triangle angle sum: one angle is (\d+)°\. Give the total of all three angles in degrees\.$/, answer: () => 180 },
+];
+
 describe('the P5 draft mathematics holds up under an independent check', () => {
   const topics: Array<[string, readonly FamilyCheck[]]> = [
     ['sg-math-p5-ops-order', ORDER_OF_OPERATIONS_CHECKS],
@@ -302,6 +348,8 @@ describe('the P5 draft mathematics holds up under an independent check', () => {
     ['sg-math-p5-angle-relations', ANGLE_RELATIONS_CHECKS],
     ['sg-math-p5-rate', RATE_CHECKS],
     ['sg-math-p5-fraction-multiply', FRACTION_MULTIPLY_CHECKS],
+    ['sg-math-p5-volume-formula', VOLUME_FORMULA_CHECKS],
+    ['sg-math-p5-triangle-properties', TRIANGLE_PROPERTIES_CHECKS],
   ];
 
   it('uses one recognisable prompt family per archetype, forty questions each', () => {

@@ -357,6 +357,109 @@ const FRACTION_MULTIPLY: TopicAuthor = {
   },
 };
 
+/** Cuboid and tank dimensions. One dimension is unique per variant, so prompts never repeat. */
+function box(k: number, offset: number) {
+  return {
+    length: 20 + k + (offset % 3),
+    breadth: 3 + ((k * 3 + offset) % 7),
+    height: 4 + ((k * 5 + offset) % 6),
+  };
+}
+
+const VOLUME_FORMULA: TopicAuthor = {
+  hints: {
+    identify: 'Find the three dimensions of the solid, or the base area and the height when the shape is described that way.',
+    method: 'The volume of a cuboid is length multiplied by breadth multiplied by height, and a cube is a cuboid with equal edges.',
+    apply: 'Multiply the base area by the height, or multiply the three edge lengths together, keeping the cubic unit.',
+    check: 'Divide the volume by two of the dimensions and confirm you recover the third.',
+  },
+  archetypes: {
+    guided_practice: [
+      (k) => { const { length, breadth, height } = box(k, OFFSET(0, 0)); return task(`A cuboid is ${length} cm long, ${breadth} cm wide and ${height} cm high. Find its volume in cm³.`, length * breadth * height, `Volume = ${length} × ${breadth} × ${height} = ${length * breadth * height} cm³.`); },
+      (k) => { const { length, breadth, height } = box(k, OFFSET(0, 1)); const volume = length * breadth * height; return task(`A cuboid has volume ${volume} cm³, length ${length} cm and breadth ${breadth} cm. Find its height in cm.`, height, `Height = ${volume} ÷ (${length} × ${breadth}) = ${volume} ÷ ${length * breadth} = ${height} cm.`); },
+      (k) => { const area = 10 * k + 5; const height = 2 + (k % 6); return task(`A tank has a base area of ${area} cm² and a height of ${height} cm. Find its volume in cm³.`, area * height, `Volume = base area × height = ${area} × ${height} = ${area * height} cm³.`); },
+      (k) => { const { length, breadth, height } = box(k, OFFSET(0, 3)); const volume = length * breadth * height; return task(`A cuboid of volume ${volume} cm³ is ${breadth} cm wide and ${height} cm high. Find its length in cm.`, length, `Length = ${volume} ÷ (${breadth} × ${height}) = ${volume} ÷ ${breadth * height} = ${length} cm.`); },
+      (k) => { const area = 100 * (10 + k); return task(`A water tank holds ${area} cm³ when full. How many litres is that?`, area / 1000, `One litre is 1000 cm³, so ${area} ÷ 1000 = ${area / 1000} litres.`); },
+    ],
+    independent_check: [
+      (k) => { const { length, breadth, height } = box(k, OFFSET(1, 0)); return task(`Work out the volume in cm³ of a cuboid measuring ${length} cm by ${breadth} cm by ${height} cm.`, length * breadth * height, `${length} × ${breadth} × ${height} = ${length * breadth * height} cm³.`); },
+      (k) => { const area = 10 * k + 3; const height = 3 + (k % 5); return task(`Work out the volume in cm³ of a solid with base area ${area} cm² and height ${height} cm.`, area * height, `${area} × ${height} = ${area * height} cm³.`); },
+      (k) => { const { length, breadth, height } = box(k, OFFSET(1, 2)); const volume = length * breadth * height; return task(`Work out the breadth in cm of a cuboid with volume ${volume} cm³, length ${length} cm and height ${height} cm.`, breadth, `${volume} ÷ (${length} × ${height}) = ${volume} ÷ ${length * height} = ${breadth} cm.`); },
+      (k) => { const area = 10 * k + 7; const height = 4 + (k % 4); return task(`Work out the volume in cm³ of a container whose base area is ${area} cm² and whose height is ${height} cm.`, area * height, `${area} × ${height} = ${area * height} cm³.`); },
+      (k) => { const litres = 10 + k; return task(`Work out the volume in cm³ of a tank that holds ${litres} litres.`, litres * 1000, `One litre is 1000 cm³, so ${litres} × 1000 = ${litres * 1000} cm³.`); },
+    ],
+    transfer: [
+      (k) => { const { length, breadth, height } = box(k, OFFSET(2, 0)); return task(`A fish tank is ${length} cm long, ${breadth} cm wide and ${height} cm high. What is its volume in cm³?`, length * breadth * height, `Volume = ${length} × ${breadth} × ${height} = ${length * breadth * height} cm³.`); },
+      (k) => { const { breadth, height } = box(k, OFFSET(2, 1)); const volume = breadth * breadth * height; return task(`A carton has volume ${volume} cm³ and a square base of ${breadth} cm by ${breadth} cm. What is its height in cm?`, height, `Height = ${volume} ÷ (${breadth} × ${breadth}) = ${volume} ÷ ${breadth * breadth} = ${height} cm.`); },
+      (k) => { const edge = 2; const { length, breadth, height } = { length: 2 * (10 * k + 2), breadth: 2 * (3 + (k % 6)), height: 2 * (2 + (k % 5)) }; return task(`A box measuring ${length} cm by ${breadth} cm by ${height} cm is packed with cubes of edge ${edge} cm. How many cubes fill the box?`, (length / edge) * (breadth / edge) * (height / edge), `The box holds ${length / edge} × ${breadth / edge} × ${height / edge} = ${(length / edge) * (breadth / edge) * (height / edge)} cubes.`); },
+      (k) => { const area = 10 * k + 4; const depth = 5 + (k % 6); return task(`A swimming pool has a base area of ${area} m² and a depth of ${depth} m. What is its volume in m³?`, area * depth, `Volume = ${area} × ${depth} = ${area * depth} m³.`); },
+      (k) => { const volume = 2000 * (k + 3); return task(`A tank of volume ${volume} cm³ is filled with water. How many litres of water does it hold when one litre is 1000 cm³?`, volume / 1000, `Volume ÷ 1000 = ${volume / 1000} litres.`); },
+    ],
+    retention_check: [
+      (k) => { const { length, breadth, height } = box(k, OFFSET(3, 0)); return task(`Remember the volume rule: multiply ${length}, ${breadth} and ${height}. Give the volume.`, length * breadth * height, `${length} × ${breadth} × ${height} = ${length * breadth * height}.`); },
+      (k) => { const area = 10 * k + 8; const height = 6 + (k % 4); return task(`Remember the volume rule: base area ${area} cm² and height ${height} cm. Give the volume in cm³.`, area * height, `${area} × ${height} = ${area * height} cm³.`); },
+      (k) => { const litres = 20 + k; return task(`Remember the litre rule: a container holds ${litres} litres. Give its volume in cm³.`, litres * 1000, `${litres} × 1000 = ${litres * 1000} cm³.`); },
+      (k) => { const { length, breadth, height } = box(k, OFFSET(3, 3)); const volume = length * breadth * height; return task(`Remember the volume rule: volume ${volume} cm³ with length ${length} cm and breadth ${breadth} cm. Give the height in cm.`, height, `${volume} ÷ ${length * breadth} = ${height} cm.`); },
+      (k) => { const area = 100 * (30 + k); return task(`Remember the litre rule: a tank holds ${area} cm³. Give the volume in litres.`, area / 1000, `${area} ÷ 1000 = ${area / 1000} litres.`); },
+    ],
+  },
+};
+
+/** Triangle angles in degrees, spread over the ranges a school triangle takes. */
+function twoAngles(k: number, offset: number) {
+  return {
+    first: 40 + ((13 * (k - 1) + offset) % 60),
+    second: 10 + ((7 * (k - 1) + offset) % 15),
+  };
+}
+
+function isoscelesBase(k: number, offset: number) {
+  return 40 + ((7 * (k - 1) + offset) % 50);
+}
+
+function rightAnglePartner(k: number, offset: number) {
+  return 25 + ((9 * (k - 1) + offset) % 55);
+}
+
+const TRIANGLE_PROPERTIES: TopicAuthor = {
+  hints: {
+    identify: 'Mark the angles you know and decide which triangle fact applies: the angle sum, an isosceles pair, a right angle, or equal angles in an equilateral triangle.',
+    method: 'The three angles of any triangle add to half a turn, and an isosceles triangle has two equal base angles.',
+    apply: 'Write the triangle total, subtract the angles you know, and halve when two equal angles are involved.',
+    check: 'Add the three angles of your answer together and confirm they make the triangle total.',
+  },
+  archetypes: {
+    guided_practice: [
+      (k) => { const { first, second } = twoAngles(k, OFFSET(0, 0)); return task(`Two angles of a triangle are ${first}° and ${second}°. Find the third angle in degrees.`, 180 - first - second, `The three angles add to 180°: 180° − ${first}° − ${second}° = ${180 - first - second}°.`); },
+      (k) => { const first = isoscelesBase(k, OFFSET(0, 1)); return task(`An isosceles triangle has two equal angles of ${first}° each. Find the third angle in degrees.`, 180 - 2 * first, `The equal angles take 2 × ${first}° = ${2 * first}°, so the third angle is 180° − ${2 * first}° = ${180 - 2 * first}°.`); },
+      (k) => { const first = rightAnglePartner(k, OFFSET(0, 2)); return task(`A triangle has a right angle and another angle of ${first}°. Find the third angle in degrees.`, 90 - first, `The angle sum is 180°, so the third angle is 180° − 90° − ${first}° = ${90 - first}°.`); },
+      (k) => { const perimeter = 10 * k + 6; return task(`An equilateral triangle has a perimeter of ${perimeter} cm and three equal angles. Find one angle in degrees.`, 60, `The three angles are equal and add to 180°, so each is 180° ÷ 3 = 60°.`); },
+      (k) => { const first = rightAnglePartner(k, OFFSET(0, 4)); return task(`Two angles of a triangle are ${first}° and ${180 - first - 20}°. What is the sum of all three angles in degrees?`, 180, `The angles of any triangle always add to 180°.`); },
+    ],
+    independent_check: [
+      (k) => { const { first, second } = twoAngles(k, OFFSET(1, 0)); return task(`Work out the third angle in degrees of a triangle with angles ${first}° and ${second}°.`, 180 - first - second, `180° − ${first}° − ${second}° = ${180 - first - second}°.`); },
+      (k) => { const first = isoscelesBase(k, OFFSET(1, 1)); return task(`Work out the third angle in degrees of an isosceles triangle whose two equal angles are ${first}° each.`, 180 - 2 * first, `180° − ${2 * first}° = ${180 - 2 * first}°.`); },
+      (k) => { const first = rightAnglePartner(k, OFFSET(1, 2)); return task(`Work out the third angle in degrees of a right-angled triangle with one angle of ${first}°.`, 90 - first, `180° − 90° − ${first}° = ${90 - first}°.`); },
+      (k) => { const side = 10 * k + 4; return task(`Work out one angle in degrees of an equilateral triangle with sides of ${side} cm.`, 60, `Every angle of an equilateral triangle is 180° ÷ 3 = 60°.`); },
+      (k) => { const first = rightAnglePartner(k, OFFSET(1, 4)); return task(`Work out the angle marked in a triangle whose other two angles are ${first}° and ${180 - first - 25}°.`, 25, `180° − ${first}° − ${180 - first - 25}° = 25°.`); },
+    ],
+    transfer: [
+      (k) => { const { first, second } = twoAngles(k, OFFSET(2, 0)); return task(`Two corners of a triangular sail are ${first}° and ${second}°. What is the third corner in degrees?`, 180 - first - second, `The corners of a triangle add to 180°: 180° − ${first}° − ${second}° = ${180 - first - second}°.`); },
+      (k) => { const first = isoscelesBase(k, OFFSET(2, 1)); return task(`A roof is an isosceles triangle with two equal base angles of ${first}°. How many degrees is the angle at the top?`, 180 - 2 * first, `180° − ${2 * first}° = ${180 - 2 * first}°.`); },
+      (k) => { const first = rightAnglePartner(k, OFFSET(2, 2)); return task(`A set square is a right-angled triangle. One of its other angles is ${first}°. How many degrees is the remaining angle?`, 90 - first, `180° − 90° − ${first}° = ${90 - first}°.`); },
+      (k) => { const perimeter = 10 * k + 9; return task(`Three identical road signs form equilateral triangles with a total perimeter of ${perimeter} cm. How many degrees is each angle of one sign?`, 60, `Each angle of an equilateral triangle is 180° ÷ 3 = 60°.`); },
+      (k) => { const first = rightAnglePartner(k, OFFSET(2, 4)); return task(`A triangular tile has angles of ${first}° and ${90 - first}° and one right angle. How many degrees do its three angles add up to?`, 180, `The angles of a triangle always add to 180°.`); },
+    ],
+    retention_check: [
+      (k) => { const { first } = twoAngles(k, OFFSET(3, 0)); return task(`Remember the triangle angle sum: with one angle of ${first}°, what is the sum of the other two angles in degrees?`, 180 - first, `The three angles add to 180°, so the other two add to 180° − ${first}° = ${180 - first}°.`); },
+      (k) => { const first = isoscelesBase(k, OFFSET(3, 1)); return task(`Remember the isosceles fact: two equal angles of ${first}° each. Give the total of those two angles in degrees.`, 2 * first, `2 × ${first}° = ${2 * first}°.`); },
+      (k) => { const first = rightAnglePartner(k, OFFSET(3, 2)); return task(`Remember the right-angle fact: a triangle has a right angle and an angle of ${first}°. Give the third angle in degrees.`, 90 - first, `180° − 90° − ${first}° = ${90 - first}°.`); },
+      (k) => { const side = 10 * k + 7; return task(`Remember the equilateral fact: a triangle has three equal sides of ${side} cm. Give one angle in degrees.`, 60, `An equilateral triangle has three angles of 60°.`); },
+      (k) => { const { first } = twoAngles(k, OFFSET(3, 4)); return task(`Remember the triangle angle sum: one angle is ${first}°. Give the total of all three angles in degrees.`, 180, `The angles of a triangle always add to 180°.`); },
+    ],
+  },
+};
+
 export const P5_TOPIC_AUTHORS: Record<string, TopicAuthor> = {
   'sg-math-p5-ops-order': ORDER_OF_OPERATIONS,
   'sg-math-p5-percentage': PERCENTAGE,
@@ -365,6 +468,8 @@ export const P5_TOPIC_AUTHORS: Record<string, TopicAuthor> = {
   'sg-math-p5-angle-relations': ANGLE_RELATIONS,
   'sg-math-p5-rate': RATE,
   'sg-math-p5-fraction-multiply': FRACTION_MULTIPLY,
+  'sg-math-p5-volume-formula': VOLUME_FORMULA,
+  'sg-math-p5-triangle-properties': TRIANGLE_PROPERTIES,
 };
 
 function hintLadder(hints: TopicAuthor['hints'], purpose: P5Purpose): Record<string, string> {

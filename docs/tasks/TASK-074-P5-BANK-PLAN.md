@@ -6,7 +6,7 @@ Roadmap task 26. Build: author P5 questions where needed, then review and releas
 
 P5 had no question-bank drafts at all. `docs/QUESTION_BANK_COVERAGE_AND_EXPANSION_PLAN.md` and `docs/PRIVATE_BETA_RELEASE_READINESS.md` both record that gap, with 33 official P5 micro topics and a per-topic target of 800 drafts.
 
-This branch adds the authoring pipeline for P5 and runs it on the first seven P5 Standard topics.
+This branch adds the authoring pipeline for P5 and runs it on the first nine P5 Standard topics.
 
 | Topic | Strand | Drafts |
 | --- | --- | --- |
@@ -17,8 +17,10 @@ This branch adds the authoring pipeline for P5 and runs it on the first seven P5
 | `sg-math-p5-fraction-multiply` | Number and Algebra | 800 |
 | `sg-math-p5-triangle-area` | Measurement and Geometry | 800 |
 | `sg-math-p5-angle-relations` | Measurement and Geometry | 800 |
+| `sg-math-p5-volume-formula` | Measurement and Geometry | 800 |
+| `sg-math-p5-triangle-properties` | Measurement and Geometry | 800 |
 
-Five thousand six hundred drafts, covering both P5 strands.
+Seven thousand two hundred drafts, covering both P5 strands.
 
 Each topic ships ten level files of 80 drafts: twenty per purpose (guided practice, independent check, transfer, retention recall) at each of ten internal difficulty levels. That is the volume `scripts/validate-question-bank-drafts.ts` requires for a non-P6 grade, so every batch passes or fails on the same rule as P6.
 
@@ -28,23 +30,21 @@ Each topic ships ten level files of 80 drafts: twenty per purpose (guided practi
 
 ## What is still open
 
-Twenty-six official P5 topics remain: eleven Standard and seventeen Foundation, plus one textbook-supported extension.
+Twenty-four official P5 topics remain: seven Standard and seventeen Foundation, plus one textbook-supported extension.
 
 Standard, in authoring order after this tranche:
 
 1. `sg-math-p5-10m` - multiplying and dividing by tens, hundreds and thousands
-2. `sg-math-p5-fraction-division` - division written as a fraction, fraction-decimal conversion
-3. `sg-math-p5-fraction-addsub-mixed` - addition and subtraction with mixed numbers
-4. `sg-math-p5-percent-quantity` - percentage of a quantity, reverse percentage
-5. `sg-math-p5-decimal-units` - decimal metric conversions
-6. `sg-math-p5-volume` - unit cubes and cubic units
-7. `sg-math-p5-volume-formula` - volume of cube and cuboid by formula
-8. `sg-math-p5-triangle-properties` - angle sum and properties of triangles
-9. `sg-math-p5-quad-properties` - properties of quadrilaterals
+2. `sg-math-p5-percent-quantity` - percentage of a quantity, reverse percentage
+3. `sg-math-p5-decimal-units` - decimal metric conversions
+4. `sg-math-p5-volume` - unit cubes and cubic units
+5. `sg-math-p5-quad-properties` - properties of quadrilaterals
+6. `sg-math-p5-fraction-division` - division written as a fraction, fraction-decimal conversion
+7. `sg-math-p5-fraction-addsub-mixed` - addition and subtraction with mixed numbers
 
 That completes the sixteen P5 Standard topics. Foundation keeps its own bank of seventeen `sg-math-p5f-*` topics with simpler language, authored after the Standard set, because the repository rule keeps the two pathways separate.
 
-Two blockers worth naming. Fraction answers in `sg-math-p5-fraction-division` and `sg-math-p5-fraction-addsub-mixed` need a decision on the learner answer format, because those answers are fractions rather than decimals. The extension topic `sg-math-p5s-fraction-remainder-unitary` needs an owner decision first, because it is not MOE-official scope.
+Two blockers worth naming. `sg-math-p5-fraction-division` and `sg-math-p5-fraction-addsub-mixed` need a decision on the learner answer format, because their answers are fractions rather than decimals; the drafts written so far avoid that by keeping every answer integral or a simple decimal. The extension topic `sg-math-p5s-fraction-remainder-unitary` needs an owner decision first, because it is not MOE-official scope.
 
 ## Definition of "enough", which only the owner can settle
 
