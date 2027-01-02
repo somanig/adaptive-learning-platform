@@ -3,7 +3,7 @@ Full roadmap coverage list (TASK-051 to TASK-121, all 74 roadmap items): docs/ta
 
 Branch: `agent/cursor/build-remaining`, cut from `main`. One commit per task, message `TASK-0NN: short title`. Push after each task. One draft pull request at the start, ready at the end. Never merge, never deploy, never run a migration.
 
-Done on `main` (2027-01-01): TASK-001 to 018, 021, 023, 025, 026, 027, 028, 044. If `main` gains a module a task below would build (for example `api/admin/` from TASK-019), rebase, skip that task, and build later tasks on top of `main`.
+Done on `main` (2027-01-02): TASK-001 to 018, 019, 020, 021, 022, 023, 025, 026, 027, 028, 029, 030, 031, 032, 033, 034, 035, 036, 037, 040, 041, 042, 044, 045, 049, 052, 054, 057, 058, 060, 067, 106, 115, 116, 117, 118. If `main` gains a module a task below would build (for example `api/admin/` from TASK-019), rebase, skip that task, and build later tasks on top of `main`.
 
 Checks every task: `npx tsc --noEmit`, tests of modules touched, `bun run verify:fast` if root files change, `medhora/` build and tests for UI tasks. Before each push: `bun run lint`, `bun run test:unit`, `bun run test:modules`, `bun run build:worker`.
 
