@@ -11,6 +11,9 @@ The platform uses ONE Turso database: `adaptive-p6-pilot` in Singapore. It holds
 - `curriculum`: one row per learning objective (288 rows imported).
 - `practice_attempts`: one row per answered question.
 - `teacher_accounts`: `uid`, `approved_by`, `approved_at`, `revoked_at`. An active row is an administrator-approved teacher grant.
+- `donation_causes`: the funding purposes a grown-up can support. Add-only, seeded with three honest purposes.
+- `donations`: one row per voluntary support record, with donor uid, cause, amount in cents, SGD, status, reference and idempotency key. No card or bank credential is ever stored.
+- `donation_events`: who changed a donation, from which status to which, and when. Written in the same batch as the change.
 
 New Medhora tables on `main` (migrations `0012`, `0013`, `0014` and `0018`; add-only, not yet applied on Turso):
 

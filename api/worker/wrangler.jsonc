@@ -7,14 +7,18 @@
   // api/shared uses node:crypto for audit ids.
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
-  // Daily retention tick at 17:10 UTC, which is 01:10 in Singapore. The job counts
-  // and audits every night, and deletes only when RETENTION_MODE is "apply", the
-  // retention.apply flag is on, and a restore point no older than 26 hours exists.
+  // Daily tick at 17:10 UTC, which is 01:10 in Singapore. Retention counts and
+  // audits every night, and deletes only when RETENTION_MODE is "apply", the
+  // retention.apply flag is on, and a restore point no older than 26 hours
+  // exists. The same tick sends the owner health email.
   "triggers": { "crons": ["10 17 * * *"] },
   "vars": {
     "ENVIRONMENT": "development",
     "RETENTION_MODE": "dry-run"
   }
   // Secrets are set with `wrangler secret put`, never committed:
-  // FIREBASE_PROJECT_ID, and the database values added by TASK-021 and TASK-022.
+  // FIREBASE_PROJECT_ID, the database values added by TASK-021 and TASK-022,
+  // HEALTH_EMAIL_FROM, HEALTH_EMAIL_TO, EMAIL_PROVIDER_URL,
+  // EMAIL_PROVIDER_API_KEY, CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN.
+  // CLOUDFLARE_WORKER_NAME is optional and defaults to "medhora".
 }

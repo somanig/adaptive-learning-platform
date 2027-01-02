@@ -5,6 +5,9 @@ import type {
   AdminTopic,
   AdminUser,
   AuditLine,
+  FeedbackEntry,
+  FeedbackFilter,
+  FeedbackStore,
   LearnerActivityCounts,
   ReviewDecisionFilter,
   ReviewDecisionRecord,
@@ -188,5 +191,50 @@ export class MemoryDashboardSource implements AdminDashboardSource {
       objectivesPractised: objectives.size,
       curriculumObjectives: this.curriculumObjectives,
     };
+  }
+}
+
+export class MemoryFeedbackStore implements FeedbackStore {
+  private readonly entries = new Map<string, FeedbackEntry>();
+  private readonly users = new Map<string, AdminUser>();
+  private readonly audit: AuditLine[] = [];
+
+  public constructor(users: readonly AdminUser[] = []) {
+    for (const user of users) this.users.set(user.id, { ...user });
+  }
+
+  async saveFeedback(entry: FeedbackEntry, audit: AuditLine | null): Promise<void> {
+    this.entries.set(entry.feedbackId, {
+      ...entry,
+      reply: entry.reply ? { ...entry.reply } : null,
+    });
+    if (audit) this.audit.push({ ...audit });
+  }
+
+  async getFeedback(feedbackId: string): Promise<FeedbackEntry | null> {
+    const entry = this.entries.get(feedbackId);
+    if (!entry) return null;
+    return { ...entry, reply: entry.reply ? { ...entry.reply } : null };
+  }
+
+  async listFeedbackBySender(senderUserId: string): Promise<FeedbackEntry[]> {
+    return [...this.entries.values()]
+      .filter((entry) => entry.senderUserId === senderUserId)
+      .map((entry) => ({ ...entry, reply: entry.reply ? { ...entry.reply } : null }));
+  }
+
+  async listFeedback(filter: FeedbackFilter = {}): Promise<FeedbackEntry[]> {
+    return [...this.entries.values()]
+      .filter((entry) => !filter.status || entry.status === filter.status)
+      .map((entry) => ({ ...entry, reply: entry.reply ? { ...entry.reply } : null }));
+  }
+
+  async getUser(id: string): Promise<AdminUser | null> {
+    const user = this.users.get(id);
+    return user ? { ...user } : null;
+  }
+
+  public listAudit(): AuditLine[] {
+    return this.audit.map((line) => ({ ...line }));
   }
 }

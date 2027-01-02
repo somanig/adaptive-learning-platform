@@ -1,10 +1,12 @@
 import { createApp } from './app';
 import { createDepsFromEnv } from './deps';
 import type { WorkerEnv } from './env';
+import { createDailyHealthEmailJob } from './healthEmailJob';
 import { jsonResponse } from './http';
 import { createTursoRetentionJob } from './retentionJob';
 import { buildRoutes } from './routes';
 import { runScheduledRetention } from './scheduled';
+import { runScheduledHealthEmail } from './scheduledHealth';
 
 // Cloudflare Worker entry for the unified API. Stores are wired when the Turso
 // adapters from TASK-021 and TASK-022 land. Until then the entry fails closed:
@@ -16,14 +18,17 @@ export default {
     return createApp(buildRoutes(), deps).fetch(request);
   },
 
-  // Daily retention tick from the cron trigger in wrangler.jsonc. It counts and
-  // deletes only when the safety gate in api/guardian allows it.
+  // Daily tick from the cron trigger in wrangler.jsonc: retention runs behind
+  // the guardian safety gate, and the owner health email runs independently.
   async scheduled(
     controller: { scheduledTime: number },
     env: WorkerEnv,
     ctx: { waitUntil(promise: Promise<unknown>): void },
   ): Promise<void> {
-    ctx.waitUntil(runScheduledRetention(controller, env, { factory: createTursoRetentionJob }));
+    ctx.waitUntil(Promise.all([
+      runScheduledRetention(controller, env, { factory: createTursoRetentionJob }),
+      runScheduledHealthEmail(controller, env, { factory: createDailyHealthEmailJob }),
+    ]));
   },
 };
 

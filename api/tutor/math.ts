@@ -69,11 +69,11 @@ export function parseRational(raw: string): Rational | null {
 
   const numMatch = numericOnly.match(/^([+-]?\d+(?:\.\d+)?)$/);
   if (numMatch) {
-    const rawDec = numMatch[1];
+    const rawDec = numMatch[1] ?? '';
     if (!rawDec.includes('.')) {
       return { num: Number(rawDec), den: 1 };
     }
-    const decimals = rawDec.split('.')[1].length;
+    const decimals = (rawDec.split('.')[1] ?? '').length;
     if (decimals > 6) return null;
     const factor = Math.pow(10, decimals);
     return simplifyRational({ num: Math.round(Number(rawDec) * factor), den: factor });

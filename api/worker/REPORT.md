@@ -342,3 +342,42 @@ migration, no new package.
 | `api/worker/README.md`, `docs/RATE_LIMITS_PUBLIC_ROUTES.md` | changed | Route table and limits | — | Documentation review |
 
 **Checks:** `npm run test:worker` (98 pass), `npm run test:content` (106 pass), `npm run test:adapters` (45 pass), `npm run lint` and `npm run build:worker` on the task branch. No new dependency. No deployment or merge.
+
+## TASK-069 — alert thresholds and daily health email
+
+**Status:** Implemented on the task branch. CI gate pending for the resulting head.
+
+- Added a pure 24-hour health rule in `api/shared/health.ts`: alert at 5% or more 5xx errors, or when no correct practice attempt exists in the window.
+- Added the `EmailSender` port and a plain-text daily email builder in `api/shared/`. The body carries aggregate counts and fixed reasons only.
+- Added the worker transport and readers: `email.ts` posts a Resend-compatible JSON message with a bearer secret; `cloudflareMetrics.ts` reads Workers Analytics request/error totals; `answerMetrics.ts` counts correct live `practice_attempts` rows.
+- The existing daily cron now runs retention and the health email independently. Missing health secrets record `health_email.skipped`; a failed send records `health_email.failed` and rethrows. No email address enters a monitor event.
+- Added `npm run health:test-email`, which sends a synthetic alert through the same sender after the four email secrets are set.
+
+| File | Change | Purpose | Lines now | Tests covering it |
+|---|---|---|---:|---|
+| `api/shared/health.ts` | added | 24-hour health rule | 68 | `api/shared/tests/health.test.ts` |
+| `api/shared/email.ts` | added | Email port | 18 | typecheck |
+| `api/shared/healthEmail.ts` | added | Plain-text email builder | 55 | `api/shared/tests/healthEmail.test.ts` |
+| `api/shared/index.ts` | changed | Export health and email helpers | 13 | typecheck |
+| `api/worker/healthEmail.ts` | added | Daily job over metrics and sender | 34 | `api/worker/tests/healthEmail.test.ts` |
+| `api/worker/scheduledHealth.ts` | added | Scheduled skip/send/fail runner | 46 | `api/worker/tests/scheduledHealth.test.ts` |
+| `api/worker/healthEmailJob.ts` | added | Production job from secrets | 51 | `api/worker/tests/healthEmailJob.test.ts` |
+| `api/worker/cloudflareMetrics.ts` | added | Workers Analytics request/error reader | 92 | `api/worker/tests/cloudflareMetrics.test.ts` |
+| `api/worker/answerMetrics.ts` | added | Correct answer counter | 22 | `api/worker/tests/answerMetrics.test.ts` |
+| `api/worker/email.ts` | added | HTTP email transport | 50 | `api/worker/tests/email.test.ts` |
+| `api/worker/env.ts` | changed | Health and analytics secrets | 24 | typecheck |
+| `api/worker/index.ts` | changed | Run health email on the daily cron | 49 | worker tests |
+| `api/worker/wrangler.jsonc` | changed | Cron and secret notes | — | `npm run build:worker` |
+| `scripts/sendHealthTestEmail.ts` | added | Synthetic alert sender | 30 | `npm run health:test-email` (owner, with secrets) |
+| `package.json` | changed | Add the test-email script | — | script run |
+| `api/worker/tests/healthEmail.test.ts` | added | Job reads, evaluates and sends | 66 | this file |
+| `api/worker/tests/scheduledHealth.test.ts` | added | Skip, sent and failed ticks | 61 | this file |
+| `api/worker/tests/healthEmailJob.test.ts` | added | Factory fails closed on missing secrets | 26 | this file |
+| `api/worker/tests/cloudflareMetrics.test.ts` | added | Parse, window, provider errors | 82 | this file |
+| `api/worker/tests/answerMetrics.test.ts` | added | Live table query, datetime window and invalid counts | 81 | this file |
+| `api/worker/tests/email.test.ts` | added | Message shape, HTTPS guard and provider failure | 55 | this file |
+| `api/shared/tests/health.test.ts` | added | Thresholds and invalid counts | 47 | this file |
+| `api/shared/tests/healthEmail.test.ts` | added | Subject, body and address guards | 35 | this file |
+| `docs/MONITORING.md`, `api/shared/README.md`, `api/worker/README.md` | changed | Conditions, secrets and job notes | — | documentation review |
+
+**Checks:** `npm run test:shared` (57 pass), `npm run test:worker` (159 pass), `npx tsc --noEmit` (exit 0). No new package, migration, live send, deployment or merge.

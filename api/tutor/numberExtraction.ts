@@ -82,8 +82,8 @@ export function extractNumbersFromText(text: string): NumberToken[] {
   // 2) Compound word numbers e.g. "twenty-four" / "twenty four".
   const compoundRx = /\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[\s-](one|two|three|four|five|six|seven|eight|nine)\b/gi;
   while ((m = compoundRx.exec(text)) !== null) {
-    const tens = NUMBER_WORD_MAP[m[1].toLowerCase()] ?? 0;
-    const ones = NUMBER_WORD_MAP[m[2].toLowerCase()] ?? 0;
+    const tens = NUMBER_WORD_MAP[(m[1] ?? '').toLowerCase()] ?? 0;
+    const ones = NUMBER_WORD_MAP[(m[2] ?? '').toLowerCase()] ?? 0;
     results.push({ raw: m[0], val: tens + ones });
   }
 
@@ -91,9 +91,10 @@ export function extractNumbersFromText(text: string): NumberToken[] {
   const stripped = text.replace(compoundRx, ' ');
   const wordRx = /\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b/gi;
   while ((m = wordRx.exec(stripped)) !== null) {
-    const w = m[1].toLowerCase();
-    if (w in NUMBER_WORD_MAP) {
-      results.push({ raw: m[0], val: NUMBER_WORD_MAP[w] });
+    const w = (m[1] ?? '').toLowerCase();
+    const value = NUMBER_WORD_MAP[w];
+    if (value !== undefined) {
+      results.push({ raw: m[0], val: value });
     }
   }
 

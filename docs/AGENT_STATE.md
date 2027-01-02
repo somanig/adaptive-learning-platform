@@ -8,7 +8,8 @@ Last updated: 2 January 2027.
 
 - Merged on 2 January 2027 via PR #361: TASK-057, 054, 058, 060, 020, 106, 067 and 052.
 - Merged on 2 January 2027 via PR #362: TASK-115, 116, 117 and 118 (student world on one points wallet).
-- Old PRs #313, #314, #317, #328, #339, #343, #345 and #349 are closed as merged via #361; #319 closed earlier. No task PR is open now.
+- Old PRs #313, #314, #317, #328, #339, #343, #345 and #349 are closed as merged via #361; #319 closed earlier. Draft PR #367 for TASK-069 is open.
+- OpenHands TASK-069 daily health email: implementation and tests are on `agent/openhands/task-069-health-email` as draft PR #367. The real test alert waits for the owner's email and analytics secrets.
 - Still open: TASK-043 (retire the pilot Worker and prototype folders, now unblocked), TASK-066 (make the repo private; the repo is still public), and the pilot-lead tasks TASK-038 (accessibility), TASK-039 (end-to-end tests) and TASK-050 (tutor consent).
 - Freebuff: next is TASK-043 (retire the pilot Worker and prototype folders). Its prerequisites, TASK-032, TASK-034 and TASK-035, are merged, so it is ready to start.
 - OpenHands, assigned 2 January 2027, one task at a time, each on its own branch from latest main: TASK-056 step feedback and one small hint, TASK-062 parent monthly progress summary, TASK-069 alert thresholds and daily health email, TASK-063 privacy notice and terms of use update. All prerequisites are merged.
@@ -16,8 +17,16 @@ Last updated: 2 January 2027.
 - OpenHands parallel batch three, assigned 2 January 2027, each task on its own branch from latest main. Each one starts when the prerequisite named here is merged: TASK-085 pilot impact report (after TASK-062), TASK-089 parent-assigned homework (after TASK-062), TASK-091 referral program for parents (after TASK-082), TASK-092 student friends in class (after TASK-094), TASK-097 teacher-made pathways (after TASK-094), TASK-101 CSV import of a class list (after TASK-094), TASK-109 multi-language support (after TASK-083), TASK-120 monthly mystery gift (after TASK-119), TASK-087 test on real phones and tablets (after TASK-086) and TASK-108 parent mobile app (after TASK-062 and TASK-078).
 - TASK-094 classes, join codes and student mapping: drafted on branch `agent/openhands/task-094-classes-join-codes`, PR #374 (draft), `CI gate` passed; teacher class creation, six-character join codes, student join/leave and a privacy-limited roster are implemented. Needs TASK-093, merged. Migration 0019 is add-only and unrun.
 - Pilot lead (Gopal and Pushpa): TASK-038 accessibility, TASK-039 end to end tests, TASK-050 tutor consent. All prerequisites are merged.
-- Extra unclaimed branch: `agent/openhands/donations-support-medhora` (no PR yet).
+- OpenHands donations (owner request, not a numbered task): branch `agent/openhands/donations-support-medhora`, pull request #364 (draft), announced in issue #302. Rebased onto `main` @ `81f392f` after TASK-115 to 118 moved `StudentAppShell.tsx` and `worker/index.ts`. The Support Medhora modal now leads to a working `/donate` page for grown-up accounts, with administrator transfer checks at `/admin/donations`. The administrator donation list also reports whether donations are live and which PayNow number donors will see, so the owner can confirm the configuration after setting the Worker secrets. Real money stays off until the approvals in `docs/DONATIONS.md` section 9 are complete. Needs Freebuff review; do not merge or deploy without approval, and do not run `0019_donations.sql` outside a release with the TASK-041 backup guard.
 - Open and unassigned: the later roadmap tasks that need a prerequisite which is still open. See `docs/tasks/ASSIGNMENTS.md`.
+- Freebuff: TASK-068 rate-limit ids unique, running on branch `agent/freebuff/task-068-rate-limit-ids`. Next in the Freebuff room list: TASK-043 waits on TASK-034.
+- OpenHands: TASK-054 (#313), TASK-060 (#314), TASK-058 (#317), TASK-057 (#319), TASK-047 (#320), TASK-106 (#328), TASK-081 (#329, draft #326 also open), TASK-029 (#335 draft), TASK-036 (#337 draft), TASK-031 (#338 draft), TASK-067 (#339 draft), TASK-090 (#340 draft). Running or queued: TASK-055, TASK-077, TASK-052, TASK-034, TASK-020 and TASK-033.
+- OpenHands TASK-033 parent dashboard: claimed on branch `agent/openhands/task-033-guardian-portal` from `main`. Scope is the MEDHORA parent area and its summary data call; no consent-rule or roadmap change.
+- OpenHands TASK-056 step feedback and one small hint: on branch `agent/openhands/task-056-step-feedback` from `main`, pull request open, not merged. See `docs/tasks/TASK-056-STEP-FEEDBACK.md`. It moves the practice answer handler out of `medhora/worker/index.ts`, so it needs a small rebase against the donation pull request #364, which adds route blocks and an import to the same file.
+- OpenHands TASK-115 to 118 student world: claimed on branch `agent/openhands/task-115-118-student-world` from `main`. Scope is the one points wallet and ledger plus Chill corner, Stories, Pet shop and Study circle, including the teacher circle panel. See `docs/tasks/TASK-115-118-STUDENT-WORLD.md`. It touches `StudentAppShell.tsx` and `PracticePage.tsx`, so it needs a small rebase against #314, #328, #343, #313 and #345. It does not touch `GuardianDashboard.tsx` (TASK-033) or `worker/guardian*.ts` (TASK-058).
+- Pilot lead (Gopal and Pushpa): TASK-038 accessibility, TASK-039 end to end tests, TASK-050 tutor consent. All wait on earlier tasks now with OpenHands.
+- Open and unassigned: none. Every open task is assigned to a lane.
+- Duplicate to check: TASK-081 has OpenHands PRs #329 open and #326 draft, and another Freebuff PR #332 on branch `agent/freebuff/task-081-audit-log`. Keep one.
 
 ## Recent merges
 
@@ -31,7 +40,10 @@ Last updated: 2 January 2027.
 
 - TASK-094 draft PR #374 on branch `agent/openhands/task-094-classes-join-codes`.
 - PR #361 and PR #362 merged the open task work on 2 January 2027.
+- PR #375 TASK-086 four-role browser tests, in review on `agent/openhands/task-086-four-role-e2e`.
+- None other. PR #361 and PR #362 merged the open task work on 2 January 2027.
 - Extra unclaimed branch: `agent/openhands/donations-support-medhora` (no PR yet).
+- None for tasks. PR #361 and PR #362 merged the open task work on 2 January 2027.
 
 ## Branches
 
