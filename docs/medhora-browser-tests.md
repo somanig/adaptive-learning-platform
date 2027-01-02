@@ -37,7 +37,7 @@ Each test owns its own accounts so the suite gives the same result in any order.
 | `e2e-guardian` | Guardian | Linked to `e2e-student`, `e2e-quiet` and `e2e-shopper` |
 | `e2e-guardian-two` | Guardian | No children, so the empty state is real |
 | `e2e-reviewer` | Reviewer | One unreleased topic to review |
-| `e2e-admin` | Administrator | Four accounts to administer |
+| `e2e-admin` | Administrator | Every account above to administer |
 
 ## What each job proves
 
