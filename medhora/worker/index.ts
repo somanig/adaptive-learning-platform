@@ -25,6 +25,7 @@ import { ensureWallet } from './points';
 import { handleWorldRoute } from './world';
 import { canTeach, isStudent } from './access';
 import { handleClassRoute } from './classes';
+import { handleMessageRoute } from './messages';
 import { claimRosterEntry, importClassList, readRoster } from './classImport';
 import { getStudentProgress } from './progress';
 import { getStudentNextSteps } from './nextSteps';
@@ -1282,6 +1283,19 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
             return jsonResponse({ ...imported, view: 'error' in view ? null : view });
           }
           return jsonResponse({ error: 'Not found.' }, 404);
+        } finally {
+          db.close();
+        }
+      }
+
+      if (url.pathname === '/api/messages' || url.pathname.startsWith('/api/messages/')) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          return await handleMessageRoute(db, uid, url, request) ?? jsonResponse({ error: 'Not found.' }, 404);
         } finally {
           db.close();
         }
