@@ -139,6 +139,21 @@ async function handleLinkChild(db: Client, guardianUid: string, request: Request
   return jsonResponse({ linked: true, learnerId });
 }
 
+async function boardState(db: Client, learnerId: string): Promise<{ sharing: boolean; hasNickname: boolean }> {
+  try {
+    const res = await db.execute({
+      sql: `SELECT (SELECT 1 FROM leaderboard_opt_ins lo WHERE lo.uid = ? AND lo.revoked_at IS NULL) AS sharing,
+                   (SELECT 1 FROM leaderboard_nicknames ln WHERE ln.uid = ?) AS named`,
+      args: [learnerId, learnerId],
+    });
+    const row = res.rows[0];
+    return { sharing: Number(row?.sharing ?? 0) === 1, hasNickname: Number(row?.named ?? 0) === 1 };
+  } catch {
+    // A database that has not run 0024 yet must not break the whole parent screen.
+    return { sharing: false, hasNickname: false };
+  }
+}
+
 async function handleListChildren(db: Client, guardianUid: string): Promise<Response> {
   const linksRes = await db.execute({
     sql: `SELECT gl.learner_id, gl.created_at,
@@ -165,6 +180,7 @@ async function handleListChildren(db: Client, guardianUid: string): Promise<Resp
       mathsPathway: row.maths_pathway ? String(row.maths_pathway) : null,
       consentActive: scopes.includes('practice') || scopes.includes('all'),
       scopes,
+      leaderboard: await boardState(db, learnerId),
       linkedAt: String(row.created_at),
     });
   }
