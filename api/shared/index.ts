@@ -11,3 +11,4 @@ export * from './health';
 export * from './email';
 export * from './healthEmail';
 export * from './memory';
+export * from './help';

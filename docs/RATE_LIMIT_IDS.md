@@ -18,12 +18,12 @@ rule that does not exist is refused, so the default is closed.
 | Rule id (`api/worker/deps.ts`) | Limit | Routes |
 |---|---|---|
 | `health` | 300 / 60 s | 1 |
-| `read` | 120 / 60 s | 14 |
+| `read` | 120 / 60 s | 15 |
 | `write` | 30 / 60 s | 23 |
 | `login` | 10 / 60 s | 1 |
 | `report` | 5 / 60 s | 1 |
 
-### Route ids (40)
+### Route ids (41)
 
 Every route in `buildRoutes()` has one unique route id and names one rule.
 
@@ -52,6 +52,7 @@ Every route in `buildRoutes()` has one unique route id and names one rule.
 | `guardian.link.create` | `write` |
 | `guardian.monthlySummary.read` | `read` |
 | `health.get` | `health` |
+| `help.read` | `read` |
 | `identity.me` | `read` |
 | `identity.profile.read` | `read` |
 | `learning.pending.get` | `read` |

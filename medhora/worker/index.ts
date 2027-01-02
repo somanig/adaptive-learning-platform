@@ -32,6 +32,7 @@ import { handleStartingCheckRoute } from './startingCheckRoute';
 import { readDonationConfig, handleDonationAdminRoute, handleDonationRoute, isDonationPath } from './donationRoutes';
 import { handlePracticeAnswer } from './practiceAnswer';
 import { handleReviewDoubtRoute, handleStudentDoubtRequest } from './doubts';
+import { weeklyUsageReport } from './usage';
 import { buildLeaderboard, setGuardianShare, setNickname } from './leaderboard';
 import { buildStudyPlan, PLAN_LENGTHS, planOffer, savePlan, type FocusKind } from './studyPlan';
 import { readStartingMethod } from './startingCheck';
@@ -659,6 +660,9 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           if (!(await requireAdmin(db, uid))) return jsonResponse({ error: 'Administrator access required.' }, 403);
           const donationAdmin = await handleDonationAdminRoute(db, uid, url, request, readDonationConfig(env));
           if (donationAdmin) return donationAdmin;
+          if (url.pathname === '/api/admin/usage' && request.method === 'GET') {
+            return jsonResponse(await weeklyUsageReport(db, new Date()));
+          }
           if (url.pathname === '/api/admin/summary' && request.method === 'GET') {
             return jsonResponse(await getAdminSummary(db));
           }
@@ -1139,6 +1143,14 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           const row = profile.rows[0];
           if (!row || String(row.persona) !== 'student') {
             return jsonResponse({ error: 'A student profile is required for the class leaderboard.' }, 403);
+          }
+          // The board shows other children's nicknames, so it follows the same rule as
+          // practice and doubts: no active consent, no reading it either.
+          if (!(await hasActiveConsent(db, uid))) {
+            return jsonResponse({
+              error: 'Practice is paused, so the class board is hidden until a grown-up turns practice back on.',
+              code: 'CONSENT_REQUIRED',
+            }, 403);
           }
           if (url.pathname === '/api/leaderboard') {
             if (request.method !== 'GET') return jsonResponse({ error: 'Method not allowed.' }, 405);
