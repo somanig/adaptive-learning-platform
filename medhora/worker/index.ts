@@ -26,6 +26,7 @@ import { handleWorldRoute } from './world';
 import { canTeach, isStudent } from './access';
 import { handleClassRoute } from './classes';
 import { claimRosterEntry, importClassList, readRoster } from './classImport';
+import { handleSchoolRoute } from './schools';
 import { getStudentProgress } from './progress';
 import { getStudentNextSteps } from './nextSteps';
 import { handlePracticeResumeRoute } from './resume';
@@ -780,6 +781,8 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
             if (!result.ok) return jsonResponse({ error: result.error ?? 'Account could not be updated.' }, result.status);
             return jsonResponse({ updated: result.updated, account: { uid: result.uid, role: result.role, enabled: result.enabled } });
           }
+          const schoolAdmin = await handleSchoolRoute(db, uid, url, request);
+          if (schoolAdmin) return schoolAdmin;
           return jsonResponse({ error: 'Not found.' }, 404);
         } finally {
           db.close();
