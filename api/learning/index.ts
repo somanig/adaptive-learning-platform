@@ -17,3 +17,4 @@ export * from './recommendation';
 export * from './rules';
 export * from './stateTransitions';
 export * from './summary';
+export * from './studyPlan';
