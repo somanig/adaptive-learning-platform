@@ -34,8 +34,8 @@ const PICK_ROWS = [
 function respond(options: { guardian?: boolean; linked?: boolean; consent?: boolean } = {}) {
   execute.mockImplementation(async (statement: { sql: string }) => {
     const sql = statement.sql;
-    if (sql.includes('FROM medhora_profiles')) {
-      return { rows: [{ persona: options.guardian === false ? 'student' : 'parent' }] };
+    if (sql.includes('FROM users')) {
+      return { rows: options.guardian === false ? [] : [{ 1: 1 }] };
     }
     if (sql.includes('FROM guardian_links')) {
       return { rows: options.linked === false ? [] : [{ 1: 1 }] };

@@ -228,7 +228,10 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
       setSummaries(nextSummaries);
       setSummaryErrors(nextErrors);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Could not load linked children.');
+      const message = cause instanceof Error ? cause.message : '';
+      setError(message.toLowerCase().includes('guardian access required')
+        ? 'This account is not approved as a parent or guardian yet. Ask the team to approve the parent role, then sign in again.'
+        : message || 'Could not load linked children.');
     } finally {
       setLoading(false);
     }
@@ -242,7 +245,7 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
     event.preventDefault();
     const trimmed = code.trim().toUpperCase();
     if (!trimmed) {
-      setError('Enter the 6-character code shown on your child’s screen.');
+      setError('Enter the code shown on your child’s screen.');
       return;
     }
     setBusy(true);
@@ -333,7 +336,7 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
           <div><p className="eyebrow">LINK A LEARNER</p><h2>Connect your child’s learning space</h2><p>Enter the one-time code shown in the child’s MEDHORA account.</p></div>
           <form onSubmit={handleLink}>
             <label className="sr-only" htmlFor="guardian-link-code">Child link code</label>
-            <input id="guardian-link-code" type="text" value={code} onChange={(event) => setCode(event.target.value)} placeholder="Enter 6-character child code" maxLength={12} disabled={busy}/>
+            <input id="guardian-link-code" type="text" value={code} onChange={(event) => setCode(event.target.value)} placeholder="Enter the child code" maxLength={12} disabled={busy}/>
             <button type="submit" className="button-primary" disabled={busy}>{busy ? 'Please wait…' : 'Link child'}</button>
           </form>
         </section>
