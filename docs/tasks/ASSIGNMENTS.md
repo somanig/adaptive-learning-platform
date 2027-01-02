@@ -103,6 +103,25 @@ Each task has its own branch from latest main. Rooms can work these in parallel.
 7. TASK-103 Class events and competitions, effort only. Needs TASK-096. Start when TASK-096 is merged. Own branch from latest main.
 8. TASK-099 Teacher guide and training sample. Needs TASK-095 and TASK-100. Start when both are merged. Own branch from latest main.
 
+### Parallel batch five, assigned 2 January 2027
+
+All remaining open roadmap tasks are assigned to OpenHands now so no later assignment wait is needed. Each task has its own branch from latest main. Rooms can work these in parallel. Start each task when its prerequisite names are merged.
+
+1. TASK-070 Independent privacy, security and child-safety review. Needs TASK-064, TASK-065, TASK-069 and TASK-072. Start when TASK-072 is merged. This is a review with written findings, not a release. Readiness stays NO-GO until the owner gives a written GO.
+2. TASK-071 Manual accessibility review and fixes. Needs TASK-032, TASK-033 and TASK-038. Start when TASK-038 is merged.
+3. TASK-072 Read-aloud, text size and keyboard support. Needs TASK-038. Start when TASK-038 is merged.
+4. TASK-073 Review and release the remaining P6 topics. Needs TASK-051, TASK-052, TASK-053 and TASK-070. Start when TASK-070 is merged.
+5. TASK-074 P5 question bank MVP. Needs TASK-073. Start when TASK-073 is merged.
+6. TASK-075 P4 question bank MVP. Needs TASK-074. Start when TASK-074 is merged.
+7. TASK-088 Printable worksheets and quiz papers. Needs TASK-073. Start when TASK-073 is merged.
+8. TASK-107 Read-aloud scoring for spoken answers. Needs TASK-072. Start when TASK-072 is merged.
+9. TASK-110 P1 content with animations. Needs TASK-106 and TASK-073. Start when TASK-073 is merged.
+10. TASK-111 P2 content with animations. Needs TASK-110. Start when TASK-110 is merged.
+11. TASK-112 P3 content with animations. Needs TASK-111. Start when TASK-111 is merged.
+12. TASK-113 Other subjects business case (decision only). Needs TASK-085. Start when TASK-085 is merged.
+13. TASK-114 Live online classes decision (decision only). Needs TASK-085. Start when TASK-085 is merged.
+14. TASK-121 AI tutor safe hints with cost limits. Needs TASK-020 and TASK-050. Start when TASK-050 is merged.
+
 ## second coder
 
 1. TASK-025 curriculum tables and load the 288 objectives: done, merged.
@@ -119,7 +138,7 @@ Each task has its own branch from latest main. Rooms can work these in parallel.
 12. TASK-064 child data policy and retention expiry: moved to OpenHands, merged (#325).
 13. TASK-058 adaptive next question with saved reason: done, merged 2 January 2027 via PR #361. Then TASK-072 read-aloud, text size and keyboard use (needs TASK-038).
 
-Summary of OpenHands assignments: TASK-059, 077, 081, 106, 029, 031, 036, 052, 067, 090, 093, 034, 020, 033, 056, 062, 069, 063. Parallel batch two: TASK-076, 079, 082, 083, 084, 086, 094, 105, 119, 078. Parallel batch three: TASK-085, 089, 091, 092, 097, 101, 109, 120, 087, 108. Parallel batch four, assigned 2 January 2027: TASK-098, 102, 104, 095, 096, 100, 103, 099.
+Summary of OpenHands assignments: TASK-059, 077, 081, 106, 029, 031, 036, 052, 067, 090, 093, 034, 020, 033, 056, 062, 069, 063. Parallel batch two: TASK-076, 079, 082, 083, 084, 086, 094, 105, 119, 078. Parallel batch three: TASK-085, 089, 091, 092, 097, 101, 109, 120, 087, 108. Parallel batch four, assigned 2 January 2027: TASK-098, 102, 104, 095, 096, 100, 103, 099. Parallel batch five, assigned 2 January 2027: TASK-070, 071, 072, 073, 074, 075, 088, 107, 110, 111, 112, 113, 114 and 121.
 
 ## pilot lead
 
@@ -142,4 +161,4 @@ TASK-065 incident and safeguarding runbook: merged.
 
 ## Still unassigned
 
-Tasks that need a prerequisite which is still open or not built yet: TASK-070, 071, 072, 073, 074, 075, 088, 107, 110, 111, 112, 113, 114 and 121. Any later work decided by the owner.
+None. Every open roadmap task is assigned to a lane. New work decided by the owner will be assigned in the same message the owner gives it, without a separate board wait.
