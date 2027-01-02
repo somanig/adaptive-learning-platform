@@ -4,9 +4,9 @@ Set by the owner on 1 January 2027, updated 2 January 2027. This page overrides 
 
 Method: One Room. Each coder keeps one coding chat as a room. It keeps the clone, the packages and the context. Read `docs/AGENT_CONTEXT.md` at the start of a room. After a pull request is open, send the next task of your list in to the same room. Close the room after 4 tasks, or earlier if it gets slow. Open a new room and start again from `AGENT_CONTEXT.md`.
 
-Rule for every coder: take the next task in your list. If its prerequisite is not on `main` yet, wait until it is merged, then start. No room merges `main` itself.
+Rule for every OpenHands coder: start only from the `@openhands` comment Freebuff posts on the Jira issue in project KAN. Claim on that Jira issue before work, list the branch, hot files and migration number, then start from latest `main`. Post progress and `PR ready` on the same Jira issue and stop. Wait for Freebuff's next `@openhands` trigger; do not pick tasks from the board yourself. No room merges `main` itself.
 
-Claim rule, added 2 January 2027: a room claims a task before it starts. It posts a comment on issue #302 or opens a draft PR that names the task and its branch, then checks open PRs, recent branches and claims first. A task already claimed or in progress by another room is skipped and the next task in the list is taken instead. Two rooms never work the same task. A Freebuff room uses the branch names listed for that task below, and never pushes to a branch it did not create.
+Claim rule, added 2 January 2027, updated 2 January 2027 for the Jira bridge: a room claims a task on the Jira issue that carries the `@openhands` trigger. It posts a comment with the task id, branch, hot files and migration name, then checks open PRs, recent branches and earlier Jira comments. A task already claimed or in progress by another room is skipped and Freebuff is told on the Jira issue. Two rooms never work the same task. Issue #302 is retired for claims and status. A Freebuff room uses the branch names listed for that task below, and never pushes to a branch it did not create.
 
 Direct owner request, 2 January 2027: **Support Medhora donations**. Done, merged via PR #378. Branch `agent/openhands/donations-support-medhora`. Live payments stay off until the owner approves them (see `docs/DONATIONS.md` section 9).
 
