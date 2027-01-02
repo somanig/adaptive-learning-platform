@@ -3,6 +3,7 @@ import { onAuthStateChanged, type User } from 'firebase/auth';
 import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/firebase';
 import { medhoraRequest, type AdminAccount } from '../lib/api';
 import { accountFirstName } from '../lib/useAdminRedirect';
+import SkipLink from '../components/SkipLink';
 
 export default function AccountsPage() {
   const [user, setUser] = useState<User | null>(null);
@@ -81,8 +82,10 @@ export default function AccountsPage() {
   if (!user) return <main className="admin-shell"><section className="admin-panel admin-auth"><h1>Account administration</h1><p>Sign in with an enabled administrator account to continue.</p><button className="button-primary" onClick={signIn}>Continue with Google</button>{error && <p role="alert">{error}</p>}</section></main>;
   if (error === 'Administrator access required.') return <main className="admin-shell"><section className="admin-panel admin-auth"><h1>Administrator access only</h1><p>This account does not have the administrator role.</p><button className="admin-text-button" onClick={signOut}>Sign out</button></section></main>;
 
-  return <main className="admin-shell">
+  return <div className="admin-shell">
+    <SkipLink target="admin-main" />
     <header className="admin-header"><a href="/admin" className="admin-brand">MEDHORA <span>ADMIN</span></a><div><a className="admin-text-button" href="/admin">Dashboard</a><a className="admin-text-button" href="/reviewer">Content review</a><span>{accountFirstName(user)}</span><button className="admin-text-button" onClick={signOut}>Sign out</button></div></header>
+    <main id="admin-main" tabIndex={-1}>
     <div className="admin-heading"><div><p className="eyebrow">ACCOUNTS</p><h1>Accounts and roles</h1><p>Change an account role or disable and enable an account. Changes are audited.</p></div></div>
     {error && <p className="admin-error" role="alert">{error}</p>}
     {message && <p role="status">{message}</p>}
@@ -98,7 +101,7 @@ export default function AccountsPage() {
                 <td>{account.displayName || account.uid}</td>
                 <td>{account.uid}</td>
                 <td>
-                  <select value={account.role} disabled={loading} onChange={(event) => void changeRole(account, event.target.value)}>
+                  <select value={account.role} disabled={loading} aria-label={`Role for ${account.displayName || account.uid}`} onChange={(event) => void changeRole(account, event.target.value)}>
                     <option value="student">Student</option>
                     <option value="guardian">Guardian</option>
                     <option value="teacher">Teacher</option>
@@ -115,5 +118,6 @@ export default function AccountsPage() {
       </div>
       {!accounts.length && !loading && <p className="admin-muted">No accounts found.</p>}
     </section>
-  </main>;
+    </main>
+  </div>;
 }

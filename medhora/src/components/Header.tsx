@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Logo from './Logo';
+import SkipLink from './SkipLink';
 
 interface HeaderProps {
   menuOpen?: boolean;
@@ -14,6 +15,7 @@ export default function Header({ menuOpen: controlledOpen, onMenuToggle, onNavig
   const close = onNavigate ?? (() => setLocalOpen(false));
   return (
     <header className="site-header nova-header">
+      <SkipLink target="landing-main" />
       <div className="container header-inner">
         <a className="header-brand" href="/" aria-label="MEDHORA home"><Logo size={38}/></a>
         <nav id="primary-navigation" className={`header-nav ${menuOpen ? 'nav-open' : ''}`} aria-label="Main navigation">

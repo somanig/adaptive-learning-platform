@@ -3,6 +3,7 @@ import { onAuthStateChanged, type User } from 'firebase/auth';
 import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/firebase';
 import { medhoraRequest } from '../lib/api';
 import { accountFirstName } from '../lib/useAdminRedirect';
+import SkipLink from '../components/SkipLink';
 
 type AuditEntry = {
   id: string;
@@ -80,8 +81,10 @@ export default function AuditPage() {
   if (!user) return <main className="admin-shell"><section className="admin-panel admin-auth"><h1>Audit trail</h1><p>Sign in with an enabled administrator account to continue.</p><button className="button-primary" onClick={signIn}>Continue with Google</button>{error && <p role="alert">{error}</p>}</section></main>;
   if (error === 'Administrator access required.') return <main className="admin-shell"><section className="admin-panel admin-auth"><h1>Administrator access only</h1><p>This account does not have the administrator role.</p><button className="admin-text-button" onClick={signOut}>Sign out</button></section></main>;
 
-  return <main className="admin-shell">
+  return <div className="admin-shell">
+    <SkipLink target="admin-main" />
     <header className="admin-header"><a href="/admin" className="admin-brand">MEDHORA <span>ADMIN</span></a><div><a className="admin-text-button" href="/admin">Dashboard</a><a className="admin-text-button" href="/admin/accounts">Accounts</a><a className="admin-text-button" href="/reviewer">Content review</a><span>{accountFirstName(user)}</span><button className="admin-text-button" onClick={signOut}>Sign out</button></div></header>
+    <main id="admin-main" tabIndex={-1}>
     <div className="admin-heading"><div><p className="eyebrow">AUDIT</p><h1>Audit trail</h1><p>Read-only history of account, review and enrollment changes.</p></div></div>
     {error && <p className="admin-error" role="alert">{error}</p>}
     <section className="admin-panel" style={{ maxWidth: 1240, margin: '0 auto 22px' }}>
@@ -116,5 +119,6 @@ export default function AuditPage() {
       </div>
       {!entries.length && !loading && <p className="admin-muted">No audit entries found.</p>}
     </section>
-  </main>;
+    </main>
+  </div>;
 }

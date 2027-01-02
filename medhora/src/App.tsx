@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import LandingPage from './pages/LandingPage';
+import RouteAnnouncer from './components/RouteAnnouncer';
 import PracticePage from './pages/PracticePage';
 import ProgressPage from './pages/ProgressPage';
 import AdminPage from './pages/AdminPage';
@@ -26,6 +27,15 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
+  return (
+    <>
+      <RouteAnnouncer path={path} />
+      <Screen path={path} />
+    </>
+  );
+}
+
+function Screen({ path }: { path: string }) {
   if (path === '/privacy') return <LegalPage document={LEGAL_DOCUMENTS.privacy} />;
   if (path === '/terms') return <LegalPage document={LEGAL_DOCUMENTS.terms} />;
   if (path === '/practice') return <PracticePage />;

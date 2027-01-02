@@ -7,6 +7,7 @@ import ReviewerQueuePanel from '../components/ReviewerQueuePanel';
 import ReviewerReportsPanel from '../components/ReviewerReportsPanel';
 import ReviewerSamplesPanel from '../components/ReviewerSamplesPanel';
 import { accountFirstName } from '../lib/useAdminRedirect';
+import SkipLink from '../components/SkipLink';
 
 type Identity = { uid: string; role: string };
 
@@ -77,11 +78,13 @@ export default function ReviewerPage() {
   const role = identity?.role;
   if (identity && role !== 'reviewer' && role !== 'admin') return <main className="admin-shell"><section className="admin-panel admin-auth"><h1>Reviewer access only</h1><p>This account does not have the reviewer or administrator role. The review and release tools are not available.</p><button className="admin-text-button" onClick={signOut}>Sign out</button></section></main>;
 
-  return <main className="admin-shell">
+  return <div className="admin-shell">
+    <SkipLink target="admin-main" />
     <header className="admin-header">
       <a href="/" className="admin-brand">MEDHORA <span>REVIEW</span></a>
       <div>{role === 'admin' && <a className="admin-text-button" href="/admin">Admin dashboard</a>}{role === 'admin' && <a className="admin-text-button" href="/?view=parent">Parent view</a>}<span>{accountFirstName(user)}</span><button className="admin-text-button" onClick={signOut}>Sign out</button></div>
     </header>
+    <main id="admin-main" tabIndex={-1}>
     <div className="admin-heading"><div><p className="eyebrow">CONTENT REVIEW</p><h1>Review and release workspace</h1><p>Content sign-off, release gate, reviewer queue and review decisions for the pilot question bank.</p></div></div>
     {error && <p className="admin-error" role="alert">{error}</p>}
     {loading && <p className="admin-muted">Loading…</p>}
@@ -97,5 +100,6 @@ export default function ReviewerPage() {
       <ReviewerReportsPanel user={user} />
       <ReviewerSamplesPanel user={user} />
     </>}
-  </main>;
+    </main>
+  </div>;
 }

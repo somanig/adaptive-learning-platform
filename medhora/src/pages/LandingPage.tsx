@@ -156,7 +156,7 @@ export default function LandingPage() {
       <div className="aurora-blob aurora-two" aria-hidden="true"/>
       <div className="aurora-blob aurora-three" aria-hidden="true"/>
       <Header menuOpen={menuOpen} onMenuToggle={() => setMenuOpen((open) => !open)} onNavigate={() => setMenuOpen(false)}/>
-      <main>
+      <main id="landing-main" tabIndex={-1}>
         <section className="nova-hero">
           <div className="container nova-hero-inner">
             <span className="announcement-pill"><span className="announcement-dot"/> FREE PILOT <i/> SINGAPORE MOE PRIMARY MATHEMATICS <span aria-hidden="true">→</span></span>
@@ -199,7 +199,7 @@ export default function LandingPage() {
                     </div>
                     <div className="preview-aside-card preview-path-card">
                       <span className="preview-kicker">A CLEAR NEXT STEP</span>
-                      <div className="preview-path"><span>Question</span><i>↓</i><span>Feedback</span><i>↓</i><span>Next practice</span></div>
+                      <div className="preview-path"><span>Question</span><i aria-hidden="true">↓</i><span>Feedback</span><i aria-hidden="true">↓</i><span>Next practice</span></div>
                     </div>
                     <div className="preview-aside-card preview-progress-card">
                       <span className="preview-kicker">PROGRESS CARD EXAMPLE</span>
@@ -235,7 +235,7 @@ export default function LandingPage() {
             <div className="bento-grid">
               <article className="bento-card bento-wide">
                 <div className="bento-copy"><span className="bento-icon">✦</span><p className="eyebrow">ADAPTIVE PRACTICE</p><h3>Practice that responds to learning.</h3><p>Answers and attempts provide evidence that helps guide the next practice step. No permanent ability labels — just opportunities to understand more.</p></div>
-                <div className="adaptive-flow" aria-label="Practice flow"><div><span>01</span><strong>Try a question</strong><small>Work it through</small></div><b>→</b><div><span>02</span><strong>See feedback</strong><small>Understand the method</small></div><b>→</b><div><span>03</span><strong>Keep learning</strong><small>Choose the next step</small></div></div>
+                <div className="adaptive-flow"><div><span>01</span><strong>Try a question</strong><small>Work it through</small></div><b aria-hidden="true">→</b><div><span>02</span><strong>See feedback</strong><small>Understand the method</small></div><b aria-hidden="true">→</b><div><span>03</span><strong>Keep learning</strong><small>Choose the next step</small></div></div>
               </article>
               <article className="bento-card bento-small">
                 <span className="bento-icon mint-icon">✓</span><p className="eyebrow">INSTANT MARKING</p><h3>Know how you did.</h3><p>Answers are checked and feedback appears right after you respond.</p>

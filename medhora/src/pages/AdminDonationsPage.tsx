@@ -3,6 +3,7 @@ import { onAuthStateChanged, type User } from 'firebase/auth';
 import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/firebase';
 import { medhoraRequest } from '../lib/api';
 import { accountFirstName } from '../lib/useAdminRedirect';
+import SkipLink from '../components/SkipLink';
 import {
   donationStatusLabel,
   donationStatusTone,
@@ -171,7 +172,8 @@ export default function AdminDonationsPage() {
   }
 
   return (
-    <main className="admin-shell">
+    <div className="admin-shell">
+      <SkipLink target="admin-main" />
       <header className="admin-header">
         <a href="/" className="admin-brand">MEDHORA <span>ADMIN</span></a>
         <div>
@@ -183,6 +185,7 @@ export default function AdminDonationsPage() {
         </div>
       </header>
 
+      <main id="admin-main" tabIndex={-1}>
       <div className="admin-heading">
         <div>
           <p className="eyebrow">VOLUNTARY SUPPORT</p>
@@ -355,6 +358,7 @@ export default function AdminDonationsPage() {
           </section>
         )}
       </section>
-    </main>
+      </main>
+    </div>
   );
 }

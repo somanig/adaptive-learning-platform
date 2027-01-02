@@ -11,6 +11,7 @@ import {
 } from '../lib/donationsApi';
 import DonationSupport from '../components/DonationSupport';
 import DonationHistory from '../components/DonationHistory';
+import SkipLink from '../components/SkipLink';
 import '../styles/donations.css';
 
 const EMPTY_TOTALS: DonorTotals = { verifiedCents: 0, verifiedCount: 0, pendingCents: 0, pendingCount: 0 };
@@ -106,7 +107,8 @@ export default function DonatePage() {
   }
 
   return (
-    <main className="donation-page">
+    <div className="donation-page">
+      <SkipLink target="donation-main" />
       <header className="donation-header">
         <a className="donation-brand" href="/">MEDHORA <span>SUPPORT</span></a>
         <div className="donation-header-actions">
@@ -115,6 +117,7 @@ export default function DonatePage() {
         </div>
       </header>
 
+      <main id="donation-main" tabIndex={-1}>
       <section className="donation-intro">
         <p className="eyebrow">KEEP LEARNING OPEN</p>
         <h1>Support Medhora</h1>
@@ -171,6 +174,7 @@ export default function DonatePage() {
         Questions about a transfer? Contact the Medhora team with your reference. Never send card numbers,
         passwords or bank login details to anyone.
       </p>
-    </main>
+      </main>
+    </div>
   );
 }

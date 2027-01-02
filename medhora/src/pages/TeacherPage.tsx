@@ -3,6 +3,7 @@ import { onAuthStateChanged, type User } from 'firebase/auth';
 import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/firebase';
 import { medhoraRequest } from '../lib/api';
 import { accountFirstName } from '../lib/useAdminRedirect';
+import SkipLink from '../components/SkipLink';
 import TeacherClasses from '../components/TeacherClasses';
 import TeacherStudyCircles from '../components/TeacherStudyCircles';
 import '../styles/teacher-workspace.css';
@@ -162,7 +163,8 @@ export default function TeacherPage() {
   const firstName = accountFirstName(user) || displayName;
 
   return (
-    <main className="teacher-shell">
+    <div className="teacher-shell">
+      <SkipLink target="teacher-main" />
       <header className="teacher-header">
         <a href="/teacher" className="teacher-brand">MEDHORA <span>TEACHER</span></a>
         <div className="teacher-account">
@@ -172,50 +174,52 @@ export default function TeacherPage() {
         </div>
       </header>
 
-      <section className="teacher-hero">
-        <div className="teacher-hero-copy">
-          <p className="eyebrow">YOUR TEACHING SPACE</p>
-          <h1>Teacher workspace</h1>
-          <p>Welcome, {firstName}. Your account is approved for the teacher role. This is the shell for classes, assignments and class-level progress.</p>
-          <span className="teacher-approved"><span aria-hidden="true">✓</span> Approved by an administrator</span>
-        </div>
-        <div className="teacher-hero-art" aria-hidden="true">
-          <span className="teacher-art-mark">∑</span>
-          <span className="teacher-art-line" />
-          <span className="teacher-art-dot teacher-dot-one" />
-          <span className="teacher-art-dot teacher-dot-two" />
-          <span className="teacher-art-dot teacher-dot-three" />
-        </div>
-      </section>
-
-      <section className="teacher-section" aria-labelledby="teacher-areas-title">
-        <div className="teacher-section-heading">
-          <div>
-            <p className="eyebrow">THE WORKSPACE</p>
-            <h2 id="teacher-areas-title">What you can do here</h2>
+      <main id="teacher-main" tabIndex={-1}>
+        <section className="teacher-hero">
+          <div className="teacher-hero-copy">
+            <p className="eyebrow">YOUR TEACHING SPACE</p>
+            <h1>Teacher workspace</h1>
+            <p>Welcome, {firstName}. Your account is approved for the teacher role. This is the shell for classes, assignments and class-level progress.</p>
+            <span className="teacher-approved"><span aria-hidden="true">✓</span> Approved by an administrator</span>
           </div>
-          <span className="teacher-status-pill">Shell ready</span>
-        </div>
-        <div className="teacher-area-grid">
-          {workspaceAreas.map((area) => (
-            <article key={area.title} className="teacher-area-card">
-              <span className="teacher-area-mark" aria-hidden="true">{area.mark}</span>
-              <h3>{area.title}</h3>
-              <p>{area.copy}</p>
-              <span className="teacher-area-status">Ready for the next step</span>
-            </article>
-          ))}
-        </div>
-      </section>
+          <div className="teacher-hero-art" aria-hidden="true">
+            <span className="teacher-art-mark">∑</span>
+            <span className="teacher-art-line" />
+            <span className="teacher-art-dot teacher-dot-one" />
+            <span className="teacher-art-dot teacher-dot-two" />
+            <span className="teacher-art-dot teacher-dot-three" />
+          </div>
+        </section>
 
-      <TeacherClasses user={user} />
+        <section className="teacher-section" aria-labelledby="teacher-areas-title">
+          <div className="teacher-section-heading">
+            <div>
+              <p className="eyebrow">THE WORKSPACE</p>
+              <h2 id="teacher-areas-title">What you can do here</h2>
+            </div>
+            <span className="teacher-status-pill">Shell ready</span>
+          </div>
+          <div className="teacher-area-grid">
+            {workspaceAreas.map((area) => (
+              <article key={area.title} className="teacher-area-card">
+                <span className="teacher-area-mark" aria-hidden="true">{area.mark}</span>
+                <h3>{area.title}</h3>
+                <p>{area.copy}</p>
+                <span className="teacher-area-status">Ready for the next step</span>
+              </article>
+            ))}
+          </div>
+        </section>
 
-      <TeacherStudyCircles user={user} />
+        <TeacherClasses user={user} />
+
+        <TeacherStudyCircles user={user} />
+      </main>
 
       <footer className="teacher-footer">
         <span>MEDHORA teacher workspace</span>
         <span>Student learning stays private and linked to the right class.</span>
       </footer>
-    </main>
+    </div>
   );
 }
