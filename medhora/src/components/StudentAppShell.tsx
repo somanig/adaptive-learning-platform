@@ -10,6 +10,7 @@ import ChillCorner from './ChillCorner';
 import StoryLibrary from './StoryLibrary';
 import PetShop from './PetShop';
 import StudyCircle from './StudyCircle';
+import StudentClassPage from './StudentClassPage';
 import './StudentAppShell.css';
 import '../styles/world.css';
 
@@ -51,7 +52,7 @@ type Props = {
 };
 
 const navigation = [
-  ['Home', '⌂'], ['Levels & topics', '▦'], ['Practice', '✎'], ['Videos', '▶'],
+  ['Home', '⌂'], ['My class', '▣'], ['Levels & topics', '▦'], ['Practice', '✎'], ['Videos', '▶'],
   ['Chill corner', '☼'], ['Stories', '▤'], ['Pet shop', '♡'], ['Study circle', '◎'],
 ] as const;
 
@@ -302,6 +303,8 @@ export default function StudentAppShell(props: Props) {
               {(['Chill corner','Stories','Pet shop','Study circle'] as const).map((name, index) => <button key={name} className="mh-doorway" onClick={() => navigate(name)}><span>{['☼','▤','♡','◎'][index]}</span><div><strong>{name}</strong><small>{['Relax and reset','Read learning stories','Care for your companion','Focus with your class'][index]}</small></div><b>→</b></button>)}
             </div>
           </>}
+
+          {view === 'My class' && <StudentClassPage user={user} />}
 
           {view === 'Levels & topics' && <>
             <div className="mh-page-heading"><p className="mh-eyebrow">YOUR CURRICULUM</p><h1>Levels & topics</h1><p>Choose a topic from your saved Singapore Mathematics curriculum.</p></div>

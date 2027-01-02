@@ -3,6 +3,7 @@ import { onAuthStateChanged, type User } from 'firebase/auth';
 import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/firebase';
 import { medhoraRequest } from '../lib/api';
 import { accountFirstName } from '../lib/useAdminRedirect';
+import TeacherClasses from '../components/TeacherClasses';
 import TeacherStudyCircles from '../components/TeacherStudyCircles';
 import '../styles/teacher-workspace.css';
 
@@ -207,20 +208,9 @@ export default function TeacherPage() {
         </div>
       </section>
 
-      <TeacherStudyCircles user={user} />
+      <TeacherClasses user={user} />
 
-      <section className="teacher-section teacher-next" aria-labelledby="teacher-next-title">
-        <div>
-          <p className="eyebrow">START HERE</p>
-          <h2 id="teacher-next-title">Your first class will appear here</h2>
-          <p>No classes are connected yet. When class setup is added, you will create a class, share its join code and see the student roster in this workspace.</p>
-        </div>
-        <div className="teacher-empty-panel" role="status">
-          <span aria-hidden="true">✦</span>
-          <strong>No classes yet</strong>
-          <small>Your approved teacher account is ready.</small>
-        </div>
-      </section>
+      <TeacherStudyCircles user={user} />
 
       <footer className="teacher-footer">
         <span>MEDHORA teacher workspace</span>

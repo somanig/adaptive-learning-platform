@@ -24,6 +24,8 @@ import { computeDailyStreak } from './pointsStreak';
 import { awardPoints, ensureWallet } from './points';
 import { practicePointsFor } from '../shared/world';
 import { handleWorldRoute } from './world';
+import { canTeach } from './access';
+import { handleClassRoute } from './classes';
 import { getStudentProgress } from './progress';
 import { getStudentNextSteps } from './nextSteps';
 import { handlePracticeResumeRoute } from './resume';
@@ -424,14 +426,7 @@ function nullableString(value: unknown): string | null {
 
 /** A study circle is created by an approved teacher or an administrator. */
 export async function canCreateStudyCircle(db: Db, uid: string): Promise<boolean> {
-  const result = await db.execute({
-    sql: `SELECT 1 FROM users u
-          LEFT JOIN teacher_accounts t ON t.uid = u.uid AND t.revoked_at IS NULL
-          WHERE u.uid = ? AND u.enabled = 1 AND (u.role = 'admin' OR t.uid IS NOT NULL)
-          LIMIT 1`,
-    args: [uid],
-  });
-  return result.rows.length > 0;
+  return canTeach(db, uid);
 }
 
 export async function getEnabledRole(db: Db, uid: string): Promise<string | null> {
@@ -1155,6 +1150,19 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
         if (url.pathname === '/api/practice/next') return handleNext(uid, env, url);
         return handleAnswer(uid, request, env);
+      }
+
+      if (url.pathname === '/api/classes' || url.pathname.startsWith('/api/classes/')) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          return await handleClassRoute(db, uid, url, request) ?? jsonResponse({ error: 'Not found.' }, 404);
+        } finally {
+          db.close();
+        }
       }
 
       if (url.pathname.startsWith('/api/world/')) {

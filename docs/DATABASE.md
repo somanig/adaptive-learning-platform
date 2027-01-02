@@ -23,6 +23,7 @@ New Medhora tables on `main` (migrations `0012`, `0013`, `0014` and `0018`; add-
 - `story_progress` (0018): story unlock, reading position and completion per chapter.
 - `pet_ownership`, `pet_inventory`, `pet_care_log` (0018): owned pets, item inventory and care log.
 - `study_circles`, `study_circle_members`, `study_sessions`, `study_circle_cheers` (0018): Study circle groups, members, focus blocks and preset cheers.
+- `classes`, `class_members` (0019): teacher-owned classes with a unique join code, and the learner-to-class mapping. The teacher roster reads a display name and primary level only; answers, scores and progress are never joined into the roster.
 
 `api/tutor/` adds `tutor_exchanges` (0001_tutor.sql, unrun) for the tutor exchange log with no child data.
 

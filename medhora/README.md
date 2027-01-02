@@ -2,7 +2,7 @@
 
 An adaptive learning platform designed to grow across subjects and school stages, from Primary through Secondary. The first available learning experience is Singapore Primary Mathematics practice.
 
-**The current MEDHORA Primary Mathematics pilot is free to use.** Broader subjects and school stages are not part of the available pilot. Parent and teacher screens cover the pilot workflows described below; full class tools remain future work.
+**The current MEDHORA Primary Mathematics pilot is free to use.** Broader subjects and school stages are not part of the available pilot. Parent and teacher screens cover the pilot workflows described below; assignments and class reports remain future work.
 
 Tagline: *Every subject. Every learner. Every step forward.*
 
@@ -320,9 +320,20 @@ inside the circle.
 
 ## Teacher workspace
 
-The teacher workspace is available at `/teacher`. It requires an enabled account with an active teacher approval. An administrator grants that approval from `/admin/accounts`, or by approving a pending enrollment request as `teacher`; the same account screen can revoke it. The workspace shell shows the approved teacher state and the class, assignment, report and message areas that later teacher tasks will fill. It never shows learner data before a class is connected.
+The teacher workspace is available at `/teacher`. It requires an enabled account with an active teacher approval. An administrator grants that approval from `/admin/accounts`, or by approving a pending enrollment request as `teacher`; the same account screen can revoke it. The workspace shows the approved teacher state, the teacher's classes and rosters, and the class study circles. Assignments, class reports and messages remain future work.
 
-The canonical `users.role` check predates the teacher role, so teacher approval is stored in the add-only `teacher_accounts` table (`medhora/migrations/0017_teacher_accounts.sql`). The Worker resolves the effective role as `teacher` when an enabled account has an active grant, while an `admin` role still takes precedence. `GET /api/me` returns that effective role. Signing in does not grant teacher access.
+A teacher creates a class and shares its six-character join code. A learner joins from `My class` in the student shell. The roster shows the learner's display name, primary level and join date only; answers, scores, age and contact details are never included. A learner can leave a class, and the teacher can no longer see that learner on the roster.
+
+The canonical `users.role` check predates the teacher role, so teacher approval is stored in the add-only `teacher_accounts` table (`medhora/migrations/0017_teacher_accounts.sql`). Classes and memberships are stored in the add-only `classes` and `class_members` tables (`medhora/migrations/0019_classes.sql`). The Worker resolves the effective role as `teacher` when an enabled account has an active grant, while an `admin` role still takes precedence. `GET /api/me` returns that effective role. Signing in does not grant teacher access.
+
+| Call | What it does |
+|---|---|
+| `GET /api/classes/owned` | Teacher/admin only. Returns the caller's open classes with join codes and member counts. |
+| `POST /api/classes` | Teacher/admin only. Creates a class from `{ name }` and returns its join code. |
+| `GET /api/classes/:id/roster` | Teacher/admin only. Returns the caller's class roster with display name, primary level and join date. Another teacher's class answers 404. |
+| `GET /api/classes/mine` | Student only. Returns the classes the signed-in learner has joined. |
+| `POST /api/classes/join` | Student only. Joins a class with `{ code }`; a repeat join is idempotent. |
+| `POST /api/classes/leave` | Student only. Leaves one class with `{ classId }`. |
 
 ## Reviewer workspace
 
