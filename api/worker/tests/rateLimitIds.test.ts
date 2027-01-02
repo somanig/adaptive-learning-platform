@@ -86,12 +86,27 @@ function bindingsFromToml(configPath: string): CloudflareBinding[] {
 }
 
 // Every Wrangler config tracked in the repository. A missing file fails here.
-const CLOUDFLARE_CONFIGS: readonly CloudflareBinding[] = [
-  ...bindingsFromJsonc('wrangler.jsonc'),
-  ...bindingsFromJsonc('api/worker/wrangler.jsonc'),
-  ...bindingsFromToml('medhora/wrangler.toml'),
-  ...bindingsFromToml('medhora/wrangler.deploy.toml'),
+const WRANGLER_CONFIGS: readonly string[] = [
+  'wrangler.jsonc',
+  'api/worker/wrangler.jsonc',
+  'medhora/wrangler.toml',
+  'medhora/wrangler.deploy.toml',
 ];
+
+function bindingsFor(configPath: string): CloudflareBinding[] {
+  return configPath.endsWith('.toml') ? bindingsFromToml(configPath) : bindingsFromJsonc(configPath);
+}
+
+function workerNameFor(configPath: string): string {
+  const text = readRepoFile(configPath);
+  const name = configPath.endsWith('.toml')
+    ? text.match(/^\s*name\s*=\s*"([^"]*)"/m)?.[1]
+    : (parseJsonc(text) as { name?: unknown }).name;
+  assert.equal(typeof name, 'string', `${configPath}: worker name missing`);
+  return name as string;
+}
+
+const CLOUDFLARE_CONFIGS: readonly CloudflareBinding[] = WRANGLER_CONFIGS.flatMap(bindingsFor);
 
 describe('rate limit ids are complete and unique', () => {
   it('gives every route one non-empty, unique route id and a known rule', () => {
@@ -171,6 +186,104 @@ describe('rate limit ids are complete and unique', () => {
     );
     for (const name of usedNames) {
       assert.ok(declaredNames.has(name), `cloudflare/worker.ts uses undeclared limiter binding ${name}`);
+    }
+  });
+});
+
+// The owner reads one page instead of the code. Keep that page in step.
+const PAGE_PATH = 'docs/RATE_LIMIT_IDS.md';
+const PAGE = readRepoFile(PAGE_PATH);
+
+function pageSection(heading: RegExp, label: string): string {
+  const match = PAGE.match(heading);
+  assert.ok(match !== null, `${PAGE_PATH}: ${label} heading missing`);
+  const rest = PAGE.slice((match.index ?? 0) + match[0].length);
+  const end = rest.search(/\n#{2,4} /);
+  return end === -1 ? rest : rest.slice(0, end);
+}
+
+function pageTableRows(section: string, cells: number): string[][] {
+  const rows: string[][] = [];
+  for (const line of section.split('\n')) {
+    if (!line.startsWith('| `')) continue;
+    const parsed = line.split('|').slice(1, -1).map((cell) => cell.trim());
+    assert.equal(parsed.length, cells, `${PAGE_PATH}: unexpected table row ${line}`);
+    rows.push(parsed.map((cell) => cell.replaceAll('`', '')));
+  }
+  return rows;
+}
+
+describe('rate-limit id page matches the code', () => {
+  it('lists every route once with the rule the code gives it', () => {
+    const routes = buildRoutes();
+    const heading = PAGE.match(/^### Route ids \((\d+)\)$/m);
+    assert.ok(heading !== null, `${PAGE_PATH}: route id heading missing`);
+    assert.equal(Number(heading[1]), routes.length, `${PAGE_PATH}: route id count is wrong`);
+
+    const listed = new Map<string, string>();
+    for (const [routeId = '', rule = ''] of pageTableRows(pageSection(/^### Route ids \(\d+\)$/m, 'route ids'), 2)) {
+      assert.equal(listed.has(routeId), false, `${PAGE_PATH}: route ${routeId} listed twice`);
+      listed.set(routeId, rule);
+    }
+
+    const code = new Map(routes.map((route) => [route.id, route.rateLimit.bucket]));
+    assert.deepEqual([...listed.keys()].sort(), [...code.keys()].sort(), 'page route ids differ from buildRoutes()');
+    for (const [routeId, rule] of code) {
+      assert.equal(listed.get(routeId), rule, `${PAGE_PATH}: route ${routeId} lists the wrong rule`);
+    }
+  });
+
+  it('lists every rule with the limit and route count the code uses', () => {
+    const routes = buildRoutes();
+    const heading = PAGE.match(/^### Rule ids \((\d+)\)$/m);
+    assert.ok(heading !== null, `${PAGE_PATH}: rule id heading missing`);
+    assert.equal(Number(heading[1]), Object.keys(RATE_LIMIT_RULES).length, `${PAGE_PATH}: rule id count is wrong`);
+
+    const counted = new Map<string, number>();
+    for (const route of routes) {
+      counted.set(route.rateLimit.bucket, (counted.get(route.rateLimit.bucket) ?? 0) + 1);
+    }
+    const listed: string[] = [];
+    for (const [ruleId = '', limit = '', routeCount = ''] of pageTableRows(
+      pageSection(/^### Rule ids \(\d+\)$/m, 'rule ids'),
+      3,
+    )) {
+      assert.equal(listed.includes(ruleId), false, `${PAGE_PATH}: rule ${ruleId} listed twice`);
+      listed.push(ruleId);
+      const rule = RATE_LIMIT_RULES[ruleId];
+      assert.ok(rule !== undefined, `${PAGE_PATH}: rule ${ruleId} is not in the code`);
+      assert.equal(limit, `${rule.limit} / ${rule.windowMs / 1000} s`, `${PAGE_PATH}: rule ${ruleId} lists the wrong limit`);
+      assert.equal(routeCount, `${counted.get(ruleId) ?? 0}`, `${PAGE_PATH}: rule ${ruleId} lists the wrong route count`);
+    }
+    assert.deepEqual(listed.sort(), Object.keys(RATE_LIMIT_RULES).sort(), 'page rule ids differ from the code');
+  });
+
+  it('lists every Wrangler config with the namespace ids it declares', () => {
+    const listed = new Map<string, { worker: string; bindings: string[] }>();
+    for (const [configPath = '', worker = '', name = '', namespaceId = '', limit = ''] of pageTableRows(
+      pageSection(/^## 3\. /m, 'Cloudflare config'),
+      5,
+    )) {
+      const bindings = name === 'none' ? [] : [`${name}=${namespaceId}`];
+      if (name === 'none') {
+        assert.deepEqual([namespaceId, limit], ['none', 'none'], `${PAGE_PATH}: ${configPath} row is incomplete`);
+      } else {
+        assert.match(limit, /^[1-9][0-9]* \/ [1-9][0-9]* s$/, `${PAGE_PATH}: ${configPath} row has no limit`);
+      }
+      const entry = listed.get(configPath) ?? { worker, bindings: [] };
+      assert.equal(entry.worker, worker, `${PAGE_PATH}: ${configPath} lists two worker names`);
+      entry.bindings.push(...bindings);
+      listed.set(configPath, entry);
+    }
+
+    assert.deepEqual([...listed.keys()].sort(), [...WRANGLER_CONFIGS].sort(), 'page Wrangler configs differ from the repository');
+    for (const configPath of WRANGLER_CONFIGS) {
+      const entry = listed.get(configPath) as { worker: string; bindings: string[] };
+      assert.equal(entry.worker, workerNameFor(configPath), `${PAGE_PATH}: ${configPath} lists the wrong worker name`);
+      const code = CLOUDFLARE_CONFIGS.filter((binding) => binding.config === configPath).map(
+        (binding) => `${binding.name}=${binding.namespaceId}`,
+      );
+      assert.deepEqual(entry.bindings.sort(), code.sort(), `${PAGE_PATH}: ${configPath} bindings differ from the config`);
     }
   });
 });
