@@ -460,6 +460,221 @@ const TRIANGLE_PROPERTIES: TopicAuthor = {
   },
 };
 
+/** Multiples of ten and a hundred, built so one printed factor is unique per variant. */
+function tens(k: number, offset: number) {
+  return {
+    value: 100 + k + (offset % 4),
+    hundreds: 100 * (7 + k) + offset,
+    tens: 10 * (11 + k) + offset,
+  };
+}
+
+const PLACE_VALUE_TENS: TopicAuthor = {
+  hints: {
+    identify: 'Look at the factor or divisor: a ten, a hundred or a thousand. Decide which way the digits move.',
+    method: 'Multiplying by ten shifts every digit one place left, a hundred shifts two places and a thousand shifts three.',
+    apply: 'Count the zeros in the factor, shift the digits that many places, and fill empty places with zeros.',
+    check: 'Undo the step and confirm you recover the number you started with.',
+  },
+  archetypes: {
+    guided_practice: [
+      (k) => { const { value } = tens(k, OFFSET(0, 0)); return task(`Work out ${value} × 10.`, value * 10, `${value} × 10 = ${value * 10}, because every digit moves one place to the left.`); },
+      (k) => { const { value } = tens(k, OFFSET(0, 1)); const hundreds = (value + 100) * 100; return task(`Share ${hundreds} equally into 100 groups. How many are in each group?`, value + 100, `${hundreds} ÷ 100 = ${value + 100}, because every digit moves two places to the right.`); },
+      (k) => { const { value } = tens(k, OFFSET(0, 2)); const big = (value + 200) * 10; return task(`Share ${big} equally into 10 groups. How many are in each group?`, value + 200, `${big} ÷ 10 = ${value + 200}.`); },
+      (k) => { const multiple = 10 * (20 + k); return task(`How many tens are in ${multiple}?`, 20 + k, `${multiple} ÷ 10 = ${20 + k}, so there are ${20 + k} tens.`); },
+      (k) => { const multiple = 100 * (12 + k); return task(`How many hundreds are in ${multiple}?`, 12 + k, `${multiple} ÷ 100 = ${12 + k}, so there are ${12 + k} hundreds.`); },
+    ],
+    independent_check: [
+      (k) => { const { value } = tens(k, OFFSET(1, 0)); const product = (value + 300) * 1000; return task(`Work out ${value + 300} × 1000.`, product, `${value + 300} × 1000 = ${product}, because every digit moves three places to the left.`); },
+      (k) => { const { value } = tens(k, OFFSET(1, 1)); const big = (value + 400) * 1000; return task(`Share ${big} equally into 1000 groups. How many are in each group?`, value + 400, `${big} ÷ 1000 = ${value + 400}.`); },
+      (k) => { const { value } = tens(k, OFFSET(1, 2)); return task(`Work out ${value + 500} × 30.`, (value + 500) * 30, `${value + 500} × 30 = ${value + 500} × 3 × 10 = ${(value + 500) * 30}.`); },
+      (k) => { const big = 30 * (7 + k); return task(`Share ${big} equally into 30 groups. How many are in each group?`, 7 + k, `${big} ÷ 30 = ${7 + k}.`); },
+      (k) => { const value = 200 + k; return task(`Work out ${value} × 40.`, value * 40, `${value} × 40 = ${value} × 4 × 10 = ${value * 40}.`); },
+    ],
+    transfer: [
+      (k) => { const boxes = 8 + k; return task(`A box holds 100 paper clips. How many clips are in ${boxes} boxes?`, 100 * boxes, `${boxes} × 100 = ${100 * boxes} clips.`); },
+      (k) => { const bottles = 100 * (9 + k); return task(`A factory packs ${bottles} bottles into boxes of 100. How many boxes are filled?`, 9 + k, `${bottles} ÷ 100 = ${9 + k} boxes.`); },
+      (k) => { const ribbon = 10 * (11 + k); return task(`A ribbon ${ribbon} cm long is cut into 10 equal pieces. How long is each piece in cm?`, 11 + k, `${ribbon} ÷ 10 = ${11 + k} cm for each piece.`); },
+      (k) => { const water = 10 * (13 + k); return task(`A tank holds ${water} litres of water. How many 10-litre buckets can be filled from it?`, 13 + k, `${water} ÷ 10 = ${13 + k} buckets.`); },
+      (k) => { const mass = 2 + k; return task(`Each packet has a mass of ${mass} g. What is the total mass in g of 1000 packets?`, mass * 1000, `${mass} × 1000 = ${mass * 1000} g.`); },
+    ],
+    retention_check: [
+      (k) => { const { value } = tens(k, OFFSET(3, 0)); return task(`Remember the zeros rule, then work out ${value + 600} × 10.`, (value + 600) * 10, `Every digit moves one place to the left, so the answer is ${(value + 600) * 10}.`); },
+      (k) => { const big = 10 * (31 + k); return task(`Remember the zeros rule, then share ${big} equally into 10 groups.`, 31 + k, `Every digit moves one place to the right, so the answer is ${31 + k}.`); },
+      (k) => { const value = 400 + k; return task(`Remember the zeros rule, then work out ${value} × 100.`, value * 100, `Every digit moves two places to the left, so the answer is ${value * 100}.`); },
+      (k) => { const big = 100 * (41 + k); return task(`Remember the zeros rule, then share ${big} equally into 100 groups.`, 41 + k, `Every digit moves two places to the right, so the answer is ${41 + k}.`); },
+      (k) => { const multiple = 10 * (51 + k); return task(`Remember the zeros rule: how many tens are in ${multiple}?`, 51 + k, `${multiple} ÷ 10 = ${51 + k}.`); },
+    ],
+  },
+};
+
+/** Three angles of a quadrilateral, kept well under a full turn. */
+function quadAngles(k: number, offset: number) {
+  return {
+    first: 60 + ((13 * (k - 1) + offset) % 70),
+    second: 40 + ((7 * (k - 1) + offset) % 50),
+    third: 50 + ((11 * (k - 1) + offset) % 60),
+  };
+}
+
+const QUAD_PROPERTIES: TopicAuthor = {
+  hints: {
+    identify: 'Mark the angles you know and decide which quadrilateral fact the shape shows: the angle sum, opposite angles, or a corner of a rectangle.',
+    method: 'The four angles of any quadrilateral add to a full turn, and both a rectangle and a square have four equal right angles.',
+    apply: 'Write the quadrilateral total, subtract the angles you know, and combine the equal angles before subtracting.',
+    check: 'Add the four angles of your answer together and confirm they make a full turn.',
+  },
+  archetypes: {
+    guided_practice: [
+      (k) => { const { first, second, third } = quadAngles(k, OFFSET(0, 0)); return task(`Three angles of a quadrilateral are ${first}°, ${second}° and ${third}°. Find the fourth angle in degrees.`, 360 - first - second - third, `The four angles add to 360°: 360° − ${first}° − ${second}° − ${third}° = ${360 - first - second - third}°.`); },
+      (k) => { const { first, second } = quadAngles(k, OFFSET(0, 1)); return task(`A quadrilateral has two angles of ${first}° each and a third angle of ${second}°. Find the fourth angle in degrees.`, 360 - 2 * first - second, `360° − 2 × ${first}° − ${second}° = ${360 - 2 * first - second}°.`); },
+      (k) => { const length = 10 + k; const breadth = 4 + (k % 9); return task(`A rectangle is ${length} cm by ${breadth} cm. Find one of its angles in degrees.`, 90, `Every angle of a rectangle is a right angle, so the answer is 90°.`); },
+      (k) => { const perimeter = 40 + 4 * k; return task(`A square has a perimeter of ${perimeter} cm. Find one of its angles in degrees.`, 90, `Every angle of a square is a right angle, so the answer is 90°.`); },
+      (k) => { const { first, second, third } = quadAngles(k, OFFSET(0, 4)); return task(`Three angles of a quadrilateral are ${first}°, ${second}° and ${third}°. What is the sum of all four angles in degrees?`, 360, `The four angles of any quadrilateral add to 360°.`); },
+    ],
+    independent_check: [
+      (k) => { const { first, second, third } = quadAngles(k, OFFSET(1, 0)); return task(`Work out the fourth angle in degrees of a quadrilateral with angles ${first}°, ${second}° and ${third}°.`, 360 - first - second - third, `360° − ${first}° − ${second}° − ${third}° = ${360 - first - second - third}°.`); },
+      (k) => { const { first } = quadAngles(k, OFFSET(1, 1)); return task(`Work out the angle next to an angle of ${first}° in a parallelogram. Give the answer in degrees.`, 180 - first, `Angles next to each other in a parallelogram add to 180°: 180° − ${first}° = ${180 - first}°.`); },
+      (k) => { const { first } = quadAngles(k, OFFSET(1, 2)); return task(`Work out the angle opposite an angle of ${first}° in a parallelogram. Give the answer in degrees.`, first, `Opposite angles of a parallelogram are equal, so the answer is ${first}°.`); },
+      (k) => { const side = 6 + k; return task(`Work out one angle in degrees of a square with sides of ${side} cm.`, 90, `Every angle of a square is 90°.`); },
+      (k) => { const { first, second } = quadAngles(k, OFFSET(1, 4)); return task(`Work out the fourth angle in degrees of a quadrilateral with two angles of ${first}° each and one of ${second}°.`, 360 - 2 * first - second, `360° − 2 × ${first}° − ${second}° = ${360 - 2 * first - second}°.`); },
+    ],
+    transfer: [
+      (k) => { const { first, second, third } = quadAngles(k, OFFSET(2, 0)); return task(`A garden is shaped like a quadrilateral with three corners of ${first}°, ${second}° and ${third}°. How many degrees is the fourth corner?`, 360 - first - second - third, `The four corners add to 360°: 360° − ${first}° − ${second}° − ${third}° = ${360 - first - second - third}°.`); },
+      (k) => { const { first } = quadAngles(k, OFFSET(2, 1)); return task(`A kite has two equal angles where the long sides meet, and one of them is ${first}°. How many degrees is the other?`, first, `Those two angles are equal, so the other is ${first}°.`); },
+      (k) => { const { first, second } = quadAngles(k, OFFSET(2, 2)); return task(`A trapezium has two angles of ${first}° each and one angle of ${second}°. How many degrees is the fourth angle?`, 360 - 2 * first - second, `360° − 2 × ${first}° − ${second}° = ${360 - 2 * first - second}°.`); },
+      (k) => { const length = 12 + k; const breadth = 5 + (k % 7); return task(`A window is a rectangle ${length} cm wide and ${breadth} cm tall. How many degrees are in each of its four angles?`, 90, `A rectangle has four right angles, so each is 90°.`); },
+      (k) => { const { first, second, third } = quadAngles(k, OFFSET(2, 4)); return task(`A sign is a quadrilateral with corners of ${first}°, ${second}° and ${third}°. How many degrees do its four corners add up to?`, 360, `The angles of any quadrilateral add to 360°.`); },
+    ],
+    retention_check: [
+      (k) => { const { first } = quadAngles(k, OFFSET(3, 0)); return task(`Remember the quadrilateral angle sum: with one angle of ${first}°, what is the sum of the other three angles in degrees?`, 360 - first, `The four angles add to 360°, so the other three add to 360° − ${first}° = ${360 - first}°.`); },
+      (k) => { const { first } = quadAngles(k, OFFSET(3, 1)); return task(`Remember the parallelogram fact: next to an angle of ${first}° sits another angle. Give the total of those two angles in degrees.`, 180, `Angles next to each other in a parallelogram add to 180°.`); },
+      (k) => { const { first } = quadAngles(k, OFFSET(3, 2)); return task(`Remember the rectangle fact: one angle of a rectangle is ${first}° in the drawing. Give the true size of one angle in degrees.`, 90, `Every angle of a rectangle is 90°.`); },
+      (k) => { const side = 7 + k; return task(`Remember the square fact: a square has sides of ${side} cm. Give one angle in degrees.`, 90, `Every angle of a square is 90°.`); },
+      (k) => { const { first } = quadAngles(k, OFFSET(3, 4)); return task(`Remember the quadrilateral angle sum: one angle is ${first}°. Give the total of all four angles in degrees.`, 360, `The angles of any quadrilateral add to 360°.`); },
+    ],
+  },
+};
+
+const PERCENT_QUANTITY: TopicAuthor = {
+  hints: {
+    identify: 'Decide what the whole amount is and whether the question gives the part, the percentage, or the whole.',
+    method: 'A percentage is a number of hundredths, so the whole amount multiplied by the percentage over one hundred gives the part.',
+    apply: 'When the part is known and the whole is missing, divide the part by the percentage and multiply by one hundred.',
+    check: 'Take your percentage of the answer and confirm you recover the part the question gave.',
+  },
+  archetypes: {
+    guided_practice: [
+      (k) => { const p = 5 * (1 + (k % 8)); const n = 20 * (5 + k); return task(`Calculate ${p}% of ${n}.`, (p * n) / 100, `${p}% of ${n} is ${n} × ${p}/100 = ${(p * n) / 100}.`); },
+      (k) => { const part = 5 * (5 + k); return task(`${part} is 25% of what number?`, part * 4, `${part} is one quarter of the number, so the number is ${part} × 4 = ${part * 4}.`); },
+      (k) => { const original = 10 * (5 + k); const price = 8 * (5 + k); return task(`After a 20% discount a bag costs $${price}. What was the price before the discount?`, original, `The sale price is eight tenths of the old price, so the old price is $${price} ÷ 8 × 10 = $${original}.`); },
+      (k) => { const increase = 6 + k; return task(`A price is increased by 10%. The increase is $${increase}. What was the price before the increase?`, increase * 10, `The increase is one tenth of the price, so the price was $${increase} × 10 = $${increase * 10}.`); },
+      (k) => { const part = 5 * (7 + k); return task(`Find the whole amount when 50% of it is ${part}.`, part * 2, `Half of the whole is ${part}, so the whole is ${part} × 2 = ${part * 2}.`); },
+    ],
+    independent_check: [
+      (k) => { const p = 10 * (1 + (k % 5)); const n = 10 * (8 + k); return task(`Work out ${p}% of ${n} tickets.`, (p * n) / 100, `${n} × ${p}/100 = ${(p * n) / 100} tickets.`); },
+      (k) => { const part = 4 * (9 + k); return task(`Work out the number that ${part} is 20% of.`, part * 5, `${part} is one fifth of the number, so the number is ${part} × 5 = ${part * 5}.`); },
+      (k) => { const part = 3 * (10 + k); return task(`A quarter of a sum is $${part}. Work out the sum in dollars.`, part * 4, `The sum is ${part} × 4 = $${part * 4}.`); },
+      (k) => { const reduction = 7 + k; return task(`A 10% reduction on a coat saves $${reduction}. Work out the price before the reduction.`, reduction * 10, `The saving is one tenth of the price, so the price was $${reduction * 10}.`); },
+      (k) => { const p = 20 * (1 + (k % 4)); const n = 5 * (11 + k); return task(`Work out ${p}% of ${n} marks.`, (p * n) / 100, `${n} × ${p}/100 = ${(p * n) / 100} marks.`); },
+    ],
+    transfer: [
+      (k) => { const n = 20 * (12 + k); return task(`A school has ${n} pupils and 15% of them travel by bus. How many pupils travel by bus?`, (15 * n) / 100, `15% of ${n} is ${n} × 15/100 = ${(15 * n) / 100} pupils.`); },
+      (k) => { const original = 8 * (13 + k); const now = 10 * (13 + k); return task(`A ticket now costs $${now} after a 25% rise. What did it cost before the rise?`, original, `The new price is five quarters of the old, so the old price is $${now} ÷ 5 × 4 = $${original}.`); },
+      (k) => { const now = 9 * (14 + k); return task(`A shop cuts every price by 10%. A jacket now costs $${now}. What did the jacket cost before the sale?`, now * 10 / 9, `The jacket now costs nine tenths of its old price, so the old price is $${now} ÷ 9 × 10 = $${(now * 10) / 9}.`); },
+      (k) => { const part = 2 * (15 + k); return task(`${part} learners are 40% of a year group. How many learners are in the year group?`, part * 2.5, `${part} is four tenths of the group, so the group has ${part} ÷ 4 × 10 = ${part * 2.5} learners.`); },
+      (k) => { const litres = 6 * (16 + k); return task(`A tank is half full and holds ${litres} litres. How many litres does it hold when completely full?`, litres * 2, `Half the tank is ${litres} litres, so the full tank holds ${litres * 2} litres.`); },
+    ],
+    retention_check: [
+      (k) => { const n = 100 * (3 + k); return task(`Remember the percent rule: 1% of ${n} is how many?`, n / 100, `1% of ${n} is ${n} ÷ 100 = ${n / 100}.`); },
+      (k) => { const n = 10 * (20 + k); return task(`Remember the percent rule: 10% of ${n} is how many?`, n / 10, `10% of ${n} is ${n} ÷ 10 = ${n / 10}.`); },
+      (k) => { const n = 2 * (30 + k); return task(`Remember the percent rule: 50% of ${n} is how many?`, n / 2, `50% of ${n} is ${n} ÷ 2 = ${n / 2}.`); },
+      (k) => { const n = 4 * (40 + k); return task(`Remember the percent rule: 25% of ${n} is how many?`, n / 4, `25% of ${n} is ${n} ÷ 4 = ${n / 4}.`); },
+      (k) => { const n = 100 * (5 + k); const part = 25 * (5 + k); return task(`Remember the percent rule: ${part} out of ${n} is what percentage?`, 25, `${part} out of ${n} is one quarter, which is 25%.`); },
+    ],
+  },
+};
+
+const decimalValue = (k: number, offset: number) => Number((((10 * k + offset) / 10).toFixed(1)));
+
+const DECIMAL_UNITS: TopicAuthor = {
+  hints: {
+    identify: 'Name the two units in the question and decide which one is larger.',
+    method: 'A kilogram is a thousand grams, a kilometre is a thousand metres, and a litre is a thousand millilitres.',
+    apply: 'Going from the larger unit to the smaller one multiplies by a thousand, and going the other way divides by a thousand.',
+    check: 'Compare the two amounts: the answer in the smaller unit should be a thousand times the number in the larger unit.',
+  },
+  archetypes: {
+    guided_practice: [
+      (k) => { const x = decimalValue(k, 3); return task(`How many grams are in ${fmt(x)} kg?`, x * 1000, `${fmt(x)} kg is ${fmt(x)} × 1000 = ${fmt(x * 1000)} g.`); },
+      (k) => { const x = decimalValue(k, 4); return task(`How many metres are in ${fmt(x)} km?`, x * 1000, `${fmt(x)} km is ${fmt(x)} × 1000 = ${fmt(x * 1000)} m.`); },
+      (k) => { const x = decimalValue(k, 5); return task(`How many millilitres are in ${fmt(x)} litres?`, x * 1000, `${fmt(x)} litres is ${fmt(x)} × 1000 = ${fmt(x * 1000)} ml.`); },
+      (k) => { const mm = 10 * k + 6; return task(`How many centimetres are in ${mm} mm?`, mm / 10, `${mm} mm is ${mm} ÷ 10 = ${fmt(mm / 10)} cm.`); },
+      (k) => { const g = 100 * (5 + k) + 50; return task(`How many kilograms are in ${g} g?`, g / 1000, `${g} g is ${g} ÷ 1000 = ${fmt(g / 1000)} kg.`); },
+    ],
+    independent_check: [
+      (k) => { const x = decimalValue(k, 7); return task(`Convert ${fmt(x)} kg to grams. Give the answer in grams.`, x * 1000, `${fmt(x)} × 1000 = ${fmt(x * 1000)} g.`); },
+      (k) => { const x = decimalValue(k, 8); return task(`Convert ${fmt(x)} km to metres. Give the answer in metres.`, x * 1000, `${fmt(x)} × 1000 = ${fmt(x * 1000)} m.`); },
+      (k) => { const x = decimalValue(k, 9); return task(`Convert ${fmt(x)} litres to millilitres. Give the answer in millilitres.`, x * 1000, `${fmt(x)} × 1000 = ${fmt(x * 1000)} ml.`); },
+      (k) => { const mm = 10 * k + 12; return task(`Convert ${mm} mm to centimetres. Give the answer in centimetres.`, mm / 10, `${mm} ÷ 10 = ${fmt(mm / 10)} cm.`); },
+      (k) => { const g = 100 * (13 + k) + 50; return task(`Convert ${g} g to kilograms. Give the answer in kilograms.`, g / 1000, `${g} ÷ 1000 = ${fmt(g / 1000)} kg.`); },
+    ],
+    transfer: [
+      (k) => { const x = decimalValue(k, 15); return task(`A recipe needs ${fmt(x)} kg of flour. How many grams of flour is that?`, x * 1000, `${fmt(x)} × 1000 = ${fmt(x * 1000)} g.`); },
+      (k) => { const x = decimalValue(k, 16); return task(`A runner completes ${fmt(x)} km. How many metres did the runner cover?`, x * 1000, `${fmt(x)} × 1000 = ${fmt(x * 1000)} m.`); },
+      (k) => { const x = decimalValue(k, 17); return task(`A bottle holds ${fmt(x)} litres of water. How many millilitres is that?`, x * 1000, `${fmt(x)} × 1000 = ${fmt(x * 1000)} ml.`); },
+      (k) => { const mm = 10 * k + 18; return task(`A screw is ${mm} mm long. How long is it in centimetres?`, mm / 10, `${mm} ÷ 10 = ${fmt(mm / 10)} cm.`); },
+      (k) => { const g = 100 * (19 + k) + 50; return task(`A parcel has a mass of ${g} g. What is its mass in kilograms?`, g / 1000, `${g} ÷ 1000 = ${fmt(g / 1000)} kg.`); },
+    ],
+    retention_check: [
+      (k) => { const x = decimalValue(k, 21); return task(`Remember the metric rule: how many grams are in ${fmt(x)} kg?`, x * 1000, `Multiply by a thousand: ${fmt(x * 1000)} g.`); },
+      (k) => { const x = decimalValue(k, 22); return task(`Remember the metric rule: how many metres are in ${fmt(x)} km?`, x * 1000, `Multiply by a thousand: ${fmt(x * 1000)} m.`); },
+      (k) => { const x = decimalValue(k, 23); return task(`Remember the metric rule: how many millilitres are in ${fmt(x)} litres?`, x * 1000, `Multiply by a thousand: ${fmt(x * 1000)} ml.`); },
+      (k) => { const mm = 10 * k + 24; return task(`Remember the metric rule: how many centimetres are in ${mm} mm?`, mm / 10, `Divide by ten: ${fmt(mm / 10)} cm.`); },
+      (k) => { const g = 100 * (25 + k) + 50; return task(`Remember the metric rule: how many kilograms are in ${g} g?`, g / 1000, `Divide by a thousand: ${fmt(g / 1000)} kg.`); },
+    ],
+  },
+};
+
+const VOLUME_UNITS: TopicAuthor = {
+  hints: {
+    identify: 'Work out which unit the question counts: single cubic centimetres, cubic centimetres in a solid, or litres in a container.',
+    method: 'A unit cube measures one centimetre on every edge and has a volume of one cubic centimetre.',
+    apply: 'Count the cubes along each edge and multiply, because the cubes fill the box in layers.',
+    check: 'Multiply your three counts again, or convert back to litres, and confirm the total you started with.',
+  },
+  archetypes: {
+    guided_practice: [
+      (k) => { const length = 10 + k; const breadth = 3 + (k % 6); const height = 4 + (k % 5); return task(`How many 1 cm cubes fit in a box ${length} cm by ${breadth} cm by ${height} cm?`, length * breadth * height, `${length} × ${breadth} × ${height} = ${length * breadth * height} cubes.`); },
+      (k) => { const cubes = 100 + k; return task(`A cuboid is built from ${cubes} cubes that each have a volume of 1 cm³. What is its volume in cm³?`, cubes, `Each cube is 1 cm³, so ${cubes} cubes make ${cubes} cm³.`); },
+      (k) => { const length = 4 + k; const breadth = 3 + (k % 3); const height = 2 + (k % 5); const cubes = length * breadth * height; return task(`A cuboid holds ${cubes} unit cubes and is ${length} cubes long and ${breadth} cubes wide. How many cubes high is it?`, height, `${cubes} ÷ (${length} × ${breadth}) = ${cubes} ÷ ${length * breadth} = ${height} cubes high.`); },
+      (k) => { const litres = 5 + k; return task(`A container holds ${litres} litres. How many 1 cm³ cubes would fill it?`, litres * 1000, `One litre is 1000 cm³, so ${litres} × 1000 = ${litres * 1000} cubes.`); },
+      (k) => { const length = 10 + k; const first = length * 3 * 4; const second = (length - 1) * 5 * 3; return task(`Which holds more: a box ${length} cm by 3 cm by 4 cm, or a box ${length - 1} cm by 5 cm by 3 cm? Give the larger volume in cm³.`, Math.max(first, second), `The first box holds ${first} cm³ and the second holds ${second} cm³, so the larger volume is ${Math.max(first, second)} cm³.`); },
+    ],
+    independent_check: [
+      (k) => { const length = 20 + k; const breadth = 4 + (k % 5); const height = 2 + (k % 4); return task(`Work out how many 1 cm cubes fill a box ${length} cm by ${breadth} cm by ${height} cm.`, length * breadth * height, `${length} × ${breadth} × ${height} = ${length * breadth * height} cubes.`); },
+      (k) => { const cubes = 200 + k; return task(`Work out the volume in cm³ of a solid built from ${cubes} unit cubes.`, cubes, `${cubes} unit cubes make ${cubes} cm³.`); },
+      (k) => { const litres = 8 + k; return task(`Work out how many cubic centimetres are in ${litres} litres.`, litres * 1000, `${litres} × 1000 = ${litres * 1000} cm³.`); },
+      (k) => { const volume = 1000 * (2 + k); return task(`Work out how many litres are in ${volume} cm³.`, volume / 1000, `${volume} ÷ 1000 = ${volume / 1000} litres.`); },
+      (k) => { const volume = 60 + 7 * k; return task(`Work out how many unit cubes are needed to build a cuboid of volume ${volume} cm³.`, volume, `Each unit cube is 1 cm³, so ${volume} cubes are needed.`); },
+    ],
+    transfer: [
+      (k) => { const length = 30 + k; const breadth = 5 + (k % 4); const height = 3 + (k % 3); return task(`A packing crate is ${length} cm by ${breadth} cm by ${height} cm. How many 1 cm cubes would fill it?`, length * breadth * height, `${length} × ${breadth} × ${height} = ${length * breadth * height} cubes.`); },
+      (k) => { const litres = 12 + k; return task(`A fish tank holds ${litres} litres of water. How many cubic centimetres is that?`, litres * 1000, `${litres} × 1000 = ${litres * 1000} cm³.`); },
+      (k) => { const volume = 2000 * (3 + k); return task(`A bottle of juice holds ${volume} cm³. How many litres is that?`, volume / 1000, `${volume} ÷ 1000 = ${volume / 1000} litres.`); },
+      (k) => { const length = 40 + k; return task(`A shelf is ${length} cm long and holds a single row of 1 cm cubes. How many cubes fit along the shelf?`, length, `One cube per centimetre, so ${length} cubes fit.`); },
+      (k) => { const cubes = 300 + k; return task(`A model is built from ${cubes} cubes of volume 1 cm³ each. What is the volume of the model in cm³?`, cubes, `${cubes} cubes of 1 cm³ make ${cubes} cm³.`); },
+    ],
+    retention_check: [
+      (k) => { const cubes = 500 + k; return task(`Remember the unit-cube rule: ${cubes} cubes of volume 1 cm³ each. Give the total volume in cm³.`, cubes, `${cubes} cubes make ${cubes} cm³.`); },
+      (k) => { const litres = 30 + k; return task(`Remember the litre rule: ${litres} litres is how many cm³?`, litres * 1000, `${litres} × 1000 = ${litres * 1000} cm³.`); },
+      (k) => { const volume = 1000 * (40 + k); return task(`Remember the litre rule: ${volume} cm³ is how many litres?`, volume / 1000, `${volume} ÷ 1000 = ${volume / 1000} litres.`); },
+      (k) => { const length = 50 + k; const breadth = 2 + (k % 3); const height = 2 + (k % 2); return task(`Remember the unit-cube rule: a box ${length} cm by ${breadth} cm by ${height} cm. Give the number of 1 cm cubes it holds.`, length * breadth * height, `${length} × ${breadth} × ${height} = ${length * breadth * height} cubes.`); },
+      (k) => { const litres = 60 + k; return task(`Remember the litre rule: a tank of ${litres} litres holds how many 1 cm³ cubes?`, litres * 1000, `${litres} × 1000 = ${litres * 1000} cubes.`); },
+    ],
+  },
+};
+
 export const P5_TOPIC_AUTHORS: Record<string, TopicAuthor> = {
   'sg-math-p5-ops-order': ORDER_OF_OPERATIONS,
   'sg-math-p5-percentage': PERCENTAGE,
@@ -470,6 +685,11 @@ export const P5_TOPIC_AUTHORS: Record<string, TopicAuthor> = {
   'sg-math-p5-fraction-multiply': FRACTION_MULTIPLY,
   'sg-math-p5-volume-formula': VOLUME_FORMULA,
   'sg-math-p5-triangle-properties': TRIANGLE_PROPERTIES,
+  'sg-math-p5-10m': PLACE_VALUE_TENS,
+  'sg-math-p5-quad-properties': QUAD_PROPERTIES,
+  'sg-math-p5-percent-quantity': PERCENT_QUANTITY,
+  'sg-math-p5-decimal-units': DECIMAL_UNITS,
+  'sg-math-p5-volume': VOLUME_UNITS,
 };
 
 function hintLadder(hints: TopicAuthor['hints'], purpose: P5Purpose): Record<string, string> {
