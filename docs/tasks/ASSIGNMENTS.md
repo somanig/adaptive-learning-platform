@@ -8,6 +8,8 @@ Rule for every coder: take the next task in your list. If its prerequisite is no
 
 Claim rule, added 2 January 2027: a room claims a task before it starts. It posts a comment on issue #302 or opens a draft PR that names the task and its branch, then checks open PRs, recent branches and claims first. A task already claimed or in progress by another room is skipped and the next task in the list is taken instead. Two rooms never work the same task. A Freebuff room uses the branch names listed for that task below, and never pushes to a branch it did not create.
 
+Direct owner request, 2 January 2027: **Support Medhora donations**. Claimed by OpenHands on branch `agent/openhands/donations-support-medhora` from `main` @ `f240b15`, announced in issue #302. Scope is the donation feature only (`medhora/src/pages/DonatePage.tsx`, `medhora/src/pages/AdminDonationsPage.tsx`, `medhora/src/components/DonationSupport.tsx`, `medhora/src/components/DonationHistory.tsx`, `medhora/worker/donations.ts`, `medhora/worker/donationAdmin.ts`, `medhora/worker/donationRoutes.ts`, `medhora/migrations/0019_donations.sql`, `docs/DONATIONS.md`). It touches the "Support Medhora" modal in `StudentAppShell.tsx` (one block) and adds one header link in `AdminPage.tsx`. It does not touch the points wallet, the learning engine, guardian consent or any task branch. Live payments stay off until the owner approves them (see `docs/DONATIONS.md` section 9).
+
 Roles: Freebuff, pilot lead, second coder, OpenHands. gpt1 is out of the project. No task goes to gpt1.
 
 ## Room 1 (closed)

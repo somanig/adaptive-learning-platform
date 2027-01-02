@@ -417,3 +417,46 @@ second report for the same question on the same day shows "already reported".
 The route lives in the unified API Worker (`api/worker/routes/report.ts`). The
 MEDHORA Worker does not proxy it yet, so the button needs the API cutover
 (`VITE_API_BASE_URL` pointing at the unified API) before it works in the live app.
+
+## Support Medhora (donations)
+
+The **Support Medhora** button in the student shell (sidebar and account menu) opens an honest
+modal that leads to `/donate`. Donations are voluntary, they are for grown-up accounts only, and
+they never change a child's lessons, points or progress. The full model, the status table, the
+privacy notes and the activation checklist live in `docs/DONATIONS.md`.
+
+`/donate` reads `GET /api/donations/causes` and `GET /api/donations/me` through the MEDHORA Worker.
+A guardian or parent chooses a funding purpose, chooses an amount, reviews the recipient, amount,
+currency and payment status, then confirms or cancels. Confirming creates a record with a reference
+such as `MDH-ABC123` in the `awaiting_transfer` state; the donor sends a PayNow transfer in their own
+bank app and then says so. Only an administrator can mark a transfer received, from
+`/admin/donations`. The donor's page and totals follow that record.
+
+| Call | Who | What it does |
+|---|---|---|
+| `GET /api/donations/causes` | Any signed-in account | Active causes, whether payments are open, and whether this account may donate |
+| `GET /api/donations/me` | Any signed-in account | This account's donations and totals; the PayNow details only for an adult while payments are open |
+| `POST /api/donations` | Guardian, parent or admin | Creates one record from `{ causeId, amountCents, idempotencyKey }` |
+| `POST /api/donations/:id/submitted` | The donor | Records that the transfer was sent, with an optional short bank reference |
+| `POST /api/donations/:id/cancel` | The donor | Cancels a record that is still waiting for a transfer |
+| `GET /api/admin/donations` | Administrator | Every record with totals, optionally filtered by status |
+| `GET /api/admin/donations/:id` | Administrator | One record with its event history |
+| `POST /api/admin/donations/:id/verify` | Administrator | Marks the transfer received |
+| `POST /api/admin/donations/:id/reject` | Administrator | Marks it not matched; a note is required |
+| `POST /api/admin/donations/:id/refund` | Administrator | Marks a received donation refunded |
+
+| Rule | How it is met |
+|---|---|
+| Grown-ups only | The server refuses a student, teacher or reviewer account with 403 `ADULT_REQUIRED`, and a disabled account with 403 |
+| Voluntary and pressure-free | A child sees the purposes with no amount and no button; there is no public total, leaderboard, badge or reminder |
+| No card details | No field accepts a card, CVV or bank credential; the only payment route is a PayNow transfer the donor makes in their own bank app |
+| Honest status | A donation is `verified` only after an administrator checks the transfer; the donor page says plainly that it is not paid yet |
+| Atomic and idempotent | The record and its `created` event are written in one batch; a unique `(donor_uid, idempotency_key)` pair makes a retry return the first record; each status change is a guarded update plus its event |
+| Private | Every donor query is scoped to the verified uid, so another donor's id returns 404; the administrator list shows a truncated uid, never a child's details |
+| Fail closed | Payments are off unless `DONATIONS_LIVE=1` and `DONATION_PAYNOW_NUMBER` are configured; while off, `POST /api/donations` returns 409 `PAYMENTS_DISABLED` |
+
+The tables come from the add-only migration `medhora/migrations/0019_donations.sql`
+(`donation_causes`, `donations`, `donation_events`). It has not been run on Turso yet. Set the PayNow
+destination as Worker secrets (`DONATION_PAYNOW_NUMBER`, `DONATION_PAYNOW_NAME`, `DONATIONS_LIVE`),
+never in source. Do not switch payments on until the owner completes the approvals listed in
+`docs/DONATIONS.md` section 9.

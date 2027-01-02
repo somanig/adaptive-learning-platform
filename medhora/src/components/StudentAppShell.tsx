@@ -339,7 +339,7 @@ export default function StudentAppShell(props: Props) {
       {toast && <div className="mh-toast" role="status" aria-live="polite">{toast}</div>}
 
       {donateOpen && <div className="mh-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setDonateOpen(false); }}>
-        <section className="mh-modal" role="dialog" aria-modal="true" aria-labelledby="mh-donate-title"><p className="mh-eyebrow">KEEP LEARNING OPEN</p><h2 id="mh-donate-title">Support Medhora</h2><p>Donations are voluntary. Learning on Medhora stays free.</p><div className="mh-disabled-donation">Public PayNow donations are disabled pending verification.</div><button className="mh-button-primary" onClick={() => setDonateOpen(false)}>Return to Medhora</button></section>
+        <section className="mh-modal" role="dialog" aria-modal="true" aria-labelledby="mh-donate-title"><p className="mh-eyebrow">KEEP LEARNING OPEN</p><h2 id="mh-donate-title">Support Medhora</h2><p>Supporting Medhora is voluntary. Learning stays free for every child, and nothing changes in your lessons, points or progress whether or not anyone supports it.</p><div className="mh-donation-choice"><strong>Supporting is a grown-up choice</strong><p>Children never need to pay. A parent or guardian can see the support options and the record of any donation with their own account.</p></div><div className="mh-modal-actions"><a className="mh-button-primary mh-button-link" href="/donate" onClick={() => setDonateOpen(false)}>See support options</a><button className="mh-modal-cancel" onClick={() => setDonateOpen(false)}>Return to Medhora</button></div></section>
       </div>}
 
     </div>

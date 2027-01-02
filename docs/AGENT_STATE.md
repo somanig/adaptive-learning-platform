@@ -15,7 +15,7 @@ Last updated: 2 January 2027.
 - OpenHands parallel batch two, assigned 2 January 2027, each task on its own branch from latest main so they can run at the same time: TASK-076 student doubt box, TASK-079 feedback pages, TASK-082 parent onboarding guide, TASK-083 help page and FAQ, TASK-084 cost and free-tier usage watch, TASK-086 end-to-end browser tests for the four roles, TASK-094 classes, join codes and student mapping, TASK-105 student-chosen study plan, TASK-119 streak leaderboard with parent opt-in, and TASK-078 email service and weekly parent summary (TASK-078 starts after TASK-062 merges).
 - OpenHands parallel batch three, assigned 2 January 2027, each task on its own branch from latest main. Each one starts when the prerequisite named here is merged: TASK-085 pilot impact report (after TASK-062), TASK-089 parent-assigned homework (after TASK-062), TASK-091 referral program for parents (after TASK-082), TASK-092 student friends in class (after TASK-094), TASK-097 teacher-made pathways (after TASK-094), TASK-101 CSV import of a class list (after TASK-094), TASK-109 multi-language support (after TASK-083), TASK-120 monthly mystery gift (after TASK-119), TASK-087 test on real phones and tablets (after TASK-086) and TASK-108 parent mobile app (after TASK-062 and TASK-078).
 - Pilot lead (Gopal and Pushpa): TASK-038 accessibility, TASK-039 end to end tests, TASK-050 tutor consent. All prerequisites are merged.
-- Extra unclaimed branch: `agent/openhands/donations-support-medhora` (no PR yet).
+- OpenHands donations (owner request, not a numbered task): branch `agent/openhands/donations-support-medhora`, pull request #364, announced in issue #302. The Support Medhora modal now leads to a working `/donate` page for grown-up accounts, with administrator transfer checks at `/admin/donations`. Real money stays off until the approvals in `docs/DONATIONS.md` section 9 are complete.
 - Open and unassigned: the later roadmap tasks that need a prerequisite which is still open. See `docs/tasks/ASSIGNMENTS.md`.
 
 ## Recent merges
@@ -29,7 +29,6 @@ Last updated: 2 January 2027.
 ## Open pull requests
 
 - None for tasks. PR #361 and PR #362 merged the open task work on 2 January 2027.
-- Extra unclaimed branch: `agent/openhands/donations-support-medhora` (no PR yet).
 
 ## Branches
 

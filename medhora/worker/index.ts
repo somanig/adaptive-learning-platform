@@ -28,6 +28,7 @@ import { getStudentProgress } from './progress';
 import { getStudentNextSteps } from './nextSteps';
 import { handlePracticeResumeRoute } from './resume';
 import { handleStartingCheckRoute } from './startingCheckRoute';
+import { readDonationConfig, handleDonationAdminRoute, handleDonationRoute, isDonationPath } from './donationRoutes';
 import { readStartingMethod } from './startingCheck';
 import { readWorkedExample, validTopic } from './workedExamples';
 import { generateQuestion, checkAnswer } from '../shared/questionGenerator';
@@ -720,6 +721,8 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
             return jsonResponse(await getStudentSummary(db, uid));
           }
           if (!(await requireAdmin(db, uid))) return jsonResponse({ error: 'Administrator access required.' }, 403);
+          const donationAdmin = await handleDonationAdminRoute(db, uid, url, request);
+          if (donationAdmin) return donationAdmin;
           if (url.pathname === '/api/admin/summary' && request.method === 'GET') {
             return jsonResponse(await getAdminSummary(db));
           }
@@ -1127,6 +1130,20 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           const level = Number(row.primary_level);
           const pathway = level >= 5 ? String(row.maths_pathway ?? 'standard') : 'common';
           return jsonResponse(await getStudentNextSteps(db, uid, level, pathway));
+        } finally {
+          db.close();
+        }
+      }
+
+      const isDonation = isDonationPath(url.pathname);
+      if (isDonation) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          return await handleDonationRoute(db, uid, url, request, readDonationConfig(env));
         } finally {
           db.close();
         }
