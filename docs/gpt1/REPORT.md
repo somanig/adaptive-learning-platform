@@ -4,7 +4,7 @@ Support Medhora donations (direct owner request, 2 January 2027; not a numbered 
 
 # PR
 
-Opened against `main`; the number is added in the follow-up commit.
+Opened against `main` as #364 (https://github.com/somanig/adaptive-learning-platform/pull/364).
 
 # BRANCH
 
