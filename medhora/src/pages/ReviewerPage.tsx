@@ -91,7 +91,7 @@ export default function ReviewerPage() {
     {loading && <p className="admin-muted">Loading…</p>}
     {identity && (role === 'reviewer' || role === 'admin') && <>
       <section className="admin-panel" style={{ marginBottom: 16 }}>
-        <label>Topic <select value={topicId} onChange={(event) => setTopicId(event.target.value)}>
+        <label className="admin-topic-field">Topic <select value={topicId} onChange={(event) => setTopicId(event.target.value)}>
           {topics.map((topic) => <option key={topic.id} value={topic.id}>{topic.title} · {topic.released ? 'Released' : 'Not released'} · {topic.questionCount} questions</option>)}
         </select></label>
         {!topics.length && !loading && <p className="admin-muted">No pilot topics found in the shared database.</p>}

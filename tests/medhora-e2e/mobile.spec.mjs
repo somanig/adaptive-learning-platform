@@ -59,10 +59,6 @@ test.describe('phone-sized layouts', () => {
     await expectNoSidewaysScroll(page);
   });
 
-  // The staff review console is a desktop tool and its topic picker still runs
-  // past a phone screen (recorded in docs/medhora-browser-tests.md). The test
-  // keeps the workspace reachable and the queue readable, which is what a
-  // reviewer needs, without pretending the layout is finished.
   test('a grown-up can start a donation and read the transfer details on a phone', async ({ page }) => {
     await installSyntheticSignIn(page, { uid: 'e2e-guardian', displayName: 'Sample Guardian' });
     await page.goto('/donate');
@@ -98,6 +94,7 @@ test.describe('phone-sized layouts', () => {
     await expect(page.getByRole('heading', { name: 'Review and release workspace' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Reviewer queue and review decisions' })).toBeVisible();
     await expect(page.getByLabel('Topic')).toBeVisible();
+    await expectNoSidewaysScroll(page);
   });
 
   test('an administrator can read the account list', async ({ page }) => {
