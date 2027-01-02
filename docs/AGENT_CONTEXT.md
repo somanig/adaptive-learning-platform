@@ -12,7 +12,7 @@ One page for every coding agent. Read this first, then only the files your task 
 - No line target. Build the one job the task names, test it, then stop.
 - Build fresh from your task block and `docs/ARCHITECTURE.md`. If the block says "what to port", read only the files it names, for behaviour, then write clean new code. Do not read the old app broadly.
 - Write each file whole. Run the tests once at the end. Do not merge `main` into your branch; the integrator resolves conflicts.
-- Open the pull request and report when your local tests pass. Do not wait for CI. The integrator runs CI and merges.
+- Open the pull request and report when your local tests pass. Do not wait for CI. The integrator runs CI and fixes or merges.
 
 ## Module pattern
 Every new module under `api/<name>/` follows the same shape. Copy it from a finished module instead of inventing one:
@@ -26,7 +26,7 @@ Every new module under `api/<name>/` follows the same shape. Copy it from a fini
 - No Firestore, Firebase, Gemini or network calls inside `api/`. No import from `src/`, `server/` or `cloudflare/`.
 
 ## Finished modules on main
-`api/shared/`, `api/practice/`, `api/identity/`, `api/guardian/`, `api/content/`, `api/curriculum/`, `api/learning/`, `api/admin/`, `api/backup/`, `api/generator/` and the Turso adapters in `api/adapters/`. Their migrations are merged and unrun. `api/worker/` holds the unified API Worker: health, public, identity, practice, guardian, content, learning and admin routes, with rate limits on every route. It is not deployed; the live app still runs `medhora/`.
+`api/shared/`, `api/practice/`, `api/identity/`, `api/guardian/`, `api/content/`, `api/curriculum/`, `api/learning/`, `api/admin/`, `api/backup/`, `api/generator/`, `api/tutor/` (off by default) and the Turso adapters in `api/adapters/`. Their migrations are merged and unrun. `api/worker/` holds the unified API Worker: health, public, identity, practice, guardian, content, learning and admin routes, with rate limits on every route. It is not deployed; the live app still runs `medhora/`.
 
 ## Checks
 - `npm install --legacy-peer-deps` if plain install hits peer conflicts.

@@ -1,7 +1,6 @@
 # TASK-115 to 118 and the student world (Chill corner, Stories, Pet shop, Study circle)
 
-Status: implemented on branch `agent/openhands/task-115-118-student-world`, pull request open,
-not merged. Needs Freebuff review and the owner's approval before merge.
+Status: merged 2 January 2027 via PR #362 (squash 81f392f2). The branch `agent/openhands/task-115-118-student-world` is merged; no PR is open for it now.
 
 Last updated: 2 January 2027.
 
@@ -128,7 +127,6 @@ Lint, `tsc -b`, `npm run build` and the whole Vitest suite pass on this branch.
 
 ## Coordination
 
-Open pull requests that also edit `src/components/StudentAppShell.tsx` or `src/pages/PracticePage.tsx`
-(#314 daily task, #328 and #343 tutorials, #313 worked examples, #345 reviewer screens) will need a
-small rebase. This branch keeps its edits in those two files to the minimum: the placeholder block,
-the wallet state and the points note after an answer.
+This work is merged (PR #362). The earlier open pull requests that also edited
+`src/components/StudentAppShell.tsx` or `src/pages/PracticePage.tsx` (#313, #314, #328, #343, #345)
+are closed as merged via PR #361, so no rebase is needed now.

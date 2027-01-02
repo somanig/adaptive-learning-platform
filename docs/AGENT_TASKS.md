@@ -88,7 +88,7 @@ Done on branch `agent/freebuff/task-024-medhora-read-routes` from latest main. M
 - Done when: every item has evidence and open risks are listed for Gopal's decision.
 
 #### Agent report
-Done on branch `agent/freebuff/task-045-safety-review` from current `main`. Added `docs/CHILD_SAFETY_READINESS.md` with one checklist line per item, each naming the real file and the real test on `main`, plus the readiness gate and open risks for Gopal. Gate is **NO-GO** because `api/tutor/` is not on `main` yet, so tutor prompt privacy and logging have no module proof. Added one small test, `tests/tutorPromptPrivacy.test.ts`, for the old prototype tutor pre-screen (synthetic email, ID and phone redaction, and distress stop); it runs under the existing root test glob. No consent rule and no production behaviour changed. No real names, emails, ages or child data added. No merge and no deploy.
+Done on branch `agent/freebuff/task-045-safety-review` from current `main`. Added `docs/CHILD_SAFETY_READINESS.md` with one checklist line per item, each naming the real file and the real test on `main`, plus the readiness gate and open risks for Gopal. Gate is **NO-GO**. `api/tutor/` is now on `main` behind its off flag, so tutor prompt privacy and logging have module proof; the gate stays NO-GO for the other open items. Added one small test, `tests/tutorPromptPrivacy.test.ts`, for the old prototype tutor pre-screen (synthetic email, ID and phone redaction, and distress stop); it runs under the existing root test glob. No consent rule and no production behaviour changed. No real names, emails, ages or child data added. No merge and no deploy.
 
 ### TASK-021 - Turso adapters for shared, identity and practice
 - Agent: freebuff
@@ -123,8 +123,8 @@ Done on branch `agent/freebuff/task-023-api-worker-skeleton`. Added `api/worker/
 ### TASK-020 - Port the AI tutor behind an off flag into api/tutor
 - Agent: chatgpt
 - Lane: 13, Tutor
-- Branch: `agent/gpt1/task-020-tutor-module` from main
-- Status: open
+- Branch: merged via PR #361 (squash f240b154) from `agent/openhands/task-020-tutor`
+- Status: done (merged 2 January 2027)
 - Objective: the tutor logic lives in `api/tutor/` with one provider interface, guardrails and logging, and `tutor.enabled` stays off by default. Carries out `docs/ARCHITECTURE.md` section 4.1 (the tutor row) and section 9.
 - Scope: create `api/tutor/` only, plus test wiring in root `package.json` and CI. Do not touch other `api/` folders, `medhora/`, `src/`, `server/`, `cloudflare/` or existing tests.
 - What to port: read `src/lib/aiTutor.ts` and the tests under `tests/` that cover it. Copy the real logic as small files: one `ask(context)` entry, hints before answers, no personal data in prompts, output filtering, rate limits through a small interface, and one log line per exchange with no child data. Define `TutorProvider` and `TutorStore` in `api/tutor/ports.ts` with in-memory versions for tests. Read the flag through an injected `FlagReader`, default off. When the flag is off, every call returns a safe refusal. No Gemini, Firebase, database or network calls in `api/tutor/`. Do not write a slim new version from memory.

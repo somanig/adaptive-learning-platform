@@ -2,7 +2,7 @@
 
 Architecture: [`docs/ARCHITECTURE.md`](ARCHITECTURE.md). Coding rules: [`docs/CODING_RULES.md`](CODING_RULES.md). One-page agent brief: [`docs/AGENT_CONTEXT.md`](AGENT_CONTEXT.md).
 
-This guide helps a new coder or agent start work on the Adaptive Learning Platform without asking questions. It records the real state of `main` (at `b7b1a5a`) as refreshed on 2 January 2027. The task-by-task status table and the end-to-end integration trace are in [`docs/CANONICAL_INTEGRATION_RECONCILIATION_2026-12-31.md`](CANONICAL_INTEGRATION_RECONCILIATION_2026-12-31.md).
+This guide helps a new coder or agent start work on the Adaptive Learning Platform without asking questions. It records the real state of `main` (at `81f392f`) as refreshed on 2 January 2027. The task-by-task status table and the end-to-end integration trace are in [`docs/CANONICAL_INTEGRATION_RECONCILIATION_2026-12-31.md`](CANONICAL_INTEGRATION_RECONCILIATION_2026-12-31.md).
 
 ## 1. What the platform is
 
@@ -35,7 +35,7 @@ Folders:
 - `medhora/` — the live MEDHORA app: React UI in `medhora/src/`, Worker in `medhora/worker/`, curriculum data in `medhora/data/`, SQL in `medhora/migrations/`, scripts in `medhora/scripts/`, tests in `medhora/tests/`, generator in `medhora/shared/questionGenerator.ts`.
 - `api/` — backend modules as plain TypeScript with store interfaces and in-memory test stores, plus the partial API Worker skeleton in `api/worker/`. On `main` they run with in-memory test stores only. Production wiring is fail-closed and no module serves a live route yet.
 - `cloudflare/` — legacy P6 pilot Worker, release logic, web UI, migrations and Turso data code.
-- `src/` and `server/` — prototype front end and local Node server. Not live. The learning engine was ported in TASK-013 (merged); the tutor port (TASK-020) is in open PR #349 and the folders retire in TASK-043.
+- `src/` and `server/` — prototype front end and local Node server. Not live. The learning engine was ported in TASK-013 (merged) and the tutor port (TASK-020) is merged as `api/tutor/` behind an off flag. These folders retire in TASK-043.
 - `content/` — draft question batches and reports.
 - `scripts/` — build, validation, repository safety, docs link check, inspection, migration and deployment helpers.
 - `tests/` — automated tests. Data is synthetic only.
@@ -100,13 +100,13 @@ Finished modules on `main`:
 | `api/admin/` | Staff console logic: users, roles, review queue and decisions, release gate and releases, dashboard counts, safe audit views; `AdminStore` port | `ports.ts`, `memory.ts`, `users.ts`, `reviewQueue.ts`, `reviewDecision.ts`, `releaseGate.ts`, `releases.ts`, `dashboard.ts`, `auditView.ts` | none; uses shared and pilot tables |
 | `api/worker/` | Unified API Worker skeleton: router, pipeline, auth, rate limit and audit over module functions, health and initial module routes; in-memory tests | `app.ts`, `router.ts`, `deps.ts`, `auth.ts`, `rateLimit.ts`, `audit.ts`, `routes/`, `tests/` | none; uses module migrations |
 | `api/backup/` | Backup guard and migration runner: refuses a migration or deploy without a fresh Turso restore point and records it | `guard.ts`, `runner.ts`, `discovery.ts`, `ports.ts`, `memory.ts` | `migrations/0001_backup.sql` |
+| `api/tutor/` | AI tutor behind the off flag `tutor.enabled`: one `ask(context)` entry, PII pre-screen, answer-leak guard, hint ladder, output filter, one exchange log line with no child data; no Gemini, Firebase, database or network calls | `service.ts`, `ports.ts`, `memory.ts`, `flags.ts`, `safety.ts`, `leakGuard.ts`, `hints.ts`, `prompts.ts`, `outputFilter.ts`, `exchangeLog.ts` | `migrations/0001_tutor.sql` (`tutor_exchanges`, unrun) |
 
 Merged modules do not mean live routes. The live app is still `medhora/`.
 
-Not on `main` yet:
+Finished today on `main` (merged 2 January 2027 via PRs #361 and #362): TASK-057, 054, 058, 060, 020, 106, 067, 052, 115, 116, 117 and 118. `api/tutor/` is on `main` behind the off flag `tutor.enabled`. The student world (points wallet, Chill corner, Stories, Pet shop, Study circle) is on `main` behind migration 0018.
 
-- `api/tutor/` (TASK-020) is in open PR #349, behind an off flag. Do not describe it as available.
-- Open pull requests and the remaining open tasks are listed on the task board in `docs/AGENT_TASKS.md` and in `docs/tasks/ASSIGNMENTS.md`. Check the board before you start, because work moves fast.
+- Open pull requests and the remaining open tasks are listed on the task board in `docs/AGENT_TASKS.md` and in `docs/tasks/ASSIGNMENTS.md`. Check the board before you start, because work moves fast. No task PR is open now.
 
 Known overlap: `api/identity` and `api/guardian` both define a `guardian_links` table. The merged TASK-022 adapters use the `api/guardian` table and leave the identity reader unchanged.
 
@@ -119,10 +119,10 @@ Known overlap: `api/identity` and `api/guardian` both define a `guardian_links` 
 - One shared Turso database in Singapore holds MEDHORA tables and pilot tables. See [`docs/DATABASE.md`](DATABASE.md).
 - **Migrations are add-only.** Add new tables and columns. Never drop or rename an old table or column in the same release. Old objects are dropped only in a later, separate release. See rule D1 in [`docs/CODING_RULES.md`](CODING_RULES.md).
 - **Coding tasks never run migrations or scripts against live Turso.** Module migrations in `api/*/migrations/` are merged unrun. They are not yet wired into any deploy workflow.
-- Live MEDHORA migrations are SQL files in `medhora/migrations/` (`0001` to `0011`, then `0015` to `0017`; numbers `0012` to `0014` are kept for the open pull requests that add them). The `medhora-deploy.yml` workflow runs `node scripts/apply-migrations.mjs` and `node scripts/import-curriculum.mjs` on `main` after owner approval. That runner tracks applied files in `_migrations`.
+- Live MEDHORA migrations are SQL files in `medhora/migrations/` (`0001` to `0018`). Four are new on `main` since the last refresh: `0012_worked_examples.sql` (worked examples), `0013_practice_picks.sql` (adaptive picks with reason), `0014_starting_levels.sql` (starting check levels) and `0018_points_and_student_world.sql` (points wallet and ledger plus Chill, Stories, Pet shop and Study circle). They are on `main` and still need to be applied on Turso if they have not been run yet; do not claim they were run. The `medhora-deploy.yml` workflow runs `node scripts/apply-migrations.mjs` and `node scripts/import-curriculum.mjs` on `main` after owner approval. That runner tracks applied files in `_migrations`.
 - Legacy pilot migrations are SQL files in `cloudflare/migrations/`, tracked in `schema_migrations` by `scripts/tursoMigrations.ts`. Do not run them by hand.
 - A backup or restore drill exists in `medhora/scripts/` (`npm run backup:database`, `backup:drill`, `restore:database`) and in the manual workflow `Database Backup and Restore Drill`. It must never upload or print rows. See [`docs/BACKUP_AND_RESTORE.md`](BACKUP_AND_RESTORE.md).
-- The backup guard before every migration and the deploy guard are on `main` (TASK-041, merged as `69fa6c6`): `scripts/backupGuard.ts`, `scripts/migrationRunner.ts` and `api/backup/`. Both deploy workflows run the guard before migrations or deploy. The rollback runbook and its argument test are on `main` (TASK-049). A recorded live restore drill is still pending (TASK-067, open PR #343).
+- The backup guard before every migration and the deploy guard are on `main` (TASK-041, merged as `69fa6c6`): `scripts/backupGuard.ts`, `scripts/migrationRunner.ts` and `api/backup/`. Both deploy workflows run the guard before migrations or deploy. The rollback runbook and its argument test are on `main` (TASK-049). A recorded live restore drill is now merged (TASK-067, via PR #361); the migration and restore steps still need a live run with owner approval.
 
 ## 7. Sign-in and roles
 
@@ -143,6 +143,8 @@ Production deploy is manual only. There is no push trigger. Do not run `wrangler
 ### 8.1 MEDHORA (live app today)
 
 Workflow: `.github/workflows/medhora-deploy.yml` (`Medhora Production Deploy`). It is dispatch-only.
+
+Last successful deploy: commit `81f392f` (2 January 2027), tag `commit-81f392f`. Live bundle `assets/index-D7h0ONdN.js`; `/api/health` returns 200. The routes `/api/me/starting-check`, `/api/world/wallet` and `/api/world/study-circle/owned` answer 401 when signed out, so they exist live. Integrator and production gate approver is Freebuff (standing approval from the owner).
 
 1. Merge the pull request to `main` only after `CI gate` is green on the exact head commit.
 2. Wait for Cloud CI on the merged `main` commit to pass. Pushes to `main` run the full risky job.
@@ -213,7 +215,7 @@ Open risks and owner decisions (as of 2 January 2027):
 1. **Real children are blocked.** The repo is public and answer content sits in its git history. The owner must decide again before any real child joins (architecture section 10.6).
 2. **Only production exists.** No staging environment, Workers Free plan. Upgrade triggers are in architecture section 11.
 3. **New modules are not live.** `api/` modules and their migrations are on `main` unrun. The API Worker skeleton fails closed in production. Moving the live routes to the API Worker is still open work.
-4. **Restore guard is on `main`; live proof is pending.** TASK-041 merged the backup guard into both deploy workflows and TASK-049 merged the rollback runbook. A recorded live restore drill (TASK-067) and a named rollback operator still need owner approval.
+4. **Restore guard is on `main`; live proof is still pending.** TASK-041 merged the backup guard into both deploy workflows and TASK-049 merged the rollback runbook. TASK-067 (recorded restore drill) is merged now, but the drill still needs a live run and owner approval, and a named rollback operator is still needed.
 5. **Legacy pilot retirement.** `cloudflare/`, `src/` and `server/` still exist and the old pilot Worker is still deployed. TASK-043 retires them after routes move.
 6. **Schema overlap.** Two `guardian_links` definitions exist (`api/identity`, `api/guardian`). The merged TASK-022 adapters use the `api/guardian` table. The identity definition is still on `main`.
 7. **Content release.** Most topics still have no reviewed and released check bank. Human review is needed.
@@ -258,6 +260,14 @@ Signed-in account and practice routes:
 | `GET`, `POST` `/api/enrollment` | Read the signed-in user's access state, or request access. |
 | `GET /api/practice/next?curriculumId=<id>` | Starts a practice question for the saved level and pathway. |
 | `POST /api/practice/answer` | Checks an answer and saves it in `practice_attempts`. Repeated `attemptId` returns the saved outcome. |
+
+Starting check and student world routes (live as of 2 January 2027; all need a Firebase ID token and return 401 when signed out):
+
+| Method and path | What it does |
+|---|---|
+| `GET /api/me/starting-check` | Result of the new-student starting check (TASK-057). |
+| `GET /api/world/wallet` | Points wallet balance and recent ledger entries (TASK-115). |
+| `GET /api/world/study-circle/owned` | Study circles owned by the signed-in teacher (TASK-118/121). |
 
 Admin routes need an enabled `admin` role; other roles get `403`.
 
