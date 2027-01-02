@@ -38,4 +38,4 @@ Every new module under `api/<name>/` follows the same shape. Copy it from a fini
 - You do not need to wait for `CI gate`. Open the pull request and post `PR ready` on the Jira issue. Stop and wait for the next `@openhands` trigger. The integrator checks CI, fixes or merges, deploys and triggers the next task.
 
 ## Do not touch
-`medhora/`, `cloudflare/`, `src/`, `server/` and other modules' folders, unless your task says to. Never edit the shared board and handover docs listed above.
+`medhora/` and other modules' folders, unless your task says to. The legacy `cloudflare/`, `src/` and `server/` folders were retired in TASK-043. Never edit the shared board and handover docs listed above.
