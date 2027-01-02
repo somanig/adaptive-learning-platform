@@ -114,7 +114,7 @@ Every change writes a `donation_events` row with the actor, role, from-status, t
 | `POST /api/donations` | Adult | Body `{ causeId, amountCents, idempotencyKey }`. Creates the record and returns it with the payment details. 409 `PAYMENTS_DISABLED` while payments are off. |
 | `POST /api/donations/:id/submitted` | The donor | Body `{ transferReference? }`, at most 60 characters. Moves the record to `submitted`. |
 | `POST /api/donations/:id/cancel` | The donor | Cancels a record that is still `awaiting_transfer`. |
-| `GET /api/admin/donations?status=&limit=` | Administrator | All records with totals. |
+| `GET /api/admin/donations?status=&limit=` | Administrator | All records with totals, plus `payment: { paymentsEnabled, paynowConfigured, paynowNumber, paynowName }` so the administrator can see whether the function is switched on and which number donors will see. |
 | `GET /api/admin/donations/:id` | Administrator | One record with its event history. |
 | `POST /api/admin/donations/:id/verify` | Administrator | Marks the transfer received. |
 | `POST /api/admin/donations/:id/reject` | Administrator | Marks it not matched. A note is required. |
@@ -163,6 +163,9 @@ Nothing below has been done, and none of it should be done without the owner's d
    ```
    `DONATIONS_LIVE=1` and a valid number are both required. Without either, `paymentsEnabled` is false,
    `POST /api/donations` returns 409 `PAYMENTS_DISABLED`, and the page says support is not open.
+   `/admin/donations` shows a payment status panel with the live switch, the configured PayNow number
+   and, while donations are off, the exact settings needed to open them, so the owner can check the
+   configuration without reading the Worker code. A child account never receives any of this.
 3. **Migration.** `medhora/migrations/0019_donations.sql` has not been run on Turso. Apply it with the
    TASK-041 backup guard as part of a release, per the repository rules.
 4. **Daily process.** Someone checks the Medhora account and uses `/admin/donations` to mark each
@@ -184,9 +187,9 @@ Nothing below has been done, and none of it should be done without the owner's d
 
 | File | What it covers |
 |---|---|
-| `medhora/tests/donations.test.ts` | 18 Worker tests against a real in-memory SQLite database built from the migrations: 401 without a token, causes for an adult, child refused and no row written, teacher/reviewer/disabled refused, creation with a reference and payment details, duplicate idempotency key returns one row and one `created` event, amount bounds, unknown cause, fractional cents, weak key, cross-donor privacy (404 on read, cancel and submit), cancel once then 409, submit then cancel refused, long reference trimmed, payments switched off (409 `PAYMENTS_DISABLED`), five-open-donation cap (429), administrator-only list, verify and totals, duplicate verify 409, event history with the admin role, reject needs a note, refund only after receipt. |
+| `medhora/tests/donations.test.ts` | 20 Worker tests against a real in-memory SQLite database built from the migrations: 401 without a token, causes for an adult, child refused and no row written, teacher/reviewer/disabled refused, creation with a reference and payment details, duplicate idempotency key returns one row and one `created` event, amount bounds, unknown cause, fractional cents, weak key, cross-donor privacy (404 on read, cancel and submit), cancel once then 409, submit then cancel refused, long reference trimmed, payments switched off (409 `PAYMENTS_DISABLED`), five-open-donation cap (429), administrator-only list, verify and totals, duplicate verify 409, event history with the admin role, reject needs a note, refund only after receipt, the administrator payment status with donations on and off, and no payment details for a child account. |
 | `medhora/tests/donations-ui.test.tsx` | 11 screen tests driving the real page and client against a stateful fake server: full choose → amount → review → confirm → transfer note path, recipient/amount/currency/status on review, "not paid yet" wording, back and cancel before confirming, amount below the minimum, double confirm makes one donation, cancel from the record, the waiting card closing when the donor cancels, totals from received donations only, child view with no controls, payments-off state, load error with retry, signed-out sign-in prompt. |
-| `medhora/tests/admin-donations-ui.test.tsx` | 6 administrator tests: confirm marks received and sends the note, reject needs a note before Confirm enables, refund only for a received donation, status filter, non-administrator is blocked, signed-out prompt. |
+| `medhora/tests/admin-donations-ui.test.tsx` | 8 administrator tests: the payment status panel showing the live switch and payee number, the switched-off panel naming the settings to change, confirm marks received and sends the note, reject needs a note before Confirm enables, refund only for a received donation, status filter, non-administrator is blocked, signed-out prompt. |
 | `medhora/tests/support-modal.test.tsx` | 3 tests for the shell entry point: the modal is honest, links to `/donate`, has no "disabled pending verification" text, closes, and opens from the account menu. |
 
 Commands run in `medhora/`: `npm run lint` (0 errors, the 2 existing `TopicVideo.tsx` warnings),

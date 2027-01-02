@@ -197,11 +197,30 @@ export function isDonationAdminPath(pathname: string): boolean {
   return pathname === '/api/admin/donations' || ADMIN_ONE.test(pathname) || ADMIN_ACTION.test(pathname);
 }
 
+// What an administrator needs to see to know whether the donation function is
+// switched on: the live flag, and whether a PayNow number is configured. The
+// number itself is the organisation's payee number, so it is shown to an
+// administrator and to a grown-up donor only, and never to a child account.
+function paymentStatus(config: DonationConfig): {
+  paymentsEnabled: boolean;
+  paynowConfigured: boolean;
+  paynowNumber: string | null;
+  paynowName: string | null;
+} {
+  return {
+    paymentsEnabled: config.paymentsEnabled,
+    paynowConfigured: config.paynowNumber !== null,
+    paynowNumber: config.paynowNumber,
+    paynowName: config.paynowName,
+  };
+}
+
 export async function handleDonationAdminRoute(
   db: DonationDb,
   adminUid: string,
   url: URL,
   request: Request,
+  config: DonationConfig,
 ): Promise<Response | null> {
   if (!isDonationAdminPath(url.pathname)) return null;
 
@@ -223,7 +242,7 @@ export async function handleDonationAdminRoute(
       listAdminDonations(db, status ? { status, limit } : { limit }),
       readAdminDonationTotals(db),
     ]);
-    return jsonResponse({ donations, totals, currency: totals.currency });
+    return jsonResponse({ donations, totals, currency: totals.currency, payment: paymentStatus(config) });
   }
 
   const one = url.pathname.match(ADMIN_ONE);

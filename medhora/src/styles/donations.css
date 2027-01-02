@@ -577,3 +577,30 @@
   font-size: 12px;
   line-height: 1.6;
 }
+
+/* Administrator view of the live switch and the payee number. */
+.donation-config {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin: 0 auto 22px;
+  padding: 20px 22px;
+  max-width: 1240px;
+  border: 1px solid #e7ddf6;
+  border-radius: 18px;
+  background: #fbf8ff;
+}
+.donation-config.is-live { border-color: #c9ead9; background: #f3fbf6; }
+.donation-config h2 { margin: 2px 0 6px; font-size: 17px; }
+.donation-config p { margin: 0; color: #4b4560; font-size: 13px; line-height: 1.6; }
+.donation-config .donation-fineprint { margin-top: 10px; color: #6b6478; }
+.donation-config code { padding: 1px 5px; border-radius: 6px; background: #efe9fb; font-size: 12px; }
+.donation-config-list { display: flex; flex-wrap: wrap; gap: 22px; margin: 0; }
+.donation-config-list dt { color: #6b6478; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.donation-config-list dd { margin: 4px 0 0; color: #2f2a3d; font-size: 14px; font-weight: 800; }
+@media (max-width: 720px) {
+  .donation-config { padding: 16px; }
+  .donation-config-list { gap: 14px; }
+}

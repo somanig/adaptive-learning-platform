@@ -721,7 +721,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
             return jsonResponse(await getStudentSummary(db, uid));
           }
           if (!(await requireAdmin(db, uid))) return jsonResponse({ error: 'Administrator access required.' }, 403);
-          const donationAdmin = await handleDonationAdminRoute(db, uid, url, request);
+          const donationAdmin = await handleDonationAdminRoute(db, uid, url, request, readDonationConfig(env));
           if (donationAdmin) return donationAdmin;
           if (url.pathname === '/api/admin/summary' && request.method === 'GET') {
             return jsonResponse(await getAdminSummary(db));

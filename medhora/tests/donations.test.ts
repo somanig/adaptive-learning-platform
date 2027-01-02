@@ -348,6 +348,38 @@ describe('MEDHORA donation worker routes', () => {
     expect(response.status).toBe(403);
   });
 
+  it('tells an administrator whether donations are live and the number is set', async () => {
+    const live = await worker.fetch(request('/api/admin/donations', 'admin-token'), makeEnv());
+    const liveBody = await readJson<{ payment: Record<string, unknown> }>(live);
+    expect(liveBody.payment).toEqual({
+      paymentsEnabled: true,
+      paynowConfigured: true,
+      paynowNumber: '+65 0000 0000',
+      paynowName: 'MEDHORA',
+    });
+
+    const off = await worker.fetch(
+      request('/api/admin/donations', 'admin-token'),
+      makeEnv({ DONATIONS_LIVE: undefined, DONATION_PAYNOW_NUMBER: undefined, DONATION_PAYNOW_NAME: undefined }),
+    );
+    const offBody = await readJson<{ payment: Record<string, unknown> }>(off);
+    expect(offBody.payment).toEqual({
+      paymentsEnabled: false,
+      paynowConfigured: false,
+      paynowNumber: null,
+      paynowName: null,
+    });
+  });
+
+  it('never shows the payment status to a child account', async () => {
+    const response = await worker.fetch(request('/api/admin/donations', 'student-token'), makeEnv());
+    expect(response.status).toBe(403);
+    const causes = await worker.fetch(request('/api/donations/causes', 'student-token'), makeEnv());
+    const body = await readJson<{ canDonate: boolean; paymentsEnabled: boolean }>(causes);
+    expect(body.canDonate).toBe(false);
+    expect(JSON.stringify(body)).not.toContain('+65 0000 0000');
+  });
+
   it('lets an administrator confirm a transfer and keeps the totals right', async () => {
     const created = await createDonation('guardian-token', {
       causeId: 'more-practice-questions', amountCents: 1000, idempotencyKey: 'key-admin-0001',

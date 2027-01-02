@@ -40,6 +40,17 @@ const server = {
   listStatus: 200,
   listError: '',
   actions: [] as { id: string; decision: string; note: string | null }[],
+  payment: {
+    paymentsEnabled: true,
+    paynowConfigured: true,
+    paynowNumber: '+65 8000 0000',
+    paynowName: 'MEDHORA',
+  } as {
+    paymentsEnabled: boolean;
+    paynowConfigured: boolean;
+    paynowNumber: string | null;
+    paynowName: string | null;
+  },
 };
 
 function json(data: unknown, status = 200): Response {
@@ -89,7 +100,7 @@ function installFetch() {
       if (server.listStatus !== 200) return json({ error: server.listError || 'Failed.' }, server.listStatus);
       const status = new URL(`https://medhora.test${url}`).searchParams.get('status');
       const rows = status ? server.rows.filter((item) => item.status === status) : server.rows;
-      return json({ donations: rows, totals: totals(), currency: 'SGD' });
+      return json({ donations: rows, totals: totals(), currency: 'SGD', payment: server.payment });
     }
     const action = url.match(/^\/api\/admin\/donations\/([^/]+)\/(verify|reject|refund)$/);
     if (action && method === 'POST') {
@@ -118,6 +129,12 @@ beforeEach(() => {
   server.listStatus = 200;
   server.listError = '';
   server.actions = [];
+  server.payment = {
+    paymentsEnabled: true,
+    paynowConfigured: true,
+    paynowNumber: '+65 8000 0000',
+    paynowName: 'MEDHORA',
+  };
   installFetch();
   signIn(adminUser);
 });
@@ -127,6 +144,31 @@ afterEach(() => {
 });
 
 describe('Admin donations page', () => {
+  it('shows the live switch and the payee number the donors will see', async () => {
+    render(<AdminDonationsPage />);
+
+    const status = await screen.findByRole('region', { name: 'Donation payment status' });
+    expect(within(status).getByText('Donations are open for transfers')).toBeTruthy();
+    expect(within(status).getByText('+65 8000 0000 (MEDHORA)')).toBeTruthy();
+    expect(within(status).queryByText(/Donations are switched off/i)).toBeNull();
+  });
+
+  it('says donations are switched off and how to open them', async () => {
+    server.payment = {
+      paymentsEnabled: false,
+      paynowConfigured: false,
+      paynowNumber: null,
+      paynowName: null,
+    };
+    render(<AdminDonationsPage />);
+
+    const status = await screen.findByRole('region', { name: 'Donation payment status' });
+    expect(within(status).getByText('Donations are switched off for donors')).toBeTruthy();
+    expect(within(status).getByText('Not set')).toBeTruthy();
+    expect(within(status).getByText(/DONATION_PAYNOW_NUMBER/)).toBeTruthy();
+    expect(within(status).getByText(/0019_donations\.sql/)).toBeTruthy();
+  });
+
   it('marks a transfer as received only after the administrator confirms', async () => {
     render(<AdminDonationsPage />);
 

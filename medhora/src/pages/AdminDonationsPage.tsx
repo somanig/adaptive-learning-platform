@@ -38,7 +38,19 @@ type AdminTotals = {
   refundedCount: number;
 };
 
-type Reply = { donations: AdminDonation[]; totals: AdminTotals; currency: string };
+type PaymentStatus = {
+  paymentsEnabled: boolean;
+  paynowConfigured: boolean;
+  paynowNumber: string | null;
+  paynowName: string | null;
+};
+
+type Reply = {
+  donations: AdminDonation[];
+  totals: AdminTotals;
+  currency: string;
+  payment?: PaymentStatus;
+};
 
 const FILTERS: { value: '' | DonationStatus; label: string }[] = [
   { value: '', label: 'All' },
@@ -57,6 +69,7 @@ export default function AdminDonationsPage() {
   const [authReady, setAuthReady] = useState(false);
   const [donations, setDonations] = useState<AdminDonation[]>([]);
   const [totals, setTotals] = useState<AdminTotals | null>(null);
+  const [payment, setPayment] = useState<PaymentStatus | null>(null);
   const [filter, setFilter] = useState<'' | DonationStatus>('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -87,6 +100,7 @@ export default function AdminDonationsPage() {
       const reply = await medhoraRequest<Reply>(signedIn, `/api/admin/donations${query}`);
       setDonations(Array.isArray(reply.donations) ? reply.donations : []);
       setTotals(reply.totals ?? null);
+      setPayment(reply.payment ?? null);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'The donation list could not load.');
     } finally {
@@ -186,6 +200,49 @@ export default function AdminDonationsPage() {
           <article><span>Waiting</span><strong>{formatMoney(totals.openCents)}</strong><small>{totals.openCount} open</small></article>
           <article><span>Not matched</span><strong>{totals.failedCount}</strong><small>transfers to review</small></article>
           <article><span>Refunded</span><strong>{formatMoney(totals.refundedCents)}</strong><small>{totals.refundedCount} refunds</small></article>
+        </section>
+      )}
+
+      {payment && (
+        <section
+          className={payment.paymentsEnabled ? 'donation-config is-live' : 'donation-config'}
+          aria-label="Donation payment status"
+        >
+          <div>
+            <p className="eyebrow">PAYMENT STATUS</p>
+            <h2>
+              {payment.paymentsEnabled
+                ? 'Donations are open for transfers'
+                : 'Donations are switched off for donors'}
+            </h2>
+            <p>
+              {payment.paymentsEnabled
+                ? 'A grown-up account can create a donation and send a PayNow transfer. Each transfer still needs checking here before it counts as received.'
+                : 'Grown-up accounts can read what each option pays for, but no donation can be created and no money can be sent.'}
+            </p>
+          </div>
+          <dl className="donation-config-list">
+            <div>
+              <dt>PayNow number</dt>
+              <dd>
+                {payment.paynowConfigured && payment.paynowNumber
+                  ? `${payment.paynowNumber}${payment.paynowName ? ` (${payment.paynowName})` : ''}`
+                  : 'Not set'}
+              </dd>
+            </div>
+            <div>
+              <dt>Live switch</dt>
+              <dd>{payment.paymentsEnabled ? 'DONATIONS_LIVE=1' : 'Off'}</dd>
+            </div>
+          </dl>
+          {!payment.paymentsEnabled && (
+            <p className="donation-fineprint">
+              To open donations, set the Worker secrets <code>DONATION_PAYNOW_NUMBER</code> and{' '}
+              <code>DONATION_PAYNOW_NAME</code>, set the variable <code>DONATIONS_LIVE</code> to{' '}
+              <code>1</code>, and run migration <code>0019_donations.sql</code>. The steps are in{' '}
+              <code>docs/DONATIONS.md</code>.
+            </p>
+          )}
         </section>
       )}
 
