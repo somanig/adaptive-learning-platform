@@ -19,5 +19,4 @@ jobs:
           git apply --binary /tmp/p.patch
           git add -A
           git -c user.name=Freebuff -c user.email=freebuff@users.noreply.github.com commit -m "Integrate TASK-069, TASK-086, TASK-056, TASK-079 and donations branch onto main"
-          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git push origin integ-batch-b
