@@ -76,18 +76,14 @@ Every route in `buildRoutes()` has one unique route id and names one rule.
 |---|---|---|
 | `server/middleware/apiRateLimit.ts` | key prefixes `general`, `sensitive` | Per-process Express limiter. Not a Cloudflare binding. |
 | `medhora/worker/hintSource.ts` | no bucket id; Turso key `medhora-hint:<uid hash>` | Daily tutor hint limit of 20 calls (`MAX_HINTS_PER_DAY`) counted in table `tutor_hint_calls`. A database counter, not a Cloudflare binding, so it cannot clash with a namespace id. |
-| `cloudflare/worker.ts` | binding names `API_IP_LIMITER`, `USER_API_LIMITER`, `USER_WRITE_LIMITER` | Uses the bindings from `wrangler.jsonc`. |
+| (retired) `cloudflare/worker.ts` | `API_IP_LIMITER`, `USER_API_LIMITER`, `USER_WRITE_LIMITER` | Retired with TASK-043; no longer tracked. |
 
 ## 3. Cloudflare config rate-limit ids
 
-Only `wrangler.jsonc` (Worker `adaptive-p6-pilot`) declares `ratelimits`
-bindings. The other tracked Wrangler configs declare none.
+No tracked Wrangler config now declares `ratelimits` bindings; the pilot Worker that declared them was retired in TASK-043.
 
 | Config | Worker | Binding name | `namespace_id` | Limit |
 |---|---|---|---|---|
-| `wrangler.jsonc` | `adaptive-p6-pilot` | `API_IP_LIMITER` | `9026123001` | 240 / 60 s |
-| `wrangler.jsonc` | `adaptive-p6-pilot` | `USER_API_LIMITER` | `9026123002` | 120 / 60 s |
-| `wrangler.jsonc` | `adaptive-p6-pilot` | `USER_WRITE_LIMITER` | `9026123003` | 30 / 60 s |
 | `api/worker/wrangler.jsonc` | `medhora-api` | none | none | none |
 | `medhora/wrangler.toml` | `medhora-worker` | none | none | none |
 | `medhora/wrangler.deploy.toml` | `medhora` | none | none | none |
@@ -135,7 +131,7 @@ Cloudflare dashboard, so use the API.
 
 `api/worker/tests/rateLimitIds.test.ts` runs with `npm run test:worker` and
 `npm run test:unit`. It collects route ids, bucket ids, rule ids and the
-Cloudflare bindings from `wrangler.jsonc`, `api/worker/wrangler.jsonc`,
+Cloudflare bindings from `api/worker/wrangler.jsonc`,
 `medhora/wrangler.toml` and `medhora/wrangler.deploy.toml`. It fails on a
 missing or duplicate id, on a route with no rule, and on a `namespace_id` that
 is shared by two Worker configs or by two bindings in the same Worker.
