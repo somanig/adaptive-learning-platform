@@ -19,7 +19,7 @@ const LEARNING_STATES: readonly LearningState[] = [
   'retention_check_due',
 ];
 
-function learningState(value: unknown): LearningState | null {
+export function learningState(value: unknown): LearningState | null {
   return typeof value === 'string' && (LEARNING_STATES as readonly string[]).includes(value)
     ? (value as LearningState)
     : null;

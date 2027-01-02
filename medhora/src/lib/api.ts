@@ -76,6 +76,30 @@ export type AdminOverview = {
   curriculumObjectives: number;
 };
 
+export type StudyPlanStep = {
+  order: number;
+  curriculumId: string;
+  subject: string;
+  topic: string;
+  code: string;
+  title: string;
+  ruleId: string;
+  reason: string;
+  minutes: number;
+};
+
+export type StudyPlan = {
+  id: string;
+  focus: { kind: 'subject' | 'topic'; id: string };
+  createdAt: string;
+  steps: StudyPlanStep[];
+};
+
+export type StudyPlanOffer = {
+  focuses: { kind: 'subject' | 'topic'; id: string; label: string; objectives: number }[];
+  plan: StudyPlan | null;
+};
+
 export type AdminStudent = {
   uid: string;
   displayName: string;
