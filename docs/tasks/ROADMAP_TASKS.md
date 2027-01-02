@@ -353,6 +353,7 @@ Needs: TASK-062.
 Build: send feedback, my feedback, and the admin inbox with a reply.
 Done when: an admin replies and the sender sees the reply.
 Needs: TASK-032, 033.
+Status: in review on `agent/openhands/task-079-feedback` (API side). Built in `api/admin/`: `feedback.ts` sends, lists a sender's own entries, lists the inbox and replies, `MemoryFeedbackStore` is the test adapter, `migrations/0001_feedback.sql` is add-only and unrun. A reply is saved with its audit line in one call, and the sender reads the reply from their own list. The screens wait for TASK-032 and TASK-033, both still in review.
 
 ### TASK-080 - Account and role admin screen (roadmap 33)
 Build: admins approve, disable, set roles and manage accounts, with audit rows.

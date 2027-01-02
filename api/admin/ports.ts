@@ -131,6 +131,43 @@ export interface AdminStore extends AuditReader {
   appendAudit(line: AuditLine): Promise<void>;
 }
 
+// Feedback is written by a signed-in member and read by an enabled admin.
+// The store writes the entry and its audit line together, so a reply cannot
+// land without a record of who sent it.
+export type FeedbackKind = 'bug' | 'idea' | 'other';
+
+export const FEEDBACK_KINDS: readonly FeedbackKind[] = ['bug', 'idea', 'other'];
+
+export type FeedbackStatus = 'new' | 'replied';
+
+export interface FeedbackReply {
+  body: string;
+  byUserId: string;
+  at: string;
+}
+
+export interface FeedbackEntry {
+  feedbackId: string;
+  senderUserId: string;
+  senderRole: string;
+  kind: FeedbackKind;
+  message: string;
+  status: FeedbackStatus;
+  createdAt: string;
+  reply: FeedbackReply | null;
+}
+
+export interface FeedbackFilter {
+  status?: FeedbackStatus;
+}
+
+export interface FeedbackStore extends Pick<AdminStore, 'getUser'> {
+  saveFeedback(entry: FeedbackEntry, audit: AuditLine | null): Promise<void>;
+  getFeedback(feedbackId: string): Promise<FeedbackEntry | null>;
+  listFeedbackBySender(senderUserId: string): Promise<FeedbackEntry[]>;
+  listFeedback(filter?: FeedbackFilter): Promise<FeedbackEntry[]>;
+}
+
 // Learner activity lives in another module. The dashboard reads only these
 // aggregate counts through this port and never reads attempt tables directly.
 export interface LearnerActivityCounts {

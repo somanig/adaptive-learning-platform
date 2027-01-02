@@ -1,6 +1,7 @@
 export * from './auditView';
 export * from './clock';
 export * from './dashboard';
+export * from './feedback';
 export * from './memory';
 export * from './ports';
 export * from './releaseGate';

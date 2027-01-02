@@ -1,3 +1,10 @@
+## 2027-01-02 04:55 SGT - OpenHands - TASK-079 feedback, API side
+
+- What: a signed-in member sends feedback, reads only their own, and an enabled admin answers it from the inbox. The sender comes from the signed-in actor, never the request body, and one reply per entry is kept so a sender never loses what they read. The reply is saved with its audit line in one call, and the audit line holds no message or reply words.
+- Files: `api/admin/feedback.ts`, `api/admin/ports.ts`, `api/admin/roles.ts`, `api/admin/memory.ts`, `api/admin/index.ts`, `api/admin/migrations/0001_feedback.sql`, `api/admin/tests/feedback.test.ts`, `api/admin/README.md`.
+- Checks: feedback suite 12 tests pass, `npm run test:admin` pass, `npm run test:unit` pass, typecheck, lint, build, drafts, docs links clean.
+- Open: the screens wait for TASK-032 and TASK-033. No route is added to `api/worker` in this task.
+
 ## 2027-01-01 - OpenHands - TASK-055 bar models and pictures inside questions
 
 - What: a generated question can now carry an optional `diagram` field that is drawn from the numbers the question already uses, so the student sees a bar model or a simple picture inside the question, with no image files. Six generator templates attach one: addition (part-whole bar), subtraction (one part known), multiplication (equal groups), division (whole shared into groups), fraction addition (two bars of equal parts) and ratio (comparison bars). The Worker reads the stored diagram back as untrusted data and drops anything outside the drawing limits before it reaches the browser, and the student app draws the result as SVG with a screen-reader description.
