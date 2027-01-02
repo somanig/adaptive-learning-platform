@@ -32,6 +32,7 @@ import { handleStartingCheckRoute } from './startingCheckRoute';
 import { readDonationConfig, handleDonationAdminRoute, handleDonationRoute, isDonationPath } from './donationRoutes';
 import { handlePracticeAnswer } from './practiceAnswer';
 import { handleReviewDoubtRoute, handleStudentDoubtRequest } from './doubts';
+import { buildLeaderboard, setGuardianShare, setNickname } from './leaderboard';
 import { buildStudyPlan, PLAN_LENGTHS, planOffer, savePlan, type FocusKind } from './studyPlan';
 import { readStartingMethod } from './startingCheck';
 import { readWorkedExample, validTopic } from './workedExamples';
@@ -1126,6 +1127,34 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         }
       }
 
+      const isLeaderboard = url.pathname === '/api/leaderboard' || url.pathname === '/api/leaderboard/nickname';
+      if (isLeaderboard) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          const profile = await db.execute({ sql: 'SELECT persona FROM medhora_profiles WHERE uid = ?', args: [uid] });
+          const row = profile.rows[0];
+          if (!row || String(row.persona) !== 'student') {
+            return jsonResponse({ error: 'A student profile is required for the class leaderboard.' }, 403);
+          }
+          if (url.pathname === '/api/leaderboard') {
+            if (request.method !== 'GET') return jsonResponse({ error: 'Method not allowed.' }, 405);
+            return jsonResponse(await buildLeaderboard(db, uid));
+          }
+          if (request.method !== 'POST') return jsonResponse({ error: 'Method not allowed.' }, 405);
+          let body: Record<string, unknown>;
+          try { body = await request.json() as Record<string, unknown>; } catch { return jsonResponse({ error: 'Invalid JSON body.' }, 400); }
+          const saved = await setNickname(db, uid, body.nickname);
+          if ('error' in saved) return jsonResponse({ error: saved.error }, 400);
+          return jsonResponse({ ...await buildLeaderboard(db, uid), nickname: saved.nickname });
+        } finally {
+          db.close();
+        }
+      }
+
       const isDonation = isDonationPath(url.pathname);
       if (isDonation) {
         if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
@@ -1148,6 +1177,15 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         const db = getDb(env);
         if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
         try {
+          if (url.pathname === '/api/guardian/leaderboard') {
+            if (request.method !== 'POST') return jsonResponse({ error: 'Method not allowed.' }, 405);
+            let body: Record<string, unknown>;
+            try { body = await request.json() as Record<string, unknown>; } catch { return jsonResponse({ error: 'Invalid JSON body.' }, 400); }
+            const learnerId = typeof body.learnerId === 'string' ? body.learnerId.trim() : '';
+            if (!learnerId) return jsonResponse({ error: 'A learner is required.' }, 400);
+            const outcome = await setGuardianShare(db, uid, learnerId, body.share === true);
+            return 'error' in outcome ? jsonResponse({ error: outcome.error }, 403) : jsonResponse({ ok: true });
+          }
           const res = await handleGuardianRoute(db, uid, url, request);
           if (res) return res;
         } finally {

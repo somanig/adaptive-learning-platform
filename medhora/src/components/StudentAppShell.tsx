@@ -12,6 +12,7 @@ import ChillCorner from './ChillCorner';
 import StoryLibrary from './StoryLibrary';
 import PetShop from './PetShop';
 import StudyCircle from './StudyCircle';
+import LeaderboardPanel from './LeaderboardPanel';
 import StudentClassPage from './StudentClassPage';
 import './StudentAppShell.css';
 import '../styles/world.css';
@@ -55,7 +56,7 @@ type Props = {
 
 const navigation = [
   ['Home', '⌂'], ['My class', '▣'], ['Levels & topics', '▦'], ['Practice', '✎'], ['Videos', '▶'],
-  ['Chill corner', '☼'], ['Stories', '▤'], ['Pet shop', '♡'], ['Study circle', '◎'],
+  ['Chill corner', '☼'], ['Stories', '▤'], ['Pet shop', '♡'], ['Study circle', '◎'], ['Leaderboard', '★'],
 ] as const;
 
 function initials(name: string) {
@@ -329,7 +330,7 @@ export default function StudentAppShell(props: Props) {
             </section>
 
             <div className="mh-doorways">
-              {(['Chill corner','Stories','Pet shop','Study circle'] as const).map((name, index) => <button key={name} className="mh-doorway" onClick={() => navigate(name)}><span>{['☼','▤','♡','◎'][index]}</span><div><strong>{name}</strong><small>{['Relax and reset','Read learning stories','Care for your companion','Focus with your class'][index]}</small></div><b>→</b></button>)}
+              {(['Chill corner','Stories','Pet shop','Study circle','Leaderboard'] as const).map((name, index) => <button key={name} className="mh-doorway" onClick={() => navigate(name)}><span>{['☼','▤','♡','◎','★'][index]}</span><div><strong>{name}</strong><small>{['Relax and reset','Read learning stories','Care for your companion','Focus with your class','See your class streaks'][index]}</small></div><b>→</b></button>)}
             </div>
           </>}
 
@@ -360,6 +361,7 @@ export default function StudentAppShell(props: Props) {
           {view === 'Stories' && <StoryLibrary {...worldProps} />}
           {view === 'Pet shop' && <PetShop {...worldProps} />}
           {view === 'Study circle' && <StudyCircle {...worldProps} />}
+          {view === 'Leaderboard' && <LeaderboardPanel {...worldProps} />}
         </main>
       </div>
 
