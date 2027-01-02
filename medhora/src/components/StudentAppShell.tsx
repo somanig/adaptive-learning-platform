@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { User } from 'firebase/auth';
 import type { DailyTask, StudentProgress, StudentSummary } from '../lib/api';
+import { useDialogFocus, useEscapeToClose } from '../lib/dialogFocus';
 import { fetchWallet, type WalletPayload, type WalletSummary } from '../lib/worldApi';
 import DailyTaskCard from './DailyTaskCard';
 import MasteryProgress from './MasteryProgress';
@@ -96,6 +97,18 @@ export default function StudentAppShell(props: Props) {
   const [toast, setToast] = useState('');
   const [streakOpen, setStreakOpen] = useState(false);
   const [strand, setStrand] = useState('All strands');
+  const [areaAnnouncement, setAreaAnnouncement] = useState('');
+  const mainRef = useRef<HTMLElement | null>(null);
+  const lastView = useRef(view);
+  const tutorDialog = useDialogFocus(tutorOpen, () => setTutorOpen(false));
+  const donateDialog = useDialogFocus(donateOpen, () => setDonateOpen(false));
+
+  useEscapeToClose(pointsOpen || streakOpen || updatesOpen || menuOpen, () => {
+    setPointsOpen(false);
+    setStreakOpen(false);
+    setUpdatesOpen(false);
+    setMenuOpen(false);
+  });
 
   const groupedTopics = useMemo(() => {
     const groups = new Map<string, CurriculumRow[]>();
@@ -135,6 +148,13 @@ export default function StudentAppShell(props: Props) {
     return () => window.clearTimeout(timer);
   }, [toast]);
 
+  useEffect(() => {
+    if (lastView.current === view) return;
+    lastView.current = view;
+    setAreaAnnouncement(`${view} opened`);
+    mainRef.current?.focus();
+  }, [view]);
+
   const onWalletChange = useCallback((next: WalletSummary) => {
     setWallet((current) => (current ? { ...current, ...next } : { ...next, history: [] }));
     setWalletLoading(false);
@@ -151,6 +171,8 @@ export default function StudentAppShell(props: Props) {
 
   return (
     <div className="mh-app">
+      <a className="mh-skip-link" href="#mh-main">Skip to main content</a>
+      <p className="mh-sr-only" aria-live="polite">{areaAnnouncement}</p>
       {drawerOpen && <button className="mh-backdrop" aria-label="Close navigation" onClick={closeDrawer} />}
       <aside className={`mh-sidebar ${drawerOpen ? 'is-open' : ''}`} aria-label="Main navigation">
         <div className="mh-brand">
@@ -158,9 +180,14 @@ export default function StudentAppShell(props: Props) {
           <span>Medhora</span>
           <button className="mh-close-drawer" aria-label="Close navigation" onClick={closeDrawer}>×</button>
         </div>
-        <nav className="mh-nav">
+        <nav className="mh-nav" aria-label="Learning areas">
           {navigation.map(([name, icon]) => (
-            <button key={name} className={view === name ? 'active' : ''} onClick={() => navigate(name)}>
+            <button
+              key={name}
+              className={view === name ? 'active' : ''}
+              aria-current={view === name ? 'page' : undefined}
+              onClick={() => navigate(name)}
+            >
               <span aria-hidden="true">{icon}</span>{name}
             </button>
           ))}
@@ -228,7 +255,7 @@ export default function StudentAppShell(props: Props) {
               {updatesOpen && <div className="mh-popover"><strong>Updates</strong><p>You are all caught up. New updates will appear here.</p></div>}
             </div>
             <div className="mh-popover-wrap">
-              <button className="mh-avatar" aria-label="Account menu" onClick={() => setMenuOpen(!menuOpen)}>{initials(profile.fullName)}</button>
+              <button className="mh-avatar" aria-label="Account menu" aria-expanded={menuOpen} aria-haspopup="menu" onClick={() => setMenuOpen(!menuOpen)}>{initials(profile.fullName)}</button>
               {menuOpen && <div className="mh-popover mh-account-menu">
                 <strong>{profile.fullName}</strong><small>{user.email}</small>
                 <button onClick={() => { onEditProfile(); setMenuOpen(false); }}>Change level & topic</button>
@@ -240,7 +267,7 @@ export default function StudentAppShell(props: Props) {
           </div>
         </header>
 
-        <main className="mh-content">
+        <main className="mh-content" id="mh-main" ref={mainRef} tabIndex={-1}>
           {view === 'Home' && <>
             <div className="mh-welcome-row">
               <div><p className="mh-eyebrow">YOUR LEARNING SPACE</p><h1>Ready for a little progress?</h1><p className="mh-muted">Small steps add up. Pick up where you left off.</p></div>
@@ -336,13 +363,13 @@ export default function StudentAppShell(props: Props) {
 
 
       {tutorOpen && <div className="mh-drawer-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setTutorOpen(false); }}>
-        <aside className="mh-tutor-drawer" role="dialog" aria-modal="true" aria-labelledby="mh-tutor-title"><div className="mh-modal-heading"><div><p className="mh-eyebrow">{levelLabel} · {pathwayLabel}</p><h2 id="mh-tutor-title">AI Tutor</h2></div><button aria-label="Close tutor" onClick={() => setTutorOpen(false)}>×</button></div><div className="mh-tutor-empty"><span>✧</span><strong>Your tutor is getting ready</strong><p>The AI Tutor is not connected yet. It will be able to give topic-matched hints and examples when it is available.</p></div><div className="mh-tutor-input"><input disabled aria-label="Tutor message" placeholder="Tutor chat coming soon" /><button disabled>Send</button></div></aside>
+        <aside className="mh-tutor-drawer" role="dialog" aria-modal="true" aria-labelledby="mh-tutor-title" ref={tutorDialog} tabIndex={-1}><div className="mh-modal-heading"><div><p className="mh-eyebrow">{levelLabel} · {pathwayLabel}</p><h2 id="mh-tutor-title">AI Tutor</h2></div><button aria-label="Close tutor" onClick={() => setTutorOpen(false)}>×</button></div><div className="mh-tutor-empty"><span>✧</span><strong>Your tutor is getting ready</strong><p>The AI Tutor is not connected yet. It will be able to give topic-matched hints and examples when it is available.</p></div><div className="mh-tutor-input"><input disabled aria-label="Tutor message" placeholder="Tutor chat coming soon" /><button disabled>Send</button></div></aside>
       </div>}
 
       {toast && <div className="mh-toast" role="status" aria-live="polite">{toast}</div>}
 
       {donateOpen && <div className="mh-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setDonateOpen(false); }}>
-        <section className="mh-modal" role="dialog" aria-modal="true" aria-labelledby="mh-donate-title"><p className="mh-eyebrow">KEEP LEARNING OPEN</p><h2 id="mh-donate-title">Support Medhora</h2><p>Supporting Medhora is voluntary. Learning stays free for every child, and nothing changes in your lessons, points or progress whether or not anyone supports it.</p><div className="mh-donation-choice"><strong>Supporting is a grown-up choice</strong><p>Children never need to pay. A parent or guardian can see the support options and the record of any donation with their own account.</p></div><div className="mh-modal-actions"><a className="mh-button-primary mh-button-link" href="/donate" onClick={() => setDonateOpen(false)}>See support options</a><button className="mh-modal-cancel" onClick={() => setDonateOpen(false)}>Return to Medhora</button></div></section>
+        <section className="mh-modal" role="dialog" aria-modal="true" aria-labelledby="mh-donate-title" ref={donateDialog} tabIndex={-1}><p className="mh-eyebrow">KEEP LEARNING OPEN</p><h2 id="mh-donate-title">Support Medhora</h2><p>Supporting Medhora is voluntary. Learning stays free for every child, and nothing changes in your lessons, points or progress whether or not anyone supports it.</p><div className="mh-donation-choice"><strong>Supporting is a grown-up choice</strong><p>Children never need to pay. A parent or guardian can see the support options and the record of any donation with their own account.</p></div><div className="mh-modal-actions"><a className="mh-button-primary mh-button-link" href="/donate" onClick={() => setDonateOpen(false)}>See support options</a><button className="mh-modal-cancel" onClick={() => setDonateOpen(false)}>Return to Medhora</button></div></section>
       </div>}
 
     </div>
