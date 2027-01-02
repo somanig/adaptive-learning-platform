@@ -9,6 +9,8 @@ import TopicVideo from '../components/TopicVideo';
 import { medhoraRequest, type DailyTask, type StudentProgress, type StudentSummary, type WorkedExample as WorkedExampleData } from '../lib/api';
 import QuestionDiagramView from '../components/QuestionDiagram';
 import ReportQuestionButton from '../components/ReportQuestionButton';
+import ReadAloudButton from '../components/ReadAloudButton';
+import TextSizeControl from '../components/TextSizeControl';
 import WorkedExample from '../components/WorkedExample';
 import type { QuestionDiagram } from '../../shared/questionDiagram';
 import type { StepFeedback } from '../../shared/stepFeedback';
@@ -852,6 +854,7 @@ export default function PracticePage() {
         <p className="mh-eyebrow">MATHEMATICS · {levelLabel.toUpperCase()}</p>
         <h1>Practice</h1>
         <p>Choose a topic, then pick how you want to practise.</p>
+        <TextSizeControl className="practice-textsize" />
       </div>
       <section className="mh-card mh-practice-card">
         <label className="mh-field-label" htmlFor="mh-topic-select">Topic</label>
@@ -957,6 +960,7 @@ export default function PracticePage() {
                 )}
                 {question.diagram && <QuestionDiagramView diagram={question.diagram} />}
                 <h2 className="mh-question-text" id="practice-question" ref={questionHeading} tabIndex={-1}>{presentation?.prompt ?? question.text}</h2>
+                <ReadAloudButton text={presentation?.prompt ?? question.text} />
                 {attemptId && <ReportQuestionButton user={user} itemId={attemptId} />}
                 {presentation?.hint && <p className="practice-method-hint"><strong>Try this:</strong> {presentation.hint}</p>}
                 {!result && mode.id === 'guided' && question.steps.length > 0 && (

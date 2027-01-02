@@ -753,3 +753,8 @@ body { background:#FAF9FF; }
 .row-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:16px; }
 .page-shell .page-shell-actions { margin-top:16px; }
 @media (max-width: 560px) { .page-shell { padding:28px 14px; } .page-shell .narrow-card { padding:22px; } }
+
+/* Text size. The design is written in px, so the three steps scale the whole page
+   with zoom rather than rem: text, borders and tap targets grow together. */
+html[data-text-size='large'] { zoom: 1.15; }
+html[data-text-size='xlarge'] { zoom: 1.3; }

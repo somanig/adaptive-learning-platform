@@ -4,6 +4,7 @@ import type { DailyTask, StudentProgress, StudentSummary } from '../lib/api';
 import { useDialogFocus, useEscapeToClose } from '../lib/dialogFocus';
 import { fetchWallet, type WalletPayload, type WalletSummary } from '../lib/worldApi';
 import DailyTaskCard from './DailyTaskCard';
+import TextSizeControl from './TextSizeControl';
 import MasteryProgress from './MasteryProgress';
 import TutorialLibrary from './TutorialLibrary';
 import WorldWalletPanel from './WorldWalletPanel';
@@ -221,6 +222,7 @@ export default function StudentAppShell(props: Props) {
             </div>
           </div>
           <div className="mh-topbar-actions">
+            <TextSizeControl />
             <div className="mh-popover-wrap">
               <button className="mh-pill mh-gold" onClick={() => setPointsOpen(!pointsOpen)} aria-expanded={pointsOpen}>
                 ◉ {pointsBalance} pts

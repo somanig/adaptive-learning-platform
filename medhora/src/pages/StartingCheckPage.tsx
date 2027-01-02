@@ -8,6 +8,8 @@ import {
   type StartingCheckReply,
   type StartingCheckTask,
 } from '../lib/api';
+import ReadAloudButton from '../components/ReadAloudButton';
+import TextSizeControl from '../components/TextSizeControl';
 import '../styles/starting-check.css';
 
 type Answer = { outcome: PracticeAnswerReply['outcome']; correctAnswer: string };
@@ -153,6 +155,7 @@ export default function StartingCheckPage() {
             </p>
             <h1>{task.topic}</h1>
             <p className="starting-check-question">{task.question.text}</p>
+            <ReadAloudButton text={task.question.text} />
             {answer ? (
               <div className="starting-check-feedback" role="status">
                 <p>{answer.outcome === 'correct'
@@ -202,6 +205,7 @@ export default function StartingCheckPage() {
         {user && !loading && !error && finished && (
           <section className="starting-check-card">
             <p className="starting-check-eyebrow">WHERE YOU START</p>
+            <TextSizeControl />
             <h1>{answeredCount > 0 ? 'All done. Here is your plan.' : 'You can pick up where you left off.'}</h1>
             {aims.length === 0 ? (
               <p>There is nothing to show yet. You can go straight to practice.</p>
