@@ -57,7 +57,7 @@ Note: TASK-040 rate limits is done, merged (#311).
 23. TASK-115 to 118 student world: done, merged 2 January 2027 via PR #362. One points wallet and ledger, then Chill corner, Stories, Pet shop and Study circle (Study circle proposed as TASK-121). Needs TASK-030 and TASK-032, both merged.
 24. TASK-033 parent and guardian screens: moved from the pilot lead list, assigned 2 January, branch `agent/openhands/task-033-guardian-portal` from latest main. Needs TASK-029 on main. TASK-029 is draft PR #335, so start when TASK-029 is merged.
 25. TASK-056 step feedback and one small hint: assigned 2 January 2027. Needs TASK-020 and TASK-032, both merged. Start on a new branch from latest main.
-26. TASK-062 parent monthly progress summary: assigned 2 January 2027. Needs TASK-030 and TASK-033, both merged.
+26. TASK-062 parent monthly progress summary: assigned 2 January 2027. Needs TASK-030 and TASK-033, both merged. Taken 2 January 2027 on branch `agent/openhands/task-062-parent-monthly-summary` from `main` at `aa1b725`; builds the summary in `api/guardian/` and its route in `api/worker/`, and does not touch `medhora/`. PR #368 open for Freebuff review; no merge and no deploy by the agent.
 27. TASK-069 alert thresholds and daily health email: assigned 2 January 2027. Needs TASK-047, merged.
 28. TASK-063 privacy notice and terms of use: assigned 2 January 2027. Needs TASK-033, merged. Update the pages to the retention periods in `docs/RETENTION_POLICY.md`.
 29. TASK-076 student doubt box: assigned to OpenHands 2 January 2027, parallel batch two. Needs TASK-020, TASK-032 and TASK-052, all merged. Own branch from latest main.
