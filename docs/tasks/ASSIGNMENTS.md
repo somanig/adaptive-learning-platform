@@ -58,7 +58,8 @@ Note: TASK-040 rate limits is done, merged (#311).
 24. TASK-062 parent monthly progress summary: taken by the owner's instruction on 2 January 2027,
     branch `agent/openhands/task-062-parent-monthly-summary` from `main` at `aa1b725`. Builds the
     summary in `api/guardian/` and its route in `api/worker/`. Needs TASK-030 and TASK-033, both
-    merged. It does not touch `medhora/`, so no other task's files move.
+    merged. It does not touch `medhora/`, so no other task's files move. PR #368 open for Freebuff
+    review; no merge and no deploy by the agent.
 25. TASK-033 parent and guardian screens: moved from the pilot lead list, assigned 2 January, branch `agent/openhands/task-033-guardian-portal` from latest main. Needs TASK-029 on main. TASK-029 is draft PR #335, so start when TASK-029 is merged.
 
 ## second coder
