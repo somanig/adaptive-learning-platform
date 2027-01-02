@@ -106,30 +106,49 @@ test.describe('student job', () => {
     expect(await attemptsFor(request, FRACTIONS_ID)).toBe(attemptsBefore + 1);
   });
 
-  test('a learner asks a doubt, gets a safe hint and a reviewer can see it', async ({ page, request }) => {
+  test('a learner asks a doubt, gets a safe hint and a reviewer can answer it', async ({ page, request }) => {
     await installSyntheticSignIn(page, { uid: LEARNER_UID, displayName: 'Sample Learner' });
     await openPracticeSession(page);
 
-    await page.getByRole('button', { name: /stuck\? ask a question/i }).click();
-    await page.getByLabel('What is confusing you?').fill('I do not know which operation to use here');
-    await page.getByRole('button', { name: 'Ask for a hint' }).click();
+    const doubtText = 'I do not know which operation to use here';
+    await page.getByRole('button', { name: /stuck on this question/i }).click();
+    await page.getByLabel('What is confusing?').fill(doubtText);
+    await page.getByRole('button', { name: 'Send my question' }).click();
 
-    // The hint never contains the answer, and the child is told a person can see it.
-    const answer = page.locator('.doubt-answer');
+    // The child gets one hint back on the same screen, and the hint is not the answer.
+    const answer = page.locator('.mh-doubt-result');
     await expect(answer).toBeVisible();
-    await expect(answer).toContainText('A hint for you');
-    await expect(answer).toContainText('Your teacher or reviewer can see this question');
-    const hintText = await answer.locator('p').nth(1).innerText();
+    await expect(answer).toContainText('Here is a hint while you wait.');
+    const hintText = await answer.locator('p').first().innerText();
     expect(hintText.toLowerCase()).not.toContain('answer is');
 
-    const asReviewer = await request.get('/api/doubts', { headers: apiHeaders(REVIEWER_UID) });
-    expect(asReviewer.status()).toBe(200);
-    const { doubts } = await asReviewer.json();
-    expect(doubts.some((doubt) => doubt.message.includes('which operation to use here'))).toBe(true);
-
-    // A learner is not allowed to read the reviewer list.
-    const asLearner = await request.get('/api/doubts', { headers: apiHeaders(LEARNER_UID) });
+    // A learner cannot read the reviewer list.
+    const asLearner = await request.get('/api/review-doubts', { headers: apiHeaders(LEARNER_UID) });
     expect(asLearner.status()).toBe(403);
+
+    // A reviewer sees the doubt, without any account id or name for the child.
+    const asReviewer = await request.get('/api/review-doubts', { headers: apiHeaders(REVIEWER_UID) });
+    expect(asReviewer.status()).toBe(200);
+    const queue = await asReviewer.json();
+    const doubt = queue.doubts.find((item) => item.message.includes('which operation to use here'));
+    expect(doubt).toBeTruthy();
+    expect(JSON.stringify(queue)).not.toContain(LEARNER_UID);
+    expect(doubt.actorRef).toMatch(/^[0-9A-F]{8}$/);
+
+    // The reviewer replies, and the child sees the reply in their own list.
+    const replied = await request.post(`/api/review-doubts/${doubt.id}`, {
+      headers: apiHeaders(REVIEWER_UID),
+      data: { reply: 'Look at the words in the question that tell you what to do.' },
+    });
+    expect(replied.status()).toBe(200);
+
+    const mine = await request.get('/api/me/doubts', { headers: apiHeaders(LEARNER_UID) });
+    expect(mine.status()).toBe(200);
+    const { doubts } = await mine.json();
+    expect(doubts[0]).toMatchObject({
+      status: 'answered',
+      reply: 'Look at the words in the question that tell you what to do.',
+    });
   });
 
   test('the same answer submitted twice is only paid once', async ({ request }) => {

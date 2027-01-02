@@ -5,8 +5,8 @@ import { medhoraRequest } from '../lib/api';
 import ReviewReleasePanel, { type TopicSummary } from '../components/ReviewReleasePanel';
 import ReviewerQueuePanel from '../components/ReviewerQueuePanel';
 import ReviewerReportsPanel from '../components/ReviewerReportsPanel';
-import ReviewerDoubtsPanel from '../components/ReviewerDoubtsPanel';
 import ReviewerSamplesPanel from '../components/ReviewerSamplesPanel';
+import DoubtsInbox from '../components/DoubtsInbox';
 import { accountFirstName } from '../lib/useAdminRedirect';
 import SkipLink from '../components/SkipLink';
 
@@ -98,8 +98,8 @@ export default function ReviewerPage() {
       </section>
       {topicId && <ReviewReleasePanel user={user} topicId={topicId} role={role} topics={topics} onReloadTopics={reloadTopics} />}
       {topicId && <ReviewerQueuePanel user={user} topicId={topicId} role={role} />}
+      <DoubtsInbox user={user} />
       <ReviewerReportsPanel user={user} />
-      <ReviewerDoubtsPanel user={user} />
       <ReviewerSamplesPanel user={user} />
     </>}
     </main>
