@@ -2,6 +2,7 @@ import { MemoryAdminStore, type AdminUser } from '../../admin';
 import { MemoryContentStore } from '../../content';
 import { MemoryGuardianStore, MemoryLearnerRecords } from '../../guardian';
 import { MemoryIdentityStore, type IdentityProfile, type TokenVerifier } from '../../identity';
+import { MemoryMasteryStore } from '../../learning';
 import { defaultAnswerChecker, MemoryPracticeStore } from '../../practice';
 import { MemoryMonitor, MemorySharedStore, RateLimiter, type RateLimitRule } from '../../shared';
 import { createApp, type WorkerApp } from '../app';
@@ -65,6 +66,7 @@ export interface TestApp {
   guardian: MemoryGuardianStore;
   learnerRecords: MemoryLearnerRecords;
   admin: MemoryAdminStore;
+  learning: MemoryMasteryStore;
   adminReads: MemoryAdminReads;
   shared: MemorySharedStore;
   monitor: MemoryMonitor;
@@ -77,6 +79,7 @@ export function createTestApp(options: TestAppOptions = {}): TestApp {
   const guardian = new MemoryGuardianStore();
   const learnerRecords = new MemoryLearnerRecords();
   const admin = new MemoryAdminStore({ users: SAMPLE_ADMIN_USERS });
+  const learning = new MemoryMasteryStore();
   const adminReads = new MemoryAdminReads();
   const shared = new MemorySharedStore();
   const monitor = new MemoryMonitor();
@@ -89,6 +92,7 @@ export function createTestApp(options: TestAppOptions = {}): TestApp {
     answerChecker: defaultAnswerChecker,
     guardianStore: guardian,
     learnerRecords,
+    learningStore: learning,
     sharedStore: shared,
     adminStore: admin,
     adminReads,
@@ -105,6 +109,7 @@ export function createTestApp(options: TestAppOptions = {}): TestApp {
     content,
     guardian,
     learnerRecords,
+    learning,
     admin,
     adminReads,
     shared,

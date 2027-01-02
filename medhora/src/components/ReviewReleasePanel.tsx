@@ -202,6 +202,10 @@ export default function ReviewReleasePanel({ user, topicId, role, topics, onRelo
       <p><strong>Answer:</strong> {question.answer || '(No answer found.)'}</p>
       <p><strong>Dimensions:</strong> {question.dimensions.join(', ')}</p>
       <p><strong>Review pass:</strong> {question.reviewPass} · <strong>Content hash:</strong> <code>{question.contentHash.slice(0, 16)}…</code></p>
+      {question.flagReasons.length > 0 && <>
+        <h4>Likely problems</h4>
+        <ul>{question.flagReasons.map((reason) => <li key={reason}>{reason}</li>)}</ul>
+      </>}
       <h4>Checks that must pass</h4>
       <ul>{question.checks.map((check) => <li key={check.code}>{check.passed ? 'PASS' : 'FAIL'} · {check.label} — {check.message}</li>)}</ul>
       <p><strong>Current sign-off:</strong> {question.signoff

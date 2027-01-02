@@ -7,6 +7,8 @@ import AccountsPage from './pages/AccountsPage';
 import AuditPage from './pages/AuditPage';
 import ReviewerPage from './pages/ReviewerPage';
 import TeacherPage from './pages/TeacherPage';
+import NextStepsPage from './pages/NextStepsPage';
+import StartingCheckPage from './pages/StartingCheckPage';
 import { shouldSendAdminHome, useAdminRedirect } from './lib/useAdminRedirect';
 
 export default function App() {
@@ -27,5 +29,7 @@ export default function App() {
   if (path === '/admin' || path.startsWith('/admin/')) return <AdminPage />;
   if (path === '/reviewer' || path.startsWith('/reviewer/')) return <ReviewerPage />;
   if (path === '/teacher' || path.startsWith('/teacher/')) return <TeacherPage />;
+  if (path === '/next-steps') return <NextStepsPage />;
+  if (path === '/starting-check') return <StartingCheckPage />;
   return <LandingPage />;
 }

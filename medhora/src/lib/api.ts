@@ -40,6 +40,32 @@ export type StudentProgress = {
   revisitPrompts: StudentProgressRevisit[];
 };
 
+// One stored worked example for a topic, read before practice starts.
+export type WorkedExample = {
+  topic: string;
+  problem: string;
+  steps: string[];
+  finalAnswer: string;
+};
+
+export type DailyBadge = {
+  id: string;
+  title: string;
+  detail: string;
+  earned: boolean;
+  earnedOn: string | null;
+};
+
+export type DailyTask = {
+  date: string;
+  targetQuestions: number;
+  focuses: { objectiveId: string; title: string; reason: string }[];
+  answeredToday: number;
+  completedToday: boolean;
+  streakDays: number;
+  badges: DailyBadge[];
+};
+
 export type AdminOverview = {
   students: number;
   attempts: number;
@@ -94,6 +120,41 @@ export type NextStep = {
 
 export type NextSteps = {
   steps: NextStep[];
+};
+
+// Starting check for a new student (GET and POST /api/me/starting-check).
+export type StartingCheckAim = {
+  topic: string;
+  method: 'guided' | 'independent';
+  sentence: string;
+};
+
+export type StartingCheckTask = {
+  attemptId: string;
+  curriculumId: string;
+  topic: string;
+  objectiveText: string;
+  question: {
+    text: string;
+    format: 'numeric' | 'multiple_choice';
+    choices?: string[];
+    difficulty: string;
+  };
+};
+
+export type StartingCheckReply = {
+  needed: boolean;
+  tasks?: StartingCheckTask[];
+  aims?: StartingCheckAim[];
+  startHere?: { topic: string; sentence: string } | null;
+  practiceHref?: string | null;
+  saved?: boolean;
+};
+
+export type PracticeAnswerReply = {
+  outcome: 'correct' | 'incorrect' | 'skipped';
+  correctAnswer: string;
+  steps: string[];
 };
 
 export async function medhoraRequest<T>(user: User, path: string, init: RequestInit = {}): Promise<T> {

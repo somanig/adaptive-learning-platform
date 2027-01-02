@@ -5,10 +5,11 @@ import StudentAppShell from '../components/StudentAppShell';
 import { GuardianDashboard } from '../components/GuardianDashboard';
 import { StudentConsentGate } from '../components/StudentConsentGate';
 import TopicVideo from '../components/TopicVideo';
+import { medhoraRequest, type DailyTask, type StudentProgress, type StudentSummary, type WorkedExample as WorkedExampleData } from '../lib/api';
 import QuestionDiagramView from '../components/QuestionDiagram';
 import ReportQuestionButton from '../components/ReportQuestionButton';
+import WorkedExample from '../components/WorkedExample';
 import type { QuestionDiagram } from '../../shared/questionDiagram';
-import { medhoraRequest, type StudentProgress, type StudentSummary } from '../lib/api';
 import { fetchConsentStatus, type ConsentStatus } from '../lib/guardianApi';
 import { practiceMethods, presentPracticeQuestion, type PracticeMethod } from '../lib/practiceMethods';
 import {
@@ -101,6 +102,13 @@ export default function PracticePage() {
     () => new URLSearchParams(window.location.search).get('topic') ?? '',
     [],
   );
+  // The starting check links here with ?method=..., so practice starts at the
+  // support level the learning engine placed for that objective (TASK-057).
+  const requestedMethod = useMemo(
+    () => new URLSearchParams(window.location.search).get('method') ?? '',
+    [],
+  );
+  const autoStarted = useRef(false);
   const [mode, setMode] = useState<PracticeMode | null>(null);
   const [question, setQuestion] = useState<Question | null>(null);
   const [attemptId, setAttemptId] = useState<string>('');
@@ -115,10 +123,15 @@ export default function PracticePage() {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
   const [summary, setSummary] = useState<StudentSummary | null>(null);
+  const [workedExample, setWorkedExample] = useState<WorkedExampleData | null>(null);
+  const [pendingMethod, setPendingMethod] = useState<PracticeMode | null>(null);
+  const [adaptiveReason, setAdaptiveReason] = useState<{ reason: string; topic: string; ruleId: string } | null>(null);
   const [summaryError, setSummaryError] = useState<string>('');
   const [summaryLoading, setSummaryLoading] = useState<boolean>(false);
   const [progress, setProgress] = useState<StudentProgress | null>(null);
   const [progressLoading, setProgressLoading] = useState<boolean>(false);
+  const [daily, setDaily] = useState<DailyTask | null>(null);
+  const [dailyLoading, setDailyLoading] = useState<boolean>(false);
   const [curriculumRows, setCurriculumRows] = useState<CurriculumRow[]>([]);
   const [place, setPlace] = useState<PracticePlace | null>(null);
   const [pauseNote, setPauseNote] = useState<string>('');
@@ -260,6 +273,8 @@ export default function PracticePage() {
     if (!user || !profile || profile.persona !== 'student') {
       setProgress(null);
       setProgressLoading(false);
+      setDaily(null);
+      setDailyLoading(false);
       return;
     }
     let active = true;
@@ -274,6 +289,14 @@ export default function PracticePage() {
       })
       .catch(() => { if (active) setProgress(null); })
       .finally(() => { if (active) setProgressLoading(false); });
+    setDailyLoading(true);
+    medhoraRequest<DailyTask>(user, '/api/me/daily')
+      .then((data) => {
+        if (!active) return;
+        setDaily(Array.isArray(data?.focuses) ? data : null);
+      })
+      .catch(() => { if (active) setDaily(null); })
+      .finally(() => { if (active) setDailyLoading(false); });
     return () => { active = false; };
   }, [user, profile]);
 
@@ -292,6 +315,9 @@ export default function PracticePage() {
 
   function clearSession() {
     setMode(null);
+    setWorkedExample(null);
+    setPendingMethod(null);
+    setAdaptiveReason(null);
     setActiveCurriculumId('');
     setQuestion(null);
     setAttemptId('');
@@ -520,11 +546,78 @@ export default function PracticePage() {
     clearSession();
   }
 
+  async function loadWorkedExample(topic: string): Promise<WorkedExampleData | null> {
+    if (!user) return null;
+    try {
+      const data = await medhoraRequest<WorkedExampleData>(
+        user,
+        `/api/me/worked-example?topic=${encodeURIComponent(topic)}`,
+      );
+      return data && Array.isArray(data.steps) && data.steps.length > 0 ? data : null;
+    } catch {
+      // No stored example must never block practice.
+      return null;
+    }
+  }
+
   async function startSession(selected: PracticeMode) {
     if (!user || !profile || !curriculumId) return;
     clearSession();
+    setPendingMethod(selected);
+    setLoading(true);
+    const example = await loadWorkedExample(curriculumId);
+    setLoading(false);
+    if (example) {
+      setWorkedExample(example);
+      return;
+    }
+    await beginQuestions(selected);
+  }
+
+  async function beginQuestions(selected: PracticeMode) {
+    setWorkedExample(null);
+    setPendingMethod(null);
     setMode(selected);
     await fetchQuestion(curriculumId, 1, selected.id);
+  }
+
+  useEffect(() => {
+    if (autoStarted.current || !profile || !curriculumId || mode || !requestedMethod) return;
+    const method = practiceMethods.find((entry) => entry.id === requestedMethod);
+    if (!method) return;
+    autoStarted.current = true;
+    void startSession(method);
+    // startSession is rebuilt on each render; the ref keeps the start to once.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [profile, curriculumId, mode, requestedMethod]);
+  async function startAdaptive() {
+    if (!user || !profile) return;
+    clearSession();
+    setLoading(true);
+    setError('');
+    try {
+      const token = await user.getIdToken();
+      const response = await fetch(`${API_BASE}/api/practice/next?adaptive=1&method=independent&after=${Date.now()}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error ?? 'Failed to load your next step.');
+      const method = practiceMethods.find((option) => option.id === 'independent') ?? practiceMethods[0]!;
+      setMode(method);
+      setActiveCurriculumId(String(data.curriculumId ?? ''));
+      setCurriculumTitle(String(data.curriculumTitle ?? ''));
+      setQuestion(data.question as Question);
+      setAttemptId(String(data.attemptId ?? ''));
+      setQuestionNumber(1);
+      setGuidedStepIndex(0);
+      setAdaptiveReason(data.adaptive
+        ? { reason: String(data.adaptive.reason), topic: String(data.adaptive.objective?.topic ?? ''), ruleId: String(data.adaptive.ruleId) }
+        : null);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Failed to load your next step.');
+    } finally {
+      setLoading(false);
+    }
   }
 
   async function checkAnswer() {
@@ -715,8 +808,21 @@ export default function PracticePage() {
           </div>
         )}
 
-        {!mode && (
+        {!mode && workedExample && pendingMethod && (
+          <WorkedExample example={workedExample} onStart={() => { void beginQuestions(pendingMethod); }} />
+        )}
+
+        {!mode && !workedExample && (
           <div className="practice-options">
+<button
+              type="button"
+              className="practice-adaptive"
+              onClick={() => { void startAdaptive(); }}
+              disabled={loading}
+            >
+              <strong>Next for me</strong>
+              <span>The engine picks what to practise from your saved work, and tells you why.</span>
+            </button>
             <h2 className="practice-options-title">Choose how to practise</h2>
             <div className="practice-option-grid">
               {practiceMethods.map((option) => (
@@ -737,6 +843,11 @@ export default function PracticePage() {
 
         {mode && !sessionDone && (
           <div className="practice-session">
+            {adaptiveReason && (
+              <p className="practice-adaptive-reason" role="status">
+                <span>Why this work</span> {adaptiveReason.reason}
+              </p>
+            )}
             <div className="mh-practice-top">
               <span>{mode.name} · {curriculumId}</span>
               <span className="mh-progress-label">Question {questionNumber} of {mode.questionCount}</span>
@@ -900,6 +1011,8 @@ export default function PracticePage() {
       summaryLoading={summaryLoading}
       progress={progress}
       progressLoading={progressLoading}
+      daily={daily}
+      dailyLoading={dailyLoading}
       onEditProfile={() => setEditingProfile(true)}
       onSignOut={handleSignOut}
       practiceContent={practiceContent}

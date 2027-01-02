@@ -79,6 +79,31 @@ describe('MEDHORA reviewer workspace screen', () => {
     expect(await screen.findByText('42')).toBeInTheDocument();
   });
 
+  it('shows the likely problem for a flagged question at the top of the queue', async () => {
+    vi.mocked(medhoraRequest).mockImplementation(async (_user, path) => {
+      if (path === '/api/me') return { uid: 'reviewer-1', role: 'reviewer' } as never;
+      if (path === '/api/release-gates') return { topics } as never;
+      if (path === '/api/signoff-queue/topic-a') {
+        return {
+          ...queue,
+          questions: [{
+            ...queue.questions[0],
+            flags: ['hint_leak'],
+            flagReasons: ['Hint L1 gives the answer away ("42").'],
+          }],
+        } as never;
+      }
+      if (path === '/api/review/topic-a?ordinal=0') return reviewPage as never;
+      return {} as never;
+    });
+
+    render(<ReviewerPage />);
+
+    expect(await screen.findByRole('button', { name: /1\. Needs sign-off · flagged/ })).toBeInTheDocument();
+    expect(await screen.findByText('Likely problems')).toBeInTheDocument();
+    expect(await screen.findByText(/Hint L1 gives the answer away/)).toBeInTheDocument();
+  });
+
   it('shows what is signed off and what is still remaining for the selected topic', async () => {
     render(<ReviewerPage />);
     expect(await screen.findByText('Not ready yet')).toBeInTheDocument();

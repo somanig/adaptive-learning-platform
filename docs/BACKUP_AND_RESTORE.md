@@ -2,7 +2,16 @@
 
 This guide explains the backup and restore drill for the live database. The live database is the shared MEDHORA and pilot database, `adaptive-p6-pilot`, hosted on Turso (libSQL). See [One database](DATABASE.md).
 
-The drill proves that a full backup exists and that it restores to the same tables and row counts. It does not change the live database.
+The drill proves that a full backup exists and that it restores to the same tables and row counts. It does not change learner data.
+
+The drill now also proves four more things (TASK-067):
+
+- the backup guard runs first and refuses a missing or stale restore point;
+- the rows at each end of every table are the same in the copy as in the backup, not just the row counts;
+- the restore point recorded by the guard survives into the copy;
+- the drill refuses to restore into the live database before it writes the copy.
+
+The result of the last run in this repository is in [Backup and restore drill report](BACKUP_RESTORE_DRILL.md).
 
 ## 1. What is backed up
 
@@ -27,7 +36,19 @@ The dump holds real learner data from the live database. Treat it as private dat
 
 ## 3. Run the drill
 
-The drill takes a backup into a temporary folder, restores it into a fresh local copy, compares the table list and row counts with the manifest, prints a short summary, and deletes the temporary dump and copy. It exits non-zero on any mismatch.
+The drill runs the backup guard, takes a backup into a temporary folder, restores it into a fresh local copy, compares the table list, the row counts and the spot rows with the manifest, prints a short summary, writes the same summary as a report, and deletes the temporary dump and copy. It exits non-zero on any mismatch.
+
+The guard writes one row into `restore_points`. That row is backup metadata. The drill refuses a remote database unless `--confirm-live-guard` is passed, so an operator has to agree to that write.
+
+A local drill on synthetic data needs no token at all:
+
+```bash
+cd medhora
+npm install
+npm run drill:fixture -- --out /tmp/medhora-drill/source.db
+TURSO_DATABASE_URL=file:/tmp/medhora-drill/source.db \
+  npm run backup:drill -- --out /tmp/medhora-drill/work --report /tmp/medhora-drill/report.md
+```
 
 You need `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` in the environment. Never write their values in a file, a command shown to others, or logs.
 
@@ -43,7 +64,7 @@ The summary shows only the pass or fail result, the table count, row counts per 
 
 ### Run the drill from GitHub Actions
 
-Use the manual workflow `Database Backup and Restore Drill` (`.github/workflows/database-backup-restore-drill.yml`). It runs against the live database with the existing repository secrets `TURSO_DATABASE_URL` (variable) and `TURSO_AUTH_TOKEN` (secret). It prints only the summary, uploads no dump, and deletes the temporary files at the end of the job.
+Use the manual workflow `Database Backup and Restore Drill` (`.github/workflows/database-backup-restore-drill.yml`). It runs against the live database with the existing repository secrets `TURSO_DATABASE_URL` (variable) and `TURSO_AUTH_TOKEN` (secret). It runs the guard, prints only the summary and the report, uploads no dump, and deletes the temporary files at the end of the job.
 
 The workflow is manual only (`workflow_dispatch`). Only the repository owner (or Pooja, once the owner asks for it) should start it.
 
@@ -215,12 +236,14 @@ TURSO_DATABASE_URL=file:/tmp/task049-scratch/source.db \
 
 Result: exit 0. The report had `mode: "dry_run"`, `applied: []`, `recorded: false` and listed the planned migration files. It wrote nothing.
 
-`npx tsx scripts/backupGuard.ts` **was not run**: it writes a restore point to the target database and is only for an owner-approved migration. The guard is tested with in-memory clients by `npm run test:backup`.
+`npx tsx scripts/backupGuard.ts` **was not run on live data**. It writes a restore point to the target database and is only for an owner-approved migration. The guard is tested with in-memory clients by `npm run test:backup`.
+
+TASK-067 runs the guard for real against a synthetic local database, through the drill (`medhora/scripts/backup-guard-step.ts`, which calls the same `api/backup/guard.ts`). The result is in [Backup and restore drill report](BACKUP_RESTORE_DRILL.md). A drill against the live database is still an owner-approved workflow run.
 
 ### 8.5 Check the restore worked
 
 1. The restore command prints `Restore compare: PASS` and exits 0. Every table shows `ok` with expected equal to actual row count.
-2. The restored table list and row counts match the manifest. Do not print or paste rows.
+2. The restored table list and row counts match the manifest, and every table reports `spot rows ok`. Do not print or paste rows.
 3. The restored dump SHA-256 matches the manifest hash.
 4. After a live restore, check `GET /api/health` with `curl -fsS https://adaptive-p6-pilot.gksomani.workers.dev/api/health`: `ok: true`, `database: "ok"` and `build` equal to the approved commit. Run the read-only smoke test with `scripts/verify-cloudflare-deployment.mjs` when the commit is known.
 5. Record the date, pass or fail, table count, row counts, dump hash and approval reference in the operations log. Record no learner rows, secrets or URLs with tokens.
@@ -228,7 +251,7 @@ Result: exit 0. The report had `mode: "dry_run"`, `applied: []`, `recorded: fals
 ## 9. What to do next
 
 - Merge the backup and restore pull request after `CI gate` passes.
-- The owner (or Pooja, when the owner asks) runs the `Database Backup and Restore Drill` workflow once on `main` to prove the drill against the live database.
+- The owner (or Pooja, when the owner asks) runs the `Database Backup and Restore Drill` workflow once on `main` to prove the drill against the live database. The workflow passes `--confirm-live-guard`, because the guard records one restore point row.
 - Record the result: date, pass or fail, table count, row counts and dump hash. Do not record learner rows.
 - Take a backup before any future live change that writes data, and keep it in a private place.
 - Check the Turso dashboard for the current built-in backup and point-in-time restore options. This drill covers logical backup and restore through this repository.

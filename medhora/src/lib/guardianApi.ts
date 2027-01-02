@@ -96,6 +96,23 @@ export type ChildLearningSummary = {
   topicWindowDays: number;
 };
 
+export type ChildPick = {
+  curriculumId: string;
+  topic: string;
+  code: string;
+  ruleId: string;
+  reason: string;
+  parentReason: string;
+  createdAt: string;
+};
+
+export function fetchChildPicks(user: User, learnerId: string): Promise<{ picks: ChildPick[] }> {
+  return medhoraRequest<{ picks: ChildPick[] }>(
+    user,
+    `/api/guardian/children/${encodeURIComponent(learnerId)}/picks`,
+  );
+}
+
 export function fetchChildLearningSummary(user: User, learnerId: string): Promise<ChildLearningSummary> {
   return medhoraRequest<ChildLearningSummary>(
     user,

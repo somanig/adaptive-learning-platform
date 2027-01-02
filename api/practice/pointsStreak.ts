@@ -36,6 +36,27 @@ export function computePoints(rows: readonly PointsAttempt[]): number {
   return points;
 }
 
+/**
+ * Consecutive Singapore dates that end today, or yesterday when today has no
+ * activity yet, so a run stays alive until the day ends.
+ */
+export function streakEndingOn(dates: readonly string[], todaySgt: string): number {
+  const todayMs = Date.parse(`${todaySgt}T00:00:00Z`);
+  if (!Number.isFinite(todayMs)) throw new Error('todaySgt must be a YYYY-MM-DD date.');
+  const active = new Set(dates);
+  let cursorMs: number;
+  if (active.has(todaySgt)) cursorMs = todayMs;
+  else if (active.has(new Date(todayMs - DAY_MS).toISOString().slice(0, 10))) cursorMs = todayMs - DAY_MS;
+  else return 0;
+
+  let streak = 0;
+  while (active.has(new Date(cursorMs).toISOString().slice(0, 10))) {
+    streak += 1;
+    cursorMs -= DAY_MS;
+  }
+  return streak;
+}
+
 export function computeDailyStreak(rows: readonly PointsAttempt[], now: Date = new Date()): number {
   if (!Number.isFinite(now.getTime())) throw new Error('now must be a valid date.');
   const activeDates = new Set<string>();
@@ -47,18 +68,7 @@ export function computeDailyStreak(rows: readonly PointsAttempt[], now: Date = n
   if (activeDates.size === 0) return 0;
 
   const todaySgt = new Date(now.getTime() + SGT_OFFSET_MS).toISOString().slice(0, 10);
-  const yesterdaySgt = new Date(now.getTime() + SGT_OFFSET_MS - DAY_MS).toISOString().slice(0, 10);
-  let cursorMs: number;
-  if (activeDates.has(todaySgt)) cursorMs = Date.parse(`${todaySgt}T00:00:00Z`);
-  else if (activeDates.has(yesterdaySgt)) cursorMs = Date.parse(`${yesterdaySgt}T00:00:00Z`);
-  else return 0;
-
-  let streak = 0;
-  while (activeDates.has(new Date(cursorMs).toISOString().slice(0, 10))) {
-    streak += 1;
-    cursorMs -= DAY_MS;
-  }
-  return streak;
+  return streakEndingOn([...activeDates], todaySgt);
 }
 
 export function pointsForAttempts(attempts: readonly PracticeAttempt[]): number {

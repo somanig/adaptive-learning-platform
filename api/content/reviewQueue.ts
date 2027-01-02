@@ -15,6 +15,12 @@ import {
   REVIEW_DIMENSIONS,
   type QuestionReviewCheck,
 } from './reviewChecks';
+import {
+  flagTopicQuestions,
+  REVIEW_FLAG_SEVERITY,
+  reviewHelperQuestionFromRecords,
+  type ReviewFlag,
+} from './reviewHelper';
 
 export interface ReleaseGateIssue {
   code: string;
@@ -46,7 +52,24 @@ export interface ReviewQueueQuestion {
   signoff: ItemReview | null;
   reviews: readonly ItemReview[];
   status: ContentItem['status'];
+  /** Likely problems found by the reviewer helper, worst first. */
+  flags: ReviewFlag[];
+  /** A student reported this question from practice. */
+  reported: boolean;
+  /** What puts this question where it is in the queue. Empty for a clean item. */
+  reasons: string[];
 }
+
+export interface ReviewQueueOptions {
+  /**
+   * Questions students reported. The report store lands with the report route;
+   * until then callers pass nothing and the queue orders on flags alone.
+   */
+  reportedItemIds?: readonly string[];
+}
+
+const REPORTED_REASON = 'A student reported this question from practice.';
+const CLEAN_RANK = 100;
 
 export interface ObjectiveReviewQueue {
   objective: {
@@ -205,9 +228,16 @@ function buildGate(
   };
 }
 
+function queueRank(question: ReviewQueueQuestion): number {
+  if (question.reported) return 0;
+  if (question.flags.length === 0) return CLEAN_RANK;
+  return 1 + Math.min(...question.flags.map((flag) => REVIEW_FLAG_SEVERITY[flag.code]));
+}
+
 export async function getReviewQueue(
   store: ContentStore,
   objectiveId: string,
+  options: ReviewQueueOptions = {},
 ): Promise<ObjectiveReviewQueue | null> {
   if (!objectiveId.trim()) return null;
   const items = (await store.listItems(objectiveId))
@@ -221,18 +251,29 @@ export async function getReviewQueue(
   ]);
   const release = activeRelease(releases, objectiveId);
   const gate = buildGate(objectiveId, questions, release);
+  const reported = new Set(options.reportedItemIds ?? []);
+  const flagsByItem = flagTopicQuestions(questions.map((question) =>
+    reviewHelperQuestionFromRecords(
+      question.item.id,
+      question.publicRecord,
+      question.confidentialRecord,
+      question.item.stem,
+    ),
+  ));
   let approved = 0;
   let rejected = 0;
   let missing = 0;
 
-  const queueQuestions = questions.map((question, index): ReviewQueueQuestion => {
+  const queueQuestions = questions.map((question): ReviewQueueQuestion => {
     const signoff = question.evaluation.signoff;
     if (!signoff) missing += 1;
     else if (signoff.decision === 'approve') approved += 1;
     else rejected += 1;
+    const flags = flagsByItem.get(question.item.id) ?? [];
+    const isReported = reported.has(question.item.id);
     return {
       id: question.item.id,
-      ordinal: index,
+      ordinal: 0,
       purpose: question.publicRecord?.purpose ?? 'guided_practice',
       text: question.evaluation.text,
       answer: question.evaluation.answer,
@@ -243,7 +284,19 @@ export async function getReviewQueue(
       signoff,
       reviews: question.reviews,
       status: question.item.status,
+      flags,
+      reported: isReported,
+      reasons: [
+        ...(isReported ? [REPORTED_REASON] : []),
+        ...flags.map((flag) => flag.reason),
+      ],
     };
+  });
+
+  queueQuestions.sort((left, right) =>
+    queueRank(left) - queueRank(right) || left.id.localeCompare(right.id));
+  queueQuestions.forEach((question, index) => {
+    question.ordinal = index;
   });
 
   const firstPublic = questions.find((question) => question.publicRecord)?.publicRecord;
@@ -344,6 +397,7 @@ export async function getReviewQueueForActor(
   store: ContentStore,
   objectiveId: string,
   actor: ReviewActor,
+  options: ReviewQueueOptions = {},
 ): Promise<ReviewerQueryResult<ObjectiveReviewQueue>> {
   if (!objectiveId.trim() || !validReviewerActor(actor)) {
     return { ok: false, status: 400, error: 'A valid objective and actor are required.' };
@@ -351,7 +405,7 @@ export async function getReviewQueueForActor(
   if (!reviewerCanRead(actor)) {
     return { ok: false, status: 403, error: 'Reviewer access required.' };
   }
-  const queue = await getReviewQueue(store, objectiveId);
+  const queue = await getReviewQueue(store, objectiveId, options);
   return queue
     ? { ok: true, status: 200, value: queue }
     : { ok: false, status: 404, error: 'Objective not found.' };
