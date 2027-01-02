@@ -52,7 +52,7 @@ Rules for hot files:
 
 1. Keep your change to a hot file as small as possible: one import, one route line, one link or one registration.
 2. List every hot file in your claim comment.
-3. Only one open task may change a hot file at a time. If another open claim or pull request already touches that hot file, do the rest of your task or wait. Freebuff tells you when the hot file is free.
+3. Do not wait for hot-file clearance. If several open tasks touch the same hot file, all can go ahead. Keep each edit small and open the pull request. Freebuff resolves conflicts and merges in order.
 4. Build new code in your own module or screen file. Do not move existing code out of a hot file unless the task says so.
 
 Rules for migrations:
@@ -66,15 +66,15 @@ Rules for migrations:
 - Cut your branch from the latest `main` when you start. Do not merge `main` into your branch and do not rebase unless Freebuff asks you to.
 - Push only to your own branch. Never push to another agent's branch or to `main`.
 - Open one pull request per task. Open it as a draft once the claim is accepted if the task is long.
-- After you open the pull request, run your local checks, write the report and stop. Do not wait for CI and do not merge.
+- After you open the pull request, run your local checks, write the report and stop work on that task. Do not wait for CI, review or a merge. Then take the next unclaimed ready task from the queue and start it from latest `main`. One open pull request per task, not one per room.
 - If a conflict appears later, Freebuff resolves it or tells you what to fix. Do not force-push over another agent's work.
 
 ## 5. Integrator merge queue
 
-- Freebuff handles one hot file at a time. The task with the oldest accepted claim on that hot file merges first.
-- Freebuff checks `CI gate` on the pull request head, merges, clears the hot file, then unblocks the next claim on that file.
-- Freebuff updates the board and the handover documents after each merge.
+- Freebuff merges ready pull requests as they go green, and keeps a periodic check so pull requests do not sit.
 - When several green pull requests conflict only in shared docs or small hot-file hooks, Freebuff builds one integration pull request that keeps both sides and closes the originals.
+- Freebuff updates Jira as the live board and updates the repository board and handover documents at milestones.
+- Freebuff releases waiting tasks as soon as their last prerequisite merges.
 
 ## 6. Agent checklist
 
@@ -83,8 +83,8 @@ Before you start:
 - [ ] I read `docs/AGENT_CONTEXT.md` and this page.
 - [ ] I checked the board, open pull requests and issue #302 for a claim on this task.
 - [ ] I posted my claim with task id, branch, hot files and migration name.
-- [ ] I listed every hot file I will touch, and no open claim owns one of them.
+- [ ] I listed every hot file I will touch. I do not wait for hot-file clearance.
 - [ ] I will not edit the board or shared docs.
-- [ ] I will open one pull request and stop.
+- [ ] I will open one pull request, then take the next unclaimed ready task without waiting for CI or merge.
 
-Sources of conflicts this prevents: two agents editing the same board lines, two agents adding the same migration number, two agents adding routes to the same entry file, and agents merging `main` into old branches after the board moved.
+Sources of conflicts this prevents: two agents editing the same board lines, two agents adding the same migration number, and agents merging `main` into old branches after the board moved. Hot-file clashes are resolved by the integrator.
