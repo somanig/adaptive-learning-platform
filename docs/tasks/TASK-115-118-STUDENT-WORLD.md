@@ -99,10 +99,12 @@ practice answer earns points.
 
 ## Tests
 
-- `medhora/tests/world-points.test.ts` - 21 tests against a real in-memory SQLite database built
+- `medhora/tests/world-points.test.ts` - 24 tests against a real in-memory SQLite database built
   from the migration files: wallet rebuild, spend above balance, duplicate rewards, consent,
   persona, teacher-only routes, story unlock/read/finish, pet adoption/purchase/care, study join,
-  focus block, daily caps, cheer limits.
+  focus block, daily caps, cheer limits. The last three cover the three-game daily reward cap,
+  the story keeper bonus for finishing all five chapters (paid once, never on a replay) and the
+  eight-care-actions-per-day pet limit.
 - `medhora/tests/student-world-ui.test.tsx` - 9 tests that drive the real screens through the shell
   with a stateful fake server: balance display, calm reward, game charge and reward, unaffordable
   game, story unlock and finish, pet adopt/buy/care, focus block start, circle join, error state.

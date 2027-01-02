@@ -191,6 +191,25 @@ describe('chill corner', () => {
     expect(await balance()).toBe(10);
   });
 
+  it('stops paying game rewards after three sessions in a day', async () => {
+    await seedPracticePoints(Array.from({ length: 12 }, (_, index) => ({ id: `cap-${index}`, outcome: 'correct' as const })));
+    const awarded: number[] = [];
+    for (let round = 1; round <= 4; round += 1) {
+      const start = await call('/api/world/chill/sessions', {
+        method: 'POST', body: { activityId: 'tile-match', requestId: `cap-session-${round}` },
+      });
+      const { session } = await start.json() as { session: { id: string } };
+      const done = await call(`/api/world/chill/sessions/${session.id}/complete`, {
+        method: 'POST', body: { moves: 12, score: 6 },
+      });
+      const body = await done.json() as { awarded: number; capped: boolean };
+      awarded.push(body.awarded);
+      if (round === 4) expect(body.capped).toBe(true);
+    }
+    expect(awarded).toEqual([10, 10, 10, 0]);
+    expect(await balance()).toBe(30);
+  });
+
   it('pays a calm activity once per day', async () => {
     const first = await call('/api/world/chill/calm/slow-breaths/complete', { method: 'POST', body: {} });
     expect((await first.json() as { awarded: number }).awarded).toBe(5);
@@ -226,6 +245,30 @@ describe('stories', () => {
 
     const inventory = await db.execute({ sql: 'SELECT quantity FROM pet_inventory WHERE uid = ? AND item_id = ?', args: [STUDENT, 'story-treat'] });
     expect(Number(inventory.rows[0]!.quantity)).toBe(1);
+  });
+
+  it('pays the story keeper bonus once when every chapter is finished', async () => {
+    await seedPracticePoints(Array.from({ length: 15 }, (_, index) => ({ id: `keeper-${index}`, outcome: 'correct' as const })));
+    for (const chapterId of ['chapter-2', 'chapter-3', 'chapter-4', 'chapter-5']) {
+      const unlock = await call(`/api/world/stories/${chapterId}/unlock`, { method: 'POST', body: {} });
+      expect(unlock.status).toBe(200);
+      await call(`/api/world/stories/${chapterId}/progress`, { method: 'POST', body: { position: 3 } });
+      const done = await call(`/api/world/stories/${chapterId}/complete`, { method: 'POST', body: {} });
+      expect((await done.json() as { keeperBonus: number }).keeperBonus).toBe(0);
+    }
+    await call('/api/world/stories/chapter-1/progress', { method: 'POST', body: { position: 3 } });
+    const last = await call('/api/world/stories/chapter-1/complete', { method: 'POST', body: {} });
+    const lastBody = await last.json() as { awarded: number; keeperBonus: number; balance: number };
+    expect(lastBody.awarded).toBe(15);
+    expect(lastBody.keeperBonus).toBe(20);
+    expect(lastBody.balance).toBe(145);
+
+    const replay = await call('/api/world/stories/chapter-1/complete', { method: 'POST', body: {} });
+    const replayBody = await replay.json() as { awarded: number; keeperBonus: number; duplicate: boolean };
+    expect(replayBody.duplicate).toBe(true);
+    expect(replayBody.awarded).toBe(0);
+    expect(replayBody.keeperBonus).toBe(0);
+    expect(await balance()).toBe(145);
   });
 
   it('refuses to unlock a chapter without enough points', async () => {
@@ -299,6 +342,19 @@ describe('pet shop', () => {
     const emptyBag = await call('/api/world/pets/care', { method: 'POST', body: { petId: 'lumie', action: 'feed' } });
     expect(emptyBag.status).toBe(409);
     expect((await emptyBag.json() as { code: string }).code).toBe('NO_SNACK');
+  });
+
+  it('stops after eight care actions in one day', async () => {
+    await call('/api/world/pets/adopt', { method: 'POST', body: { petId: 'lumie' } });
+    const statuses: number[] = [];
+    for (let round = 1; round <= 9; round += 1) {
+      const response = await call('/api/world/pets/care', { method: 'POST', body: { petId: 'lumie', action: 'play' } });
+      statuses.push(response.status);
+      if (round === 9) expect((await response.json() as { code: string }).code).toBe('CARE_LIMIT');
+    }
+    expect(statuses.slice(0, 8).every((status) => status === 200)).toBe(true);
+    expect(statuses[8]).toBe(429);
+    expect(await balance()).toBe(5);
   });
 
   it('will not care for a pet the learner does not own', async () => {
